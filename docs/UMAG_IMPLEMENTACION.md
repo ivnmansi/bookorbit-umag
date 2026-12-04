@@ -27,7 +27,10 @@ individual. No existe una vista administrativa de uso por título.
       Hecho: `GET /api/v1/usage-stats/titles?from=AAAA-MM-DD&to=AAAA-MM-DD&page&pageSize&sortBy&sortDir`
       en `server/src/modules/usage-stats/` (tipos en `packages/types/src/usage-stats.ts`). Sin fechas toma
       los últimos 30 días; las fechas se interpretan en UTC y `to` incluye el día completo.
-- [ ] Filtros: rango de fechas, biblioteca y colección (colección = carrera / tipo de bibliografía).
+- [x] Filtros: rango de fechas, biblioteca y colección (colección = carrera / tipo de bibliografía).
+      Hecho: parámetros `from`, `to`, `libraryId` y `collectionId` en el mismo endpoint. Sin `libraryId`
+      el reporte se limita a las bibliotecas que el admin puede ver. Una colección privada de otro usuario
+      responde 403, así que las colecciones de carreras deben crearse como **públicas**.
 - [ ] Exportación a **CSV compatible con Excel** (UTF-8 con BOM, separador `;` para Excel en español).
       Seguir el patrón existente de `audit-log/export` (`server/src/modules/audit/audit.controller.ts`).
 - [ ] Opcional para acreditación: desglose por tipo de usuario / carrera, si llega desde los grupos OIDC.

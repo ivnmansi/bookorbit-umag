@@ -14,7 +14,9 @@ describe('UsageStatsController', () => {
     const controller = new UsageStatsController(service as never);
     const query = { page: 1, pageSize: 50, sortBy: 'sessions' as const, sortDir: 'desc' as const };
 
-    await expect(controller.titleUsage(query)).resolves.toEqual({ items: [], total: 0 });
-    expect(service.titleUsage).toHaveBeenCalledWith(query);
+    const user = { id: 4, isSuperuser: false } as never;
+
+    await expect(controller.titleUsage(user, query)).resolves.toEqual({ items: [], total: 0 });
+    expect(service.titleUsage).toHaveBeenCalledWith(user, query);
   });
 });

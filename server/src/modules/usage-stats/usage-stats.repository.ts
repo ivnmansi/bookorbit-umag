@@ -1,6 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { UsageStatsSortField } from '@bookorbit/types';
-import { and, asc, desc, eq, gte, lt, sql } from 'drizzle-orm';
+import { and, asc, desc, eq, gte, inArray, lt, sql } from 'drizzle-orm';
 import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
 
 import { DB } from '../../db';
@@ -11,6 +11,9 @@ type Db = NodePgDatabase<typeof schema>;
 export interface TitleUsageQuery {
   from: Date;
   toExclusive: Date;
+  /** null means every library. */
+  libraryIds: number[] | null;
+  collectionId?: number;
   page: number;
   pageSize: number;
   sortBy: UsageStatsSortField;
@@ -33,7 +36,25 @@ export class UsageStatsRepository {
   constructor(@Inject(DB) private readonly db: Db) {}
 
   async titleUsage(query: TitleUsageQuery) {
-    const inRange = and(gte(schema.readingSessions.startedAt, query.from), lt(schema.readingSessions.startedAt, query.toExclusive));
+    const filters = and(
+      gte(schema.readingSessions.startedAt, query.from),
+      lt(schema.readingSessions.startedAt, query.toExclusive),
+      query.libraryIds
+        ? inArray(
+            schema.readingSessions.bookId,
+            this.db.select({ id: schema.books.id }).from(schema.books).where(inArray(schema.books.libraryId, query.libraryIds)),
+          )
+        : undefined,
+      query.collectionId !== undefined
+        ? inArray(
+            schema.readingSessions.bookId,
+            this.db
+              .select({ id: schema.collectionBooks.bookId })
+              .from(schema.collectionBooks)
+              .where(eq(schema.collectionBooks.collectionId, query.collectionId)),
+          )
+        : undefined,
+    );
     const direction = query.sortDir === 'asc' ? asc : desc;
 
     const [items, [totals]] = await Promise.all([
@@ -41,7 +62,7 @@ export class UsageStatsRepository {
         .select({ bookId: schema.readingSessions.bookId, title: schema.bookMetadata.title, sessions, readers, readingSeconds })
         .from(schema.readingSessions)
         .leftJoin(schema.bookMetadata, eq(schema.bookMetadata.bookId, schema.readingSessions.bookId))
-        .where(inRange)
+        .where(filters)
         .groupBy(schema.readingSessions.bookId, schema.bookMetadata.title)
         .orderBy(direction(sortColumns[query.sortBy]), asc(schema.readingSessions.bookId))
         .limit(query.pageSize)
@@ -49,7 +70,7 @@ export class UsageStatsRepository {
       this.db
         .select({ total: sql<number>`count(distinct ${schema.readingSessions.bookId})::int` })
         .from(schema.readingSessions)
-        .where(inRange),
+        .where(filters),
     ]);
 
     return { items, total: totals?.total ?? 0 };

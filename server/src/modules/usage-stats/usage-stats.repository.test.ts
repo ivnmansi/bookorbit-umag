@@ -17,6 +17,7 @@ function makeRepository() {
 const query = {
   from: new Date('2026-03-01T00:00:00.000Z'),
   toExclusive: new Date('2026-08-01T00:00:00.000Z'),
+  libraryIds: null,
   page: 3,
   pageSize: 25,
   sortBy: 'readers' as const,
@@ -51,6 +52,31 @@ describe('UsageStatsRepository', () => {
     for (const call of calls) {
       expect(call.text).toMatch(/"reading_sessions"\."started_at" >= \$1 and "reading_sessions"\."started_at" < \$2/);
       expect(call.params.slice(0, 2)).toEqual([query.from.toISOString(), query.toExclusive.toISOString()]);
+    }
+  });
+
+  it('does not touch books or collections when no scope applies', async () => {
+    const { repo, calls } = makeRepository();
+
+    await repo.titleUsage(query);
+
+    for (const call of calls) {
+      expect(call.text).not.toContain('"books"');
+      expect(call.text).not.toContain('"collection_books"');
+    }
+  });
+
+  it('scopes both queries to the given libraries and collection', async () => {
+    const { repo, calls } = makeRepository();
+
+    await repo.titleUsage({ ...query, libraryIds: [1, 2], collectionId: 9 });
+
+    for (const call of calls) {
+      expect(call.text).toContain('"reading_sessions"."book_id" in (select "id" from "books" where "books"."library_id" in ($3, $4))');
+      expect(call.text).toContain(
+        '"reading_sessions"."book_id" in (select "book_id" from "collection_books" where "collection_books"."collection_id" = $5)',
+      );
+      expect(call.params.slice(2, 5)).toEqual([1, 2, 9]);
     }
   });
 });
