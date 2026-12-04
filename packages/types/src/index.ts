@@ -1,6 +1,7 @@
 export * from "./audit";
 export * from "./network-profile";
 export * from "./account-activity";
+export * from "./usage-stats";
 export * from "./auth";
 export * from "./api-keys";
 export * from "./theme";

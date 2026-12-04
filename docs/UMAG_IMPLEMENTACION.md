@@ -22,8 +22,11 @@ de lectura por usuario (`reading_sessions`, enviadas por el lector web vía `use
 sus estadísticas (`server/src/modules/statistics`, `user-statistics`) son de la colección o del lector
 individual. No existe una vista administrativa de uso por título.
 
-- [ ] Endpoint de administración (permiso `ViewUserActivity` o uno nuevo) que agregue `reading_sessions`
+- [x] Endpoint de administración (permiso `ViewUserActivity` o uno nuevo) que agregue `reading_sessions`
       por **título** y **período**: n.º de consultas, n.º de lectores distintos y tiempo total de lectura.
+      Hecho: `GET /api/v1/usage-stats/titles?from=AAAA-MM-DD&to=AAAA-MM-DD&page&pageSize&sortBy&sortDir`
+      en `server/src/modules/usage-stats/` (tipos en `packages/types/src/usage-stats.ts`). Sin fechas toma
+      los últimos 30 días; las fechas se interpretan en UTC y `to` incluye el día completo.
 - [ ] Filtros: rango de fechas, biblioteca y colección (colección = carrera / tipo de bibliografía).
 - [ ] Exportación a **CSV compatible con Excel** (UTF-8 con BOM, separador `;` para Excel en español).
       Seguir el patrón existente de `audit-log/export` (`server/src/modules/audit/audit.controller.ts`).

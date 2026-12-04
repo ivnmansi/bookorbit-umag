@@ -99,6 +99,7 @@ import { CustomMetadataModule } from './modules/custom-metadata/custom-metadata.
 import { CustomIconModule } from './modules/custom-icon/custom-icon.module';
 import { AccountActivityModule } from './modules/account-activity/account-activity.module';
 import { SharedReadingInsightsModule } from './modules/shared-reading-insights/shared-reading-insights.module';
+import { UsageStatsModule } from './modules/usage-stats/usage-stats.module';
 import { BookDuplicatesModule } from './modules/book-duplicates/book-duplicates.module';
 import { MaintenanceModule } from './modules/maintenance/maintenance.module';
 import { BookLinkModule } from './modules/book-link/book-link.module';
@@ -233,6 +234,7 @@ import { BulkRunsModule } from './modules/bulk-runs/bulk-runs.module';
     StorygraphModule,
     AccountActivityModule,
     SharedReadingInsightsModule,
+    UsageStatsModule,
     BookDuplicatesModule,
     MaintenanceModule,
     BookMoveModule,

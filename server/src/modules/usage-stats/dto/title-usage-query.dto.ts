@@ -1,0 +1,34 @@
+import { USAGE_STATS_SORT_FIELDS, type UsageStatsSortField } from '@bookorbit/types';
+import { Type } from 'class-transformer';
+import { IsDateString, IsIn, IsInt, IsOptional, Max, Min } from 'class-validator';
+
+export class TitleUsageQueryDto {
+  @IsOptional()
+  @IsDateString({ strict: true })
+  from?: string;
+
+  @IsOptional()
+  @IsDateString({ strict: true })
+  to?: string;
+
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  page = 1;
+
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  @Max(100)
+  pageSize = 50;
+
+  @IsOptional()
+  @IsIn(USAGE_STATS_SORT_FIELDS)
+  sortBy: UsageStatsSortField = 'sessions';
+
+  @IsOptional()
+  @IsIn(['asc', 'desc'])
+  sortDir: 'asc' | 'desc' = 'desc';
+}
