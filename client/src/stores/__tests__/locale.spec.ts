@@ -70,7 +70,13 @@ describe('locale store', () => {
     expect(matchSupportedLocale(['zh-MO'])).toBe('zh-Hant')
   })
 
-  it('prefers the stored locale over browser detection', async () => {
+  it('defaults to Spanish when nothing is stored', async () => {
+    const { detectInitialLocale } = await import('../locale')
+
+    expect(detectInitialLocale()).toBe('es')
+  })
+
+  it('prefers the stored locale over the default', async () => {
     storedValues.set('locale', 'nl')
     const { detectInitialLocale } = await import('../locale')
 
@@ -83,7 +89,7 @@ describe('locale store', () => {
     const store = useLocaleStore()
 
     await expect(store.setLocale('nl')).rejects.toThrow('chunk failed')
-    expect(store.locale).toBe('en')
+    expect(store.locale).toBe('es')
     expect(storedValues.has('locale')).toBe(false)
 
     await store.setLocale('nl')

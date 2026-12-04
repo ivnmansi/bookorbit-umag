@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
-import { DEFAULT_LOCALE, isSupportedLocale, matchSupportedLocale, type Locale } from '@bookorbit/types'
+import { isSupportedLocale, matchSupportedLocale, type Locale } from '@bookorbit/types'
 import { storage } from '@/services/storage'
 import { activateI18nLocale, loadLocaleMessages } from '@/i18n'
 
@@ -9,17 +9,12 @@ const STORAGE_KEY = 'locale'
 // The server negotiates `Accept-Language` with the same matcher, so it lives with the locale list.
 export { matchSupportedLocale }
 
+// UMAG fork: Spanish by default, regardless of browser language. The user can still pick another one.
+const INITIAL_LOCALE: Locale = 'es'
+
 export function detectInitialLocale(): Locale {
   const stored = storage.get<string>(STORAGE_KEY, '')
-  if (isSupportedLocale(stored)) return stored
-
-  if (typeof navigator !== 'undefined') {
-    const candidates = Array.isArray(navigator.languages) && navigator.languages.length > 0 ? navigator.languages : [navigator.language]
-    const detected = matchSupportedLocale(candidates.filter((candidate): candidate is string => typeof candidate === 'string'))
-    if (detected) return detected
-  }
-
-  return DEFAULT_LOCALE
+  return isSupportedLocale(stored) ? stored : INITIAL_LOCALE
 }
 
 export const useLocaleStore = defineStore('locale', () => {
