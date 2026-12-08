@@ -31,8 +31,11 @@ individual. No existe una vista administrativa de uso por título.
       Hecho: parámetros `from`, `to`, `libraryId` y `collectionId` en el mismo endpoint. Sin `libraryId`
       el reporte se limita a las bibliotecas que el admin puede ver. Una colección privada de otro usuario
       responde 403, así que las colecciones de carreras deben crearse como **públicas**.
-- [ ] Exportación a **CSV compatible con Excel** (UTF-8 con BOM, separador `;` para Excel en español).
+- [x] Exportación a **CSV compatible con Excel** (UTF-8 con BOM, separador `;` para Excel en español).
       Seguir el patrón existente de `audit-log/export` (`server/src/modules/audit/audit.controller.ts`).
+      Hecho: `GET /api/v1/usage-stats/titles/export` con los mismos filtros (`from`, `to`, `libraryId`,
+      `collectionId`). Descarga `uso-por-titulo_<desde>_<hasta>.csv` en streaming, por lotes de 500 títulos
+      ordenados por ID de libro. Minutos con coma decimal y títulos protegidos contra fórmulas de Excel.
 - [ ] Opcional para acreditación: desglose por tipo de usuario / carrera, si llega desde los grupos OIDC.
 - [ ] Pantalla en el panel de administración (`client/src/features/admin`) con la tabla y el botón de exportar.
 - [ ] Tests del repositorio (consulta de agregación) y del controlador (permiso y formato CSV).

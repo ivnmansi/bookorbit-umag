@@ -2,7 +2,7 @@ import { USAGE_STATS_SORT_FIELDS, type UsageStatsSortField } from '@bookorbit/ty
 import { Type } from 'class-transformer';
 import { IsDateString, IsIn, IsInt, IsOptional, Max, Min } from 'class-validator';
 
-export class TitleUsageQueryDto {
+export class TitleUsageFilterDto {
   @IsOptional()
   @IsDateString({ strict: true })
   from?: string;
@@ -22,7 +22,9 @@ export class TitleUsageQueryDto {
   @IsInt()
   @Min(1)
   collectionId?: number;
+}
 
+export class TitleUsageQueryDto extends TitleUsageFilterDto {
   @IsOptional()
   @Type(() => Number)
   @IsInt()

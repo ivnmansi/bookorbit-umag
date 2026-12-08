@@ -1,17 +1,32 @@
-import { BadRequestException, Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable, Logger } from '@nestjs/common';
 import type { TitleUsageResponse } from '@bookorbit/types';
 
 import { LibraryScopeService } from '../../common/library-scope/library-scope.service';
 import type { RequestUser } from '../../common/types/request-user';
+import { sanitizeLogValue } from '../../common/utils/log-sanitize.utils';
 import { CollectionService } from '../collection/collection.service';
-import type { TitleUsageQueryDto } from './dto/title-usage-query.dto';
-import { UsageStatsRepository } from './usage-stats.repository';
+import type { TitleUsageFilterDto, TitleUsageQueryDto } from './dto/title-usage-query.dto';
+import { titleUsageCsvHeader, titleUsageCsvLine } from './title-usage-csv';
+import { type TitleUsageScope, UsageStatsRepository } from './usage-stats.repository';
 
 const DEFAULT_RANGE_DAYS = 30;
 const DAY_MS = 24 * 60 * 60 * 1000;
+const EXPORT_BATCH_SIZE = 500;
+
+interface DateRange {
+  from: string;
+  to: string;
+}
+
+export interface TitleUsageExport {
+  filename: string;
+  rows: AsyncGenerator<string>;
+}
 
 @Injectable()
 export class UsageStatsService {
+  private readonly logger = new Logger(UsageStatsService.name);
+
   constructor(
     private readonly repository: UsageStatsRepository,
     private readonly libraryScope: LibraryScopeService,
@@ -19,29 +34,62 @@ export class UsageStatsService {
   ) {}
 
   async titleUsage(user: RequestUser, query: TitleUsageQueryDto): Promise<TitleUsageResponse> {
-    const to = query.to ? startOfUtcDay(new Date(query.to)) : startOfUtcDay(new Date());
-    const from = query.from ? startOfUtcDay(new Date(query.from)) : new Date(to.getTime() - (DEFAULT_RANGE_DAYS - 1) * DAY_MS);
-    if (from > to) throw new BadRequestException('"from" must be on or before "to"');
-
-    const libraryIds = await this.resolveLibraryIds(user, query.libraryId);
-    // Throws NotFound/Forbidden unless the collection is the admin's own, public, or the admin is a superuser.
-    if (query.collectionId !== undefined) await this.collections.findOne(query.collectionId, user);
-
-    const range = { from: toIsoDate(from), to: toIsoDate(to) };
-    if (libraryIds?.length === 0) return { items: [], total: 0, page: query.page, pageSize: query.pageSize, ...range };
-
-    const result = await this.repository.titleUsage({
-      from,
-      toExclusive: new Date(to.getTime() + DAY_MS),
-      libraryIds,
-      collectionId: query.collectionId,
-      page: query.page,
-      pageSize: query.pageSize,
-      sortBy: query.sortBy,
-      sortDir: query.sortDir,
-    });
+    const { scope, range } = await this.resolveScope(user, query);
+    const result =
+      scope.libraryIds?.length === 0
+        ? { items: [], total: 0 }
+        : await this.repository.titleUsage({ ...scope, page: query.page, pageSize: query.pageSize, sortBy: query.sortBy, sortDir: query.sortDir });
 
     return { items: result.items, total: result.total, page: query.page, pageSize: query.pageSize, ...range };
+  }
+
+  /** Access is checked here, before the response starts, so a denied export answers 403 rather than a broken stream. */
+  async exportTitleUsage(user: RequestUser, filter: TitleUsageFilterDto): Promise<TitleUsageExport> {
+    const { scope, range } = await this.resolveScope(user, filter);
+    return { filename: `uso-por-titulo_${range.from}_${range.to}.csv`, rows: this.csvRows(user, scope, range) };
+  }
+
+  private async *csvRows(user: RequestUser, scope: TitleUsageScope, range: DateRange): AsyncGenerator<string> {
+    const start = Date.now();
+    const ids = `userId=${user.id} libraryIds=${scope.libraryIds?.join(',') ?? 'all'} collectionId=${scope.collectionId ?? 'none'}`;
+    let exported = 0;
+    this.logger.log(`[usage_stats.export_titles] [start] ${ids} from=${range.from} to=${range.to} - title usage export started`);
+    try {
+      yield titleUsageCsvHeader();
+      if (scope.libraryIds?.length !== 0) {
+        let afterBookId = 0;
+        for (;;) {
+          const batch = await this.repository.titleUsageBatch(scope, afterBookId, EXPORT_BATCH_SIZE);
+          for (const item of batch) yield titleUsageCsvLine(item);
+          exported += batch.length;
+          if (batch.length < EXPORT_BATCH_SIZE) break;
+          afterBookId = batch[batch.length - 1].bookId;
+        }
+      }
+      this.logger.log(`[usage_stats.export_titles] [end] ${ids} durationMs=${Date.now() - start} exported=${exported} - title usage export finished`);
+    } catch (err: unknown) {
+      const errorClass = err instanceof Error ? err.constructor.name : 'Error';
+      const error = err instanceof Error ? err.message : String(err);
+      this.logger.error(
+        `[usage_stats.export_titles] [fail] ${ids} durationMs=${Date.now() - start} exported=${exported} errorClass=${errorClass} error="${sanitizeLogValue(error)}" - title usage export failed`,
+      );
+      throw err;
+    }
+  }
+
+  private async resolveScope(user: RequestUser, filter: TitleUsageFilterDto): Promise<{ scope: TitleUsageScope; range: DateRange }> {
+    const to = filter.to ? startOfUtcDay(new Date(filter.to)) : startOfUtcDay(new Date());
+    const from = filter.from ? startOfUtcDay(new Date(filter.from)) : new Date(to.getTime() - (DEFAULT_RANGE_DAYS - 1) * DAY_MS);
+    if (from > to) throw new BadRequestException('"from" must be on or before "to"');
+
+    const libraryIds = await this.resolveLibraryIds(user, filter.libraryId);
+    // Throws NotFound/Forbidden unless the collection is the admin's own, public, or the admin is a superuser.
+    if (filter.collectionId !== undefined) await this.collections.findOne(filter.collectionId, user);
+
+    return {
+      scope: { from, toExclusive: new Date(to.getTime() + DAY_MS), libraryIds, collectionId: filter.collectionId },
+      range: { from: toIsoDate(from), to: toIsoDate(to) },
+    };
   }
 
   /** null means every library, so the query needs no library filter. */

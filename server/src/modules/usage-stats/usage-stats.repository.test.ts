@@ -79,4 +79,15 @@ describe('UsageStatsRepository', () => {
       expect(call.params.slice(2, 5)).toEqual([1, 2, 9]);
     }
   });
+
+  it('reads export batches by ascending book id after the last one seen', async () => {
+    const { repo, calls } = makeRepository();
+
+    await repo.titleUsageBatch({ ...query, libraryIds: [1] }, 400, 500);
+
+    expect(calls).toHaveLength(1);
+    expect(calls[0]!.text).toContain('"reading_sessions"."book_id" > $4');
+    expect(calls[0]!.text).toMatch(/order by "reading_sessions"\."book_id" asc limit \$5$/);
+    expect(calls[0]!.params.slice(2)).toEqual([1, 400, 500]);
+  });
 });
