@@ -1,6 +1,7 @@
 import type { Component } from 'vue'
 import {
   Activity,
+  BarChart3,
   AudioLines,
   Bell,
   BookMarked,
@@ -500,6 +501,15 @@ export const SETTINGS_NAV: readonly SettingsNavGroup[] = [
             icon: Activity,
             keywords: 'activity session login usage reading insights',
             isVisible: anyPermission('view_user_activity'),
+          },
+          {
+            id: 'usage-stats',
+            routeName: 'settings-admin-usage-stats',
+            labelKey: 'settings.admin.tabs.usage-stats',
+            descriptionKey: 'settings.nav.descriptions.usageStats',
+            icon: BarChart3,
+            keywords: 'usage statistics titles reading export csv excel accreditation',
+            isVisible: anyPermission(Permission.ViewUserActivity),
           },
           {
             id: 'magic-links',

@@ -1597,7 +1597,8 @@
         "tts": "Text-to-Speech",
         "ai": "AI",
         "server-fonts": "Server Fonts",
-        "api-keys": "API keys"
+        "api-keys": "API keys",
+        "usage-stats": "Usage by title"
       },
       "tts": {
         "title": "Providers",
@@ -5183,7 +5184,8 @@
         "adminTts": "Text-to-speech engines available to every reader on this server.",
         "adminAi": "AI providers, models and spending limits for AI features.",
         "apiKeys": "Keys that let scripts and other apps use BookOrbit as you.",
-        "adminApiKeys": "Allow API keys on this server and limit how long they last."
+        "adminApiKeys": "Allow API keys on this server and limit how long they last.",
+        "usageStats": "Reading usage per title, exportable to Excel."
       },
       "backToApp": "Back to library",
       "pageDescriptions": {
@@ -5958,6 +5960,40 @@
         "more": "+{count} more",
         "startingLibraries": "Starting libraries",
         "startingLibrariesHint": "Viewer access granted automatically to every new account."
+      }
+    },
+    "titleUsage": {
+      "title": "Usage by title",
+      "subtitle": "Reading sessions, distinct readers and reading time per title for the selected period.",
+      "filters": {
+        "from": "From",
+        "to": "To",
+        "library": "Library",
+        "allLibraries": "All libraries",
+        "collection": "Collection",
+        "allCollections": "All collections",
+        "apply": "Apply"
+      },
+      "export": "Export CSV",
+      "columns": {
+        "title": "Title",
+        "sessions": "Sessions",
+        "readers": "Readers",
+        "readingSeconds": "Minutes read"
+      },
+      "total": "{count, plural, one {# title with activity} other {# titles with activity}}",
+      "unknownTitle": "Untitled",
+      "empty": {
+        "title": "No reading activity",
+        "description": "No title was read in this period with the selected filters."
+      },
+      "errors": {
+        "load": "Could not load usage statistics.",
+        "export": "Could not export the CSV file."
+      },
+      "pagination": {
+        "label": "Usage by title pages",
+        "page": "Page {page} of {totalPages}"
       }
     }
   },
@@ -18339,7 +18375,8 @@
       "server-fonts": "Server Fonts",
       "tts": "Text-to-Speech",
       "ai": "AI",
-      "api-keys": "API Keys"
+      "api-keys": "API Keys",
+      "usage-stats": "Usage by title"
     },
     "system": {
       "file-naming": "File Naming",

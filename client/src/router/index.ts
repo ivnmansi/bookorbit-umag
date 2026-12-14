@@ -465,6 +465,17 @@ export const routes: RouteRecordRaw[] = [
             meta: { maxWidth: 'max-w-6xl', title: () => t('titles.admin.account-activity') },
           },
           {
+            path: 'admin/usage-stats',
+            name: 'settings-admin-usage-stats',
+            component: () => import('@/features/admin/TitleUsagePage.vue'),
+            meta: {
+              maxWidth: 'max-w-6xl',
+              requiredPermission: Permission.ViewUserActivity,
+              permissionFallback: 'settings-account-profile',
+              title: () => t('titles.admin.usage-stats'),
+            },
+          },
+          {
             path: 'admin/magic-links',
             name: 'settings-admin-magic-links',
             component: () => import('@/features/settings/MagicLinksSettings.vue'),

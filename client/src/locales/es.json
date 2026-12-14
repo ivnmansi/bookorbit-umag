@@ -1531,7 +1531,8 @@
         "tts": "Texto a voz",
         "ai": "IA",
         "server-fonts": "Fuentes del servidor",
-        "api-keys": "Claves API"
+        "api-keys": "Claves API",
+        "usage-stats": "Uso por título"
       },
       "tts": {
         "title": "Proveedores",
@@ -4425,7 +4426,8 @@
         "readerTts": "Predeterminados de voz de lectura en voz alta, velocidad y narración.",
         "adminTts": "Motores de conversión de texto a voz disponibles para todos los lectores de este servidor.",
         "apiKeys": "Claves que permiten que scripts y otras aplicaciones usen BookOrbit como tú.",
-        "adminApiKeys": "Permite las claves API en este servidor y limita cuánto tiempo duran."
+        "adminApiKeys": "Permite las claves API en este servidor y limita cuánto tiempo duran.",
+        "usageStats": "Uso de lectura por título, exportable a Excel."
       },
       "backToApp": "Volver a la biblioteca",
       "pageDescriptions": {
@@ -5137,6 +5139,40 @@
         "appliesTo": "Se aplica al auto-registro y OIDC",
         "startingLibraries": "Bibliotecas iniciales",
         "startingLibrariesHint": "Acceso de Observador concedido automáticamente a todas las cuentas nuevas."
+      }
+    },
+    "titleUsage": {
+      "title": "Uso por título",
+      "subtitle": "Sesiones de lectura, lectores distintos y tiempo de lectura por título en el período seleccionado.",
+      "filters": {
+        "from": "Desde",
+        "to": "Hasta",
+        "library": "Biblioteca",
+        "allLibraries": "Todas las bibliotecas",
+        "collection": "Colección",
+        "allCollections": "Todas las colecciones",
+        "apply": "Aplicar"
+      },
+      "export": "Exportar CSV",
+      "columns": {
+        "title": "Título",
+        "sessions": "Sesiones",
+        "readers": "Lectores",
+        "readingSeconds": "Minutos leídos"
+      },
+      "total": "{count, plural, one {# título con actividad} other {# títulos con actividad}}",
+      "unknownTitle": "Sin título",
+      "empty": {
+        "title": "Sin actividad de lectura",
+        "description": "Ningún título se leyó en este período con los filtros seleccionados."
+      },
+      "errors": {
+        "load": "No se pudieron cargar las estadísticas de uso.",
+        "export": "No se pudo exportar el archivo CSV."
+      },
+      "pagination": {
+        "label": "Páginas de uso por título",
+        "page": "Página {page} de {totalPages}"
       }
     }
   },
@@ -15361,7 +15397,8 @@
       "oidc": "OIDC/SSO",
       "server-fonts": "Fuentes del servidor",
       "tts": "Texto a voz",
-      "api-keys": "Claves API"
+      "api-keys": "Claves API",
+      "usage-stats": "Uso por título"
     },
     "system": {
       "file-naming": "Nomenclatura de archivos",

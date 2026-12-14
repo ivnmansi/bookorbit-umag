@@ -37,7 +37,11 @@ individual. No existe una vista administrativa de uso por título.
       `collectionId`). Descarga `uso-por-titulo_<desde>_<hasta>.csv` en streaming, por lotes de 500 títulos
       ordenados por ID de libro. Minutos con coma decimal y títulos protegidos contra fórmulas de Excel.
 - [ ] Opcional para acreditación: desglose por tipo de usuario / carrera, si llega desde los grupos OIDC.
-- [ ] Pantalla en el panel de administración (`client/src/features/admin`) con la tabla y el botón de exportar.
+- [x] Pantalla en el panel de administración (`client/src/features/admin`) con la tabla y el botón de exportar.
+      Hecho: Ajustes → Usuarios y acceso → "Uso por título" (`/settings/admin/usage-stats`), visible solo con
+      `ViewUserActivity`. `TitleUsagePage.vue` + `composables/useTitleUsage.ts`: filtros de fechas, biblioteca y
+      colección, orden por columna, paginación y botón "Exportar CSV". Textos en `en.json` y `es.json`
+      (`adminFeature.titleUsage`). Archivos tocados de upstream: `router/index.ts` y `settings/lib/settings-nav.ts`.
 - [ ] Tests del repositorio (consulta de agregación) y del controlador (permiso y formato CSV).
 - [ ] Verificar que se registre la apertura de un PDF aunque el usuario lo lea solo unos segundos.
       Si no queda una sesión, agregar un evento de "consulta" al abrir el título.
@@ -81,7 +85,8 @@ del fork (p. ej. `UMAG_MODE=true`) en lugar de borrar código, para no romper lo
       Book Dock, admin, estadísticas nuevas). Las de funciones ocultas pueden quedar sin traducir.
 - [ ] Idealmente subirlas a Crowdin del proyecto original en vez de mantenerlas solo en el fork
       (ver `docs/LOCALIZATION.md`), así no hay conflictos en cada merge.
-- [ ] Dejar el español como idioma por defecto para usuarios nuevos (hoy `DEFAULT_LOCALE` es `en`).
+- [x] Dejar el español como idioma por defecto para usuarios nuevos.
+      Hecho: `client/src/stores/locale.ts` parte en `es` si el usuario no eligió otro idioma (ya no usa el del navegador).
 
 ---
 
