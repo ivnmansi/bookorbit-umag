@@ -410,7 +410,12 @@ export class BookController {
     @Res() reply: FastifyReply,
     @Headers('if-range') ifRange?: string,
     @Headers('if-none-match') ifNoneMatch?: string,
+    @Headers('sec-fetch-dest') fetchDest?: string,
   ) {
+    // UMAG fork: the readers fetch this route; opening it as a page would hand the file to readers without download rights.
+    if (fetchDest && fetchDest !== 'empty' && !user.isSuperuser && !user.permissions.includes(Permission.LibraryDownload)) {
+      throw new ForbiddenException(`Missing permission: ${Permission.LibraryDownload}`);
+    }
     const file = await this.bookService.getFileInfo(fileId, user);
     if (resolveAudioMimeType(file.format)) throw new NotFoundException('File route not found');
 

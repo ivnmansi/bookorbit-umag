@@ -66,10 +66,26 @@ del fork (p. ej. `UMAG_MODE=true`) en lugar de borrar código, para no romper lo
 
 ### 1.3 Bloquear la descarga de archivos: RF4, riesgo de derechos de autor · prioridad alta
 
-- [ ] Confirmar que, sin el permiso `LibraryDownload`, el lector web funciona y no hay otra vía de
+- [x] Confirmar que, sin el permiso `LibraryDownload`, el lector web funciona y no hay otra vía de
       descarga (botón "descargar", OPDS, exportes, URL directa del archivo, envío por correo).
-- [ ] Si el lector de PDF entrega el archivo completo al navegador, evaluar si hace falta algo más
+      Revisado: - Botones de descarga en la interfaz: se ocultan sin `LibraryDownload`, y el servidor exige el permiso en
+      `files/:id/download`, `audioless-epub/download`, `export`, `metadata-export` y `watch-download`. - OPDS, Kobo, KOReader, correo y API keys: cada uno exige su propio permiso (`OpdsAccess`, `KoboSync`,
+      `KoreaderSync`, `EmailSend`, `ApiKeys`). Los permisos iniciales de cuentas nuevas vienen vacíos. - El lector de PDF no tiene botón de descargar ni de imprimir. - **Fuga encontrada:** `GET /api/v1/books/files/:id/serve` (la ruta que usa el lector) no pedía
+      `LibraryDownload`, y como la sesión también va en cookie, bastaba con pegar esa URL en el navegador para
+      abrir el PDF y guardarlo.
+- [x] Si el lector de PDF entrega el archivo completo al navegador, evaluar si hace falta algo más
       (por ejemplo, impedir la descarga directa desde el endpoint del archivo). Documentar el límite.
+      Hecho: `serveFile` en `server/src/modules/book/book.controller.ts` responde 403 si el navegador abre la
+      ruta como página, `iframe`, `embed` u `object` (cabecera `Sec-Fetch-Dest` distinta de `empty`) y el usuario
+      no tiene `LibraryDownload`. Los lectores piden el archivo con `fetch` y siguen funcionando. Tests en
+      `book.controller.test.ts`.
+      **Límite (documentado, no se puede cerrar del todo):** para mostrar un PDF en el navegador hay que
+      entregarle el archivo. Un usuario con conocimientos técnicos todavía puede sacarlo desde las herramientas de
+      desarrollo (pestaña Red) o con un script que use su cookie de sesión. También quedan fuera los navegadores
+      antiguos que no envían `Sec-Fetch-Dest`. Cerrarlo del todo requeriría renderizar las páginas como imágenes en el
+      servidor, que es un cambio grande. Para el uso previsto (impedir la descarga casual) basta con:
+      no asignar `LibraryDownload`, `OpdsAccess`, `KoboSync`, `KoreaderSync`, `EmailSend` ni `ApiKeys` a los lectores,
+      y dejar vacíos los permisos iniciales (Admin → Usuarios → valores por defecto de cuentas nuevas).
 
 ### 1.4 Identidad institucional: RNF1, imagen de la Biblioteca · prioridad baja
 

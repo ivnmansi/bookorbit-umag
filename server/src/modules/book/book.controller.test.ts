@@ -320,6 +320,28 @@ describe('BookController', () => {
     expect(headers['Content-Disposition']).toBe(`inline; filename="book.epub"; filename*=UTF-8''book.epub`);
   });
 
+  it('refuses to open the file as a page for users without the download permission', async () => {
+    const { controller, bookService } = makeController();
+    const { reply } = makeReply();
+
+    for (const dest of ['document', 'iframe', 'embed', 'object']) {
+      await expect(controller.serveFile(1, makeUser(), undefined, reply, undefined, undefined, dest)).rejects.toBeInstanceOf(ForbiddenException);
+    }
+    expect(bookService.getFileInfo).not.toHaveBeenCalled();
+  });
+
+  it('still serves the readers and users allowed to download', async () => {
+    const { controller, bookService } = makeController();
+    bookService.getFileInfo.mockResolvedValue({ path: '/tmp/book.pdf', size: 100, format: 'pdf', bookId: 5, originalFilename: 'book.pdf' });
+    const downloader = { ...makeUser(), permissions: [Permission.LibraryDownload] };
+
+    await controller.serveFile(1, makeUser(), undefined, makeReply().reply, undefined, undefined, 'empty');
+    await controller.serveFile(1, downloader, undefined, makeReply().reply, undefined, undefined, 'document');
+    await controller.serveFile(1, { ...makeUser(), isSuperuser: true }, undefined, makeReply().reply, undefined, undefined, 'document');
+
+    expect(bookService.getFileInfo).toHaveBeenCalledTimes(3);
+  });
+
   it('serves partial content for valid byte ranges', async () => {
     const { controller, bookService } = makeController();
     const { reply, headers } = makeReply();
