@@ -299,16 +299,34 @@ Por eso el cambio de nombre se aplica siempre, no depende de `UMAG_MODE`.
 
 ### 1.5 Traducción al español: RNF1
 
+**Prioridad media.** `client/src/locales/es.json` tenía **12.673 de 15.547 claves** (faltaban 2.874). Ahora tiene
+**13.952**: faltan 1.595, todas de funciones que el fork oculta o no usa.
+
 **Hecho:**
 
 - [x] Español como idioma por defecto para usuarios nuevos: `client/src/stores/locale.ts` parte en `es` si el
       usuario no eligió otro idioma (ya no usa el del navegador).
+- [x] **Traducidas 1.279 claves** de las pantallas que se usan: lector (PDF, cómics, notas), biblioteca, filtros y
+      orden, ediciones, series, géneros y etiquetas, subrayados, historial de lectura, Book Dock, tareas en segundo
+      plano, administración de usuarios y permisos, auditoría, resumen de configuración y notificaciones.
+  - Se revisó el catálogo del proyecto original (upstream): no tenía estas claves en español (solo 13 de las 1.279).
+  - `pnpm validate:locales` pasa (variables y plurales correctos).
+- [x] Test `AuthAppearanceToolbar.spec.ts` actualizado: ahora espera "Español" como idioma inicial.
+- [x] `client/vitest.config.ts` fija `VITE_UMAG_MODE=false` en los tests, para que un `client/.env` local con el modo
+      UMAG activo no los haga fallar.
+
+**Quedan sin traducir** (a propósito): solicitudes de libros, IA y guías de lectura, Kobo, KOReader, OPDS,
+Hardcover, Readwise, StoryGraph, logros, novedades, texto a voz y lectura en voz alta. Se ven en inglés solo si se
+activan.
 
 **Pendiente:**
 
-- [ ] Arreglar el test `client/src/features/auth/components/__tests__/AuthAppearanceToolbar.spec.ts`
-      ("names the current language on its picker button"): espera inglés por defecto y falla desde que el idioma
-      por defecto es español.
+- [ ] Revisar las traducciones nuevas en las pantallas reales: fueron hechas sin ver el contexto visual, y algunas
+      etiquetas cortas pueden quedar largas o ambiguas.
+- [ ] Algunos textos dicen "BookOrbit" (por ejemplo "Libro en BookOrbit" al importar subrayados). Decidir si se
+      cambian por "el repositorio" (ver 1.4).
+- [ ] Idealmente subir las traducciones a Crowdin del proyecto original en vez de mantenerlas solo en el fork
+      (ver `docs/LOCALIZATION.md`), así no hay conflictos en cada merge. Requiere cuenta en el Crowdin de BookOrbit.
 
 ---
 

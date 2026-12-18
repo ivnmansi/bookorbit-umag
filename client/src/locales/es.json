@@ -151,8 +151,23 @@
         "topGlow": {
           "label": "Brillo superior",
           "hint": "Hasta dónde se extiende el brillo de acento hacia abajo en la página. Desliza el control completamente hacia la izquierda para desactivarlo.",
+          "hintSpill": "Qué tan intenso es el brillo de acento. Sobre 100 %, su luz también cae sobre las tarjetas de abajo. Desliza hasta el extremo izquierdo para apagarlo.",
           "value": "{value}%",
           "off": "Desactivado"
+        },
+        "glowTexture": {
+          "label": "Textura del brillo",
+          "hint": "El dibujo bajo el brillo superior. Se desvanece con el brillo, así que un alcance mayor muestra más de él.",
+          "options": {
+            "warp": "Curvatura",
+            "starfield": "Campo de estrellas",
+            "constellations": "Constelaciones",
+            "star-trails": "Estelas de estrellas",
+            "milky-way": "Vía Láctea",
+            "galaxy": "Galaxia",
+            "squares": "Cuadrados",
+            "none": "Ninguna"
+          }
         },
         "accents": {
           "grey": "Gris",
@@ -512,6 +527,10 @@
       },
       "behavior": {
         "title": "Comportamiento de la biblioteca",
+        "highlightPeek": {
+          "label": "Abrir subrayados en modo Peek",
+          "hint": "Ir a un subrayado no cambia tu progreso de lectura ni el estado de lectura"
+        },
         "filterPreview": {
           "label": "Mostrar vista previa de filtro predeterminado",
           "hint": "Expandir el filtro activo y ordenar el resumen al abrir un SmartScope"
@@ -572,16 +591,45 @@
         }
       },
       "libraryVisibility": {
+        "intro": "Oculta una biblioteca de cualquiera de estos lugares. Sigue en el menú lateral, en la búsqueda y en su propia página, y si la eliges en un filtro de biblioteca de Series o Estadísticas se sigue mostrando.",
         "librariesLabel": "Bibliotecas",
+        "showEverywhere": "Mostrar en todas partes",
+        "shownAgain": "Todas las bibliotecas se muestran de nuevo",
+        "saveFailed": "No se pudo guardar la visibilidad de las bibliotecas",
+        "tableLabel": "Visibilidad de bibliotecas",
+        "libraryColumn": "Biblioteca",
+        "noLibraries": "Todavía no hay bibliotecas que mostrar.",
+        "shown": "Visible",
+        "hidden": "Oculta",
+        "toggleLabel": "Ocultar {library} en {place}",
+        "books": "{count, plural, one {# libro} other {# libros}}",
+        "hiddenFrom": "oculta en {places}",
+        "hiddenInOne": "Oculta en {place}",
+        "hiddenInMany": "Oculta en {count} lugares",
+        "hiddenEverywhere": "Oculta en todas partes",
+        "legendLabel": "{place}:",
+        "newLibraries": "Las bibliotecas que se agreguen después se muestran en todas partes hasta que se oculten aquí.",
         "syncLabel": "Sincronizar",
+        "syncHint": "La página de cada servicio tiene su propia lista de bibliotecas que nunca se sincronizan.",
+        "syncHintOne": "Su página de ajustes tiene su propia lista de bibliotecas que nunca se sincronizan.",
         "places": {
           "shelves": {
-            "short": "Estanterías"
+            "label": "Estantes de lectura",
+            "short": "Estanterías",
+            "inSentence": "los estantes de lectura",
+            "covers": "Seguir leyendo, Seguir escuchando, Siguiente en la serie, Descubre algo nuevo y el widget Leyendo ahora, en el panel, en iOS y en el catálogo de KOReader."
+          },
+          "series": {
+            "label": "Series",
+            "short": "Series",
+            "inSentence": "Series",
+            "covers": "La página Series y su contador en el menú lateral. Una serie repartida entre bibliotecas conserva los libros de las bibliotecas que siguen visibles."
           },
           "stats": {
             "label": "Estadísticas",
             "short": "Estadísticas",
-            "inSentence": "Estadísticas"
+            "inSentence": "Estadísticas",
+            "covers": "Estadísticas, historial de lectura, Resumen del año y los widgets de lectura del panel, como tu meta y tu racha. La lectura se sigue registrando, así que al volver a mostrar la biblioteca sus cifras vuelven."
           }
         }
       },
@@ -591,6 +639,7 @@
         "icons": "Iconos",
         "layout": "Diseño",
         "behavior": "Comportamiento",
+        "library-visibility": "Visibilidad de bibliotecas",
         "language": "Idioma"
       }
     },
@@ -1785,6 +1834,12 @@
     "integrations": {
       "title": "Integraciones",
       "subtitle": "Conecta servicios externos para sincronizar tus datos de lectura y destacados.",
+      "excludedLibraries": {
+        "none": "Ninguna",
+        "menuLabel": "Nunca sincronizar",
+        "noLibraries": "Todavía no hay bibliotecas.",
+        "appliesOnSave": "Se aplica al pulsar Guardar."
+      },
       "noPermission": "No tienes permiso para usar ninguna integración.",
       "tabs": {
         "hardcover": "Hardcover",
@@ -1809,6 +1864,7 @@
         "authors": "Autores",
         "publisher": "Editorial",
         "publishedYear": "Año de publicación",
+        "originalPublishedYear": "Primera publicación",
         "language": "Idioma",
         "pageCount": "Recuento de páginas",
         "isbn": "ISBNs",
@@ -1985,6 +2041,7 @@
             "publisher": "Sin editorial",
             "isbn": "Sin ISBN",
             "publishedYear": "Sin año de publicación",
+            "originalPublishedYear": "Sin año de primera publicación",
             "language": "Sin idioma",
             "pageCount": "Sin número de páginas",
             "communityRating": "Sin calificación de la comunidad",
@@ -2983,10 +3040,17 @@
         "thresholdIgnored": "(ignorado en modo solo integrado)",
         "destinationLibrary": "Biblioteca de destino",
         "selectLibrary": "Elige una biblioteca...",
+        "noDefaultLibrary": "Ninguna: solo archivos con destino",
+        "defaultLibraryHint": "Los archivos con un destino propio se archivan ahí. Esta biblioteca recibe el resto; sin ninguna, esperan revisión.",
         "metadataMode": "Modo de metadatos",
         "metadataModeSafeMerge": "Fusión segura (recomendado)",
         "metadataModeFetchedOnly": "Solo obtenido",
         "metadataModeEmbeddedOnly": "Solo integrado",
+        "metadataModeHint": {
+          "safe_merge": "Usa lo que encontraron los proveedores donde lo tengan, y los datos del propio archivo en lo demás. Tus ediciones siempre tienen prioridad.",
+          "fetched_only": "Usa solo lo que encontraron los proveedores e ignora los datos del propio archivo. Tus ediciones siempre tienen prioridad.",
+          "embedded_only": "Usa solo los datos del propio archivo y archiva todo archivo listo, sea cual sea su coincidencia. Tus ediciones siempre tienen prioridad."
+        },
         "destinationFolder": "Carpeta de destino",
         "selectFolder": "Elige una carpeta...",
         "saveSettingFailed": "No se pudo guardar el ajuste",
@@ -2998,7 +3062,82 @@
         "destinationLibraryUpdated": "Biblioteca de destino actualizada",
         "destinationFolderUpdated": "Carpeta de destino actualizada",
         "confidenceThresholdUpdated": "Umbral de confianza actualizado",
-        "metadataModeUpdated": "Modo de metadatos actualizado"
+        "metadataModeUpdated": "Modo de metadatos actualizado",
+        "docks": {
+          "subtitle": "Carpetas de entrada y archivado por biblioteca.",
+          "containerPathHint": "Los archivos que se dejan aquí van a Sin clasificar. El dock de cada biblioteca es una carpeta dentro de _libraries, creada al activar su dock. Se admiten subcarpetas.",
+          "defaults": "Valores por defecto",
+          "autoFetchDefaultHint": "Cada dock obtiene metadatos cuando llega un archivo, salvo que su propia configuración diga otra cosa.",
+          "autoFile": "Archivar automáticamente",
+          "autoFileDefaultHint": "Los archivos con una coincidencia igual o mayor a la de abajo se archivan sin revisión, salvo que un dock diga otra cosa.",
+          "title": "Docks",
+          "defaultExplained": "\"Por defecto\" sigue la configuración de arriba.",
+          "columnLibrary": "Biblioteca",
+          "columnAutoFile": "Archivar automáticamente",
+          "columnFiling": "Archivado",
+          "columnExtras": "Extras",
+          "columnOn": "Activo",
+          "unsortedHint": "La raíz del dock. Siempre activa.",
+          "unsortedAlwaysOn": "Sin clasificar siempre está activo",
+          "unsortedDescription": "La raíz del dock. Siempre activa y usa los valores por defecto.",
+          "unsortedLibrary": "Biblioteca para archivos sin una",
+          "unsortedOnly": "Solo Sin clasificar",
+          "unsortedSaved": "Configuración de Sin clasificar guardada",
+          "noDock": "Sin dock",
+          "oldName": "Nombre anterior",
+          "oldNameHint": "La biblioteca cambió de nombre; la carpeta conservó el suyo",
+          "noFolder": "Sin carpeta",
+          "default": "Por defecto",
+          "defaultValue": "Por defecto ({value})",
+          "ownValue": "Valor propio",
+          "on": "Activo",
+          "off": "Inactivo",
+          "none": "Ninguno",
+          "joinsBooks": "Une libros",
+          "filingMove": "Mover",
+          "filingCopy": "Copiar",
+          "filingHardlink": "Enlace duro",
+          "dockOn": "Dock de {library}",
+          "dockOnLabel": "Dock activo",
+          "editDock": "Editar el dock {dock}",
+          "editTitle": "Dock de {library}",
+          "editDescription": "Los archivos que se dejan aquí se procesan y se archivan en {library}.",
+          "renamedCallout": "Esta biblioteca ahora se llama {library}. La carpeta de su dock conservó el nombre {folder}.",
+          "renameToMatch": "Renombrar la carpeta a {folder}",
+          "folder": "Carpeta",
+          "folderHint": "Renombrar mueve la carpeta y todo su contenido. Los scripts, clientes de descarga o herramientas de sincronización que usen la ruta anterior dejarán de funcionar.",
+          "folderCaseHint": "Los nombres de carpeta no distinguen mayúsculas.",
+          "filesInto": "Archiva en",
+          "fetchAndFile": "Obtener y archivar",
+          "autoFetch": "Obtener metadatos automáticamente",
+          "matchNeeded": "Coincidencia necesaria",
+          "thisDockOnly": "Solo este dock",
+          "autoJoin": "Unir libros coincidentes",
+          "autoJoinHint": "Agrega un archivo a un libro existente solo cuando comparten ISBN, ASIN o id de proveedor. El título y el autor por sí solos nunca los unen.",
+          "keepOriginal": "Conservar originales",
+          "keepOriginalHint": "Crea enlaces duros en la biblioteca y deja el archivo aquí para un cliente de descarga. Copia cuando no se puede crear un enlace duro.",
+          "turnOnTitle": "Activar el dock de {library}",
+          "turnOnDescription": "Los archivos que se dejan en su carpeta se procesan, se nombran y se archivan en {library} con la configuración por defecto.",
+          "turnOnExisting": "Ya existe una carpeta llamada {folder} en _libraries. El dock la usa y toma sus archivos.",
+          "unownedFolders": "Carpetas sin dock",
+          "error": {
+            "generic": "No se pudo cambiar el dock. Inténtalo de nuevo.",
+            "LIBRARY_DOCK_NOT_FOUND": "Esta biblioteca no tiene dock.",
+            "LIBRARY_DOCK_NOT_ENABLED": "Este dock está desactivado.",
+            "LIBRARY_DOCK_EXISTS": "Esta biblioteca ya tiene un dock.",
+            "LIBRARY_DOCK_BUSY": "Todavía se están procesando archivos de este dock. Inténtalo de nuevo cuando terminen.",
+            "LIBRARY_DOCK_TARGET_FOLDER_INVALID": "Esa carpeta no pertenece a esta biblioteca.",
+            "LIBRARY_DOCK_FOLDER_NAME_INVALID": "Ese nombre de carpeta no se puede usar.",
+            "LIBRARY_DOCK_FOLDER_NAME_TAKEN": "Otro dock ya usa ese nombre de carpeta.",
+            "LIBRARY_DOCK_FOLDER_EXISTS": "Ya existe una carpeta con ese nombre en _libraries.",
+            "LIBRARY_DOCK_FOLDER_NOT_FOUND": "Esa carpeta ya no está en _libraries.",
+            "LIBRARY_DOCK_FOLDER_OWNED": "Un dock ya es dueño de esa carpeta.",
+            "LIBRARY_DOCK_FOLDER_NOT_EMPTY": "La carpeta todavía tiene archivos.",
+            "LIBRARY_DOCK_FOLDER_UNWRITABLE": "No se puede escribir en la carpeta del dock.",
+            "LIBRARY_DOCK_OTHER_FILESYSTEM": "La carpeta está en un disco distinto al del dock.",
+            "LIBRARY_DOCKS_FOLDER_IS_BOOK": "_libraries es un libro dentro de una biblioteca, así que los docks de biblioteca no pueden empezar hasta que se mueva."
+          }
+        }
       },
       "fileNaming": {
         "title": "Nomenclatura de archivos",
@@ -3087,9 +3226,14 @@
         "tokenSubtitle": "Subtítulo del libro",
         "tokenAuthors": "Autor(es), separados por comas",
         "tokenNarrators": "Narrador(es), separados por comas",
+        "tokenFirstPublishedYear": "Año de la primera publicación de la obra",
+        "tokenIndexedSeries": "Nombre de la serie por posición. Usa [0] para la principal y [1] para la segunda.",
+        "tokenIndexedSeriesIndex": "Número del libro en la serie elegida, con ceros a la izquierda",
+        "tokenIndexedVolume": "Volumen en la serie elegida, con ceros a la izquierda",
         "tokenYear": "Año de publicación",
         "tokenSeries": "Nombre de la serie",
         "tokenSeriesIndex": "Índice de la serie (con ceros a la izquierda)",
+        "tokenVolume": "Volumen de un capítulo o número (con ceros a la izquierda)",
         "tokenPublisher": "Editorial",
         "tokenIsbn": "ISBN-13",
         "tokenLanguage": "Idioma",
@@ -3231,9 +3375,11 @@
         "previewWithAria": "Vista previa con {title}",
         "previewBook": {
           "sample": "Libro de ejemplo",
+          "multipleSeries": "Dos series con distintos números de libro",
           "longTitle": "Título largo y serie",
           "longSubtitle": "Subtítulo largo",
           "manyAuthors": "Cinco autores",
+          "comicIssue": "Número de cómic en el volumen 2",
           "audiobook": "Audiolibro",
           "standalone": "Ninguna serie"
         },
@@ -3865,6 +4011,11 @@
           "apiKeyWillClear": "La clave API almacenada se quita al guardar",
           "category": "Categoría",
           "categoryHint": "Etiqueta los torrents que añade BookOrbit, para que solo actúe sobre los suyos.",
+          "audiobookCategory": "Categoría de audiolibros",
+          "audiobookCategoryHint": "Las descargas de audiolibros van aquí. Déjalo vacío para usar la categoría de arriba.",
+          "comicCategory": "Categoría de cómics",
+          "comicCategoryHint": "Los lanzamientos CBZ, CBR y CB7 van aquí. Déjalo vacío para usar la categoría de arriba.",
+          "categoryOverridesNote": "Usa categorías que solo use BookOrbit. La carpeta de descarga de cada una necesita un mapeo de ruta abajo.",
           "priority": "Prioridad",
           "enabled": "Habilitado",
           "useHardlinks": "Usar enlaces fuertes",
@@ -4341,10 +4492,13 @@
           "failedAt": "último fallo hace: {time}"
         },
         "categoryLabel": "categoría {category}",
+        "audiobookCategoryLabel": "audiolibros en {category}",
+        "comicCategoryLabel": "cómics en {category}",
         "priorityLabel": "prioridad {priority}",
         "editClientName": "Editar {name}",
         "sections": {
           "connection": "Conexión",
+          "account": "Cuenta",
           "search": "Qué buscar",
           "access": "Acceso",
           "seeding": "Sembrando",
@@ -4397,6 +4551,7 @@
         "appearanceIcons": "Elige el estilo de icono usado en toda la aplicación.",
         "appearanceLayout": "Vista predeterminada de la biblioteca, densidad y espacio.",
         "appearanceBehavior": "Cómo reacciona la biblioteca mientras navegas y ordenas.",
+        "appearanceLibraryVisibility": "Oculta bibliotecas de los estantes de lectura, Series y Estadísticas.",
         "appearanceLanguage": "Idioma de interfaz y formatos regionales.",
         "readerEbook": "Fuentes, espaciado y comportamiento de páginas para eBooks.",
         "readerPdf": "Renderizado, zoom y ajuste de página para PDFs.",
@@ -4421,10 +4576,12 @@
         "oidc": "Proveedor de inicio de sesión único, reclamos y aprovisionamiento.",
         "serverFonts": "Fuentes instaladas para cada lector en este servidor.",
         "bookDock": "Acciones rápidas que se muestran en las páginas de los libros.",
+        "bookDockIntake": "Carpeta de entrada, obtención de metadatos y archivado automático de libros nuevos.",
         "auditLog": "¿Quién cambió qué, y cuándo.",
         "requests": "Fuentes, clientes de descarga y lo que sucede con un libro una vez descargado.",
         "readerTts": "Predeterminados de voz de lectura en voz alta, velocidad y narración.",
         "adminTts": "Motores de conversión de texto a voz disponibles para todos los lectores de este servidor.",
+        "adminAi": "Proveedores de IA, modelos y límites de gasto para las funciones de IA.",
         "apiKeys": "Claves que permiten que scripts y otras aplicaciones usen BookOrbit como tú.",
         "adminApiKeys": "Permite las claves API en este servidor y limita cuánto tiempo duran.",
         "usageStats": "Uso de lectura por título, exportable a Excel."
@@ -4437,6 +4594,7 @@
         "appearance-icons": "Sube tus propios iconos para usar junto con el conjunto integrado para bibliotecas, alcances inteligentes y colecciones.",
         "appearance-layout": "Tamaños de las portadas y espaciado de la cuadrícula de la biblioteca, la portada que se muestra para una serie oculta y cómo se distribuye la cuadrícula de autores.",
         "appearance-behavior": "Qué ocurre al abrir un libro desde una cuadrícula o una lista, si las series se agrupan en una sola ficha y si las solicitudes de libros aparecen en esta cuenta.",
+        "appearance-library-visibility": "Qué bibliotecas aparecen en tus estantes de lectura, en la página Series y en tus estadísticas.",
         "appearance-language": "El idioma que usa BookOrbit para los menús, etiquetas y mensajes, y los formatos regionales para las fechas y los números.",
         "reader-ebook": "Ajustes predeterminados del lector de eBooks: si los libros nuevos se abren con tus ajustes, el flujo de páginas y las columnas, el tema y la tipografía tales como la fuente, el tamaño y el espaciado.",
         "reader-pdf": "Cómo se abren los PDF: página por página o en desplazamiento continuo, qué página inicia la vista a doble página y el ajuste de zoom predeterminado.",
@@ -4840,12 +4998,49 @@
     "resetLink": {
       "title": "Enlace para restablecer contraseña",
       "description": "Comparte este enlace con el usuario. Caduca en 15 minutos.",
+      "descriptionWithExpiry": "Comparte este enlace con el usuario. Vence el {expiry}.",
       "copy": "Copiar",
       "copied": "¡Copiado!",
       "copyFailed": "Error al copiar",
       "notShownAgain": "Este enlace no se volverá a mostrar."
     },
     "userForm": {
+      "permissionLabels": {
+        "library_download": "Descargar libros",
+        "library_upload": "Subir libros",
+        "library_edit_metadata": "Editar metadatos",
+        "library_delete_books": "Eliminar libros",
+        "library_merge_books": "Fusionar libros",
+        "library_generate_read_aloud": "Generar libros con lectura en voz alta",
+        "library_generate_story_guide": "Crear guías de lectura",
+        "book_dock_access": "Library Dock",
+        "book_request_access": "Solicitar libros",
+        "demo_restricted": "Restringido de demostración",
+        "api_keys": "Crear API keys",
+        "email_send": "Enviar por correo",
+        "manage_email": "Gestionar correo",
+        "manage_libraries": "Gestionar bibliotecas",
+        "manage_metadata_config": "Configuración de metadatos",
+        "manage_icons": "Gestionar íconos",
+        "manage_app_settings": "Ajustes de la aplicación",
+        "manage_book_dock": "Gestionar Library Dock",
+        "manage_book_requests": "Gestionar solicitudes de libros",
+        "book_request_auto_approve": "Aprobar solicitudes automáticamente",
+        "book_request_self_fulfill": "Descargar libros directamente",
+        "manage_users": "Gestionar usuarios",
+        "view_audit_log": "Ver registro de auditoría",
+        "notification_access": "Notificaciones"
+      },
+      "kindle": {
+        "title": "Enviar a Kindle",
+        "hint": "Agrega una dirección de entrega para el Kindle de este lector.",
+        "address": "Dirección de correo del Kindle",
+        "add": "Agregar destinatario Kindle",
+        "discard": "Descartar dirección",
+        "recent": "Direcciones Kindle agregadas recientemente",
+        "loadError": "No se pudieron cargar las direcciones Kindle guardadas.",
+        "permissionHint": "Activa Enviar por correo en Permisos para que este lector pueda enviar libros."
+      },
       "editUser": "Editar usuario",
       "createUser": "Crear usuario",
       "createSharedAccount": "Crear cuenta compartida",
@@ -4931,6 +5126,9 @@
       "searchGenresPlaceholder": "Buscar géneros...",
       "saving": "Guardando...",
       "errors": {
+        "kindleConflict": "Esta dirección ya pertenece a otro tipo de destinatario en esta cuenta.",
+        "invalidKindleEmail": "Ingresa una dirección de correo de Kindle válida.",
+        "saveFailed": "No se pudo guardar la cuenta. Inténtalo de nuevo.",
         "updateUser": "No se pudo actualizar el usuario",
         "updatePermissions": "No se pudieron actualizar los permisos",
         "updateLibraryAccess": "No se pudo actualizar el acceso a la biblioteca",
@@ -4942,6 +5140,7 @@
         "usernameRequired": "Se requiere nombre de usuario"
       },
       "drawerDescription": "Editar el perfil de esta cuenta, acceso a bibliotecas, permisos y restricciones.",
+      "startingPermissionsHint": "Los permisos iniciales vienen preseleccionados. Ajústalos en Permisos antes de guardar.",
       "createHint": "Las cuentas nuevas no tienen permisos hasta que no las concedas.",
       "sectionsLabel": "Ajustes de la cuenta",
       "sections": {
@@ -5053,6 +5252,13 @@
         "loadError": "Error al cargar los ajustes de auto-registro",
         "saveError": "Error al actualizar los ajustes de auto-registro"
       },
+      "invitationLifetime": {
+        "label": "Vigencia del enlace de invitación",
+        "hint": "Se aplica cuando una cuenta nueva recibe su primer enlace de contraseña o un administrador vuelve a enviar la invitación.",
+        "loadError": "No se pudo cargar la vigencia del enlace de invitación.",
+        "saveError": "No se pudo guardar la vigencia del enlace de invitación.",
+        "saved": "Vigencia del enlace de invitación guardada."
+      },
       "defaultLibraryAccess": {
         "title": "Acceso predeterminado a la biblioteca",
         "subtitle": "Acceso de espectador otorgado a usuarios registrados automáticamente y proporcionados por OIDC.",
@@ -5137,6 +5343,13 @@
       "defaults": {
         "title": "Predeterminados para nuevas cuentas",
         "appliesTo": "Se aplica al auto-registro y OIDC",
+        "permissions": "Permisos iniciales",
+        "permissionsHint": "Vienen preseleccionados cuando un administrador crea una cuenta. Ajústalos para cada lector antes de guardar.",
+        "editPermissions": "Editar permisos",
+        "savePermissions": "Guardar valores por defecto",
+        "permissionsLoadError": "No se pudieron cargar los permisos iniciales.",
+        "permissionsSaveError": "No se pudieron guardar los permisos iniciales.",
+        "more": "+{count} más",
         "startingLibraries": "Bibliotecas iniciales",
         "startingLibrariesHint": "Acceso de Observador concedido automáticamente a todas las cuentas nuevas."
       }
@@ -5237,7 +5450,8 @@
         "webReader": "Lector web",
         "koreader": "KOReader",
         "pdf": "PDF",
-        "kobo": "Kobo"
+        "kobo": "Kobo",
+        "page": "Página"
       },
       "status": {
         "exact": "Exacto",
@@ -5308,7 +5522,9 @@
         "syncKoboBody": "Las marcas hechas en el dispositivo llegan en la siguiente sincronización.",
         "syncKoreader": "Sincronizar KOReader",
         "syncKoreaderBody": "El plugin sube anotaciones con sus posiciones.",
-        "goToLibrary": "Ir a la biblioteca"
+        "goToLibrary": "Ir a la biblioteca",
+        "importFile": "Importar un archivo",
+        "importFileBody": "Trae subrayados desde un archivo CSV o JSON."
       },
       "toast": {
         "movedToTrash": "Movido a la papelera",
@@ -5377,7 +5593,8 @@
       "web": "Sitio web",
       "bookorbit": "BookOrbit",
       "koreader": "KOReader",
-      "kobo": "Kobo"
+      "kobo": "Kobo",
+      "import": "Importación"
     },
     "colors": {
       "yellow": "Amarillo",
@@ -5390,6 +5607,96 @@
       "cyan": "Cian",
       "purple": "Púrpura",
       "gray": "Gris"
+    },
+    "pageNote": "Nota en la página {page}",
+    "import": {
+      "title": "Importar subrayados",
+      "reviewTitle": "Revisar importación",
+      "description": "Desde una exportación de BookOrbit, o cualquier archivo con el mismo formato",
+      "drop": "Suelta un archivo aquí, o haz clic para elegirlo",
+      "chooseFile": "Elegir un archivo",
+      "fileTypes": "CSV o JSON",
+      "columns": "Columnas",
+      "required": "Obligatoria",
+      "optional": "Opcional",
+      "template": "Descargar una plantilla",
+      "reading": "Leyendo el archivo",
+      "checking": "{total, plural, one {Buscando # libro} other {Buscando # libros}}",
+      "checkedOf": "{done} de {total}",
+      "fileTotals": "{highlights, plural, one {# subrayado} other {# subrayados}} en {books, plural, one {# libro} other {# libros}}",
+      "skippedRows": "{count, plural, one {# fila no tenía libro ni texto} other {# filas no tenían libro ni texto}}",
+      "alreadyHere": "{count} ya están aquí",
+      "restore": "{count, plural, one {Recuperar # subrayado eliminado} other {Recuperar # subrayados eliminados}}",
+      "show": "Mostrar",
+      "filters": {
+        "all": "Todos",
+        "need": "Falta el libro",
+        "needShort": "Sin coincidencia",
+        "check": "Revisar",
+        "ready": "Listos",
+        "none": "Nada nuevo",
+        "skip": "Excluidos"
+      },
+      "headers": {
+        "file": "En el archivo",
+        "book": "Libro en BookOrbit",
+        "highlights": "Subrayados",
+        "found": "Encontrados en el texto",
+        "status": "Estado"
+      },
+      "status": {
+        "need": "Falta el libro",
+        "fewFound": "Pocos encontrados",
+        "noPlaces": "Sin ubicación",
+        "ready": "Listo",
+        "none": "Nada nuevo",
+        "skip": "Excluido",
+        "pending": "Revisando"
+      },
+      "newOf": "{fresh} nuevos de {total}",
+      "foundOf": "{found} de {total}",
+      "notInFormat": "Todavía no disponible en archivos {format}",
+      "noFile": "El libro no tiene archivo",
+      "unreadable": "No se puede leer el archivo",
+      "pickBook": "Elegir un libro",
+      "possibleBooks": "{count, plural, one {# libro posible} other {# libros posibles}}",
+      "notImporting": "No se importa",
+      "pickFor": "Elegir un libro para {title}",
+      "changeBook": "{book}, para {title}. Cambiar el libro",
+      "detail": {
+        "noMatch": "{count, plural, one {# subrayado, sin coincidencia} other {# subrayados, sin coincidencia}}",
+        "possible": "{count, plural, one {# subrayado} other {# subrayados}}, {books, plural, one {# libro posible} other {# libros posibles}}",
+        "allHere": "{count, plural, one {Ya está aquí} other {Los # ya están aquí}}",
+        "noPlaces": "{count, plural, one {# subrayado, sin ubicación} other {# subrayados, sin ubicación}}",
+        "allFound": "{count, plural, one {# subrayado, encontrado} other {# subrayados, todos encontrados}}",
+        "someFound": "{count, plural, one {# subrayado} other {# subrayados}}, {found} encontrados"
+      },
+      "picker": {
+        "search": "Buscar en la biblioteca",
+        "several": "{count, plural, one {Coincide con el título y el autor} other {# libros coinciden con el título y el autor}}",
+        "closest": "Lo más parecido en la biblioteca",
+        "results": "Resultados de la búsqueda",
+        "empty": "No se encontraron libros.",
+        "failed": "La búsqueda no funcionó. Inténtalo de nuevo.",
+        "byline": "{author}, {year}",
+        "found": "{found} de {total} encontrados",
+        "skip": "{count, plural, one {No importar este subrayado} other {No importar estos # subrayados}}"
+      },
+      "summary": "{highlights, plural, one {# subrayado} other {# subrayados}} de {books, plural, one {# libro} other {# libros}}.",
+      "withoutPlace": "{count, plural, one {# no tiene ubicación en su libro.} other {# no tienen ubicación en su libro.}}",
+      "leftOut": "{count, plural, one {Se excluirá # libro sin coincidencia.} other {Se excluirán # libros sin coincidencia.}}",
+      "submit": "{count, plural, one {Importar # subrayado} other {Importar # subrayados}}",
+      "nothing": "Nada que importar",
+      "noRows": "No hay libros aquí.",
+      "tooLarge": "El archivo pesa más de {size}.",
+      "readFailed": "No se pudo leer el archivo. Inténtalo de nuevo.",
+      "running": "Importando subrayados",
+      "runningOf": "{done} de {total} libros",
+      "done": "{count, plural, =0 {Nada nuevo que importar} one {Se importó # subrayado} other {Se importaron # subrayados}}",
+      "doneBooks": "{count, plural, one {De # libro.} other {De # libros.}}",
+      "reviewThem": "Revisarlos",
+      "stopped": "{count, plural, =0 {La importación no empezó} one {La importación se detuvo después de # subrayado} other {La importación se detuvo después de # subrayados}}",
+      "stoppedHint": "Vuelve a importar el mismo archivo para agregar el resto. Nada se agrega dos veces."
     }
   },
   "apiKeys": {
@@ -5654,10 +5961,13 @@
       "Collection": "Colección",
       "SmartScope": "Alcance Inteligente",
       "BookDockFile": "Archivo de Library Dock",
+      "LibraryDock": "Dock de biblioteca",
       "BookRequest": "Solicitud de libro",
       "DownloadClient": "Cliente de descarga",
       "RequestIndexer": "Indexador",
       "MetadataHttpProvider": "Proveedor de metadatos",
+      "AiConnection": "Conexión de IA",
+      "AiSettings": "Ajustes de IA",
       "Author": "Autor",
       "AppSettings": "Ajustes de la aplicación",
       "Genre": "Género",
@@ -5725,6 +6035,7 @@
       "BookBulkMetadataRefresh": "Actualizar metadatos del libro",
       "BookBulkDelete": "Eliminar libros",
       "BookBulkCoverReextract": "Volver a extraer portadas de libros",
+      "BookBulkEmbedAudioCover": "Incrustar portadas de audiolibro en EPUB con lectura sincronizada",
       "BookBulkSetStatus": "Establecer estado del libro",
       "BookBulkSetRating": "Establecer calificación de libro",
       "BookBulkSetMetadata": "Establecer metadatos del libro",
@@ -5738,6 +6049,7 @@
       "BookDuplicatesResolve": "Resolver libros duplicados",
       "BookReadingStateReset": "Restablecer el estado de lectura",
       "BookWriteAndRename": "Escribir metadatos y renombrar archivo",
+      "BookEmbedAudioCover": "Incrustar portada de audiolibro en EPUB con lectura sincronizada",
       "CollectionCreate": "Crear colección",
       "CollectionUpdate": "Actualizar colección",
       "CollectionDelete": "Eliminar colección",
@@ -5747,6 +6059,19 @@
       "SmartScopeUpdate": "Actualizar Alcance Inteligente",
       "SmartScopeDelete": "Eliminar Alcance Inteligente",
       "BookDockFinalize": "Finalizar archivo de Library Dock",
+      "LibraryDockUpdate": "Actualizar dock de biblioteca",
+      "LibraryDockFolderRename": "Renombrar carpeta de dock de biblioteca",
+      "LibraryDockFolderAdopt": "Adoptar carpeta como dock de biblioteca",
+      "LibraryDockFolderMove": "Mover carpeta de docks de biblioteca a Sin clasificar",
+      "LibraryDockFolderRemove": "Quitar carpeta de docks de biblioteca",
+      "AiJobBuild": "Iniciar generación con IA",
+      "AiJobUpdate": "Actualizar generación con IA",
+      "AiJobRebuild": "Volver a generar resultado de IA",
+      "AiJobRetry": "Reintentar generación con IA",
+      "AiJobCancel": "Cancelar generación con IA",
+      "AiJobPause": "Pausar generación con IA",
+      "AiJobPrioritize": "Mover generación con IA al principio de la cola",
+      "AiJobOutputDelete": "Eliminar resultado de IA",
       "BookRequestCreate": "Crear solicitud de libro",
       "BookRequestApprove": "Aprobar solicitud de libro",
       "BookRequestReject": "Rechazar solicitud de libro",
@@ -5768,6 +6093,16 @@
       "MetadataHttpProviderCreate": "Proveedor de metadatos añadido",
       "MetadataHttpProviderUpdate": "Proveedor de metadatos actualizado",
       "MetadataHttpProviderDelete": "Proveedor de metadatos quitado",
+      "AiConnectionCreate": "Conexión de IA agregada",
+      "AiConnectionUpdate": "Conexión de IA editada",
+      "AiConnectionDelete": "Conexión de IA eliminada",
+      "AiConnectionKeyReplace": "Clave de conexión de IA reemplazada",
+      "AiConnectionKeyRemove": "Clave de conexión de IA quitada",
+      "AiSlotsUpdate": "Modelos de IA cambiados",
+      "AiFeatureUpdate": "Función de IA cambiada",
+      "AiBudgetUpdate": "Presupuesto de IA cambiado",
+      "AiSpeedsReset": "Velocidad del modelo de IA restablecida",
+      "AiPrivacyConfirm": "Aviso de privacidad de IA confirmado",
       "AuthorUpdate": "Actualizar autor",
       "AuthorDelete": "Eliminar autor",
       "AuthorMerge": "Fusionar autores",
@@ -5810,7 +6145,9 @@
       "ApiKeyRename": "Clave API renombrada",
       "ApiKeyRegenerate": "Clave API regenerada",
       "ApiKeyRevoke": "Clave API revocada",
-      "ApiKeyRevokeAll": "Se han revocado todas las claves API"
+      "ApiKeyRevokeAll": "Se han revocado todas las claves API",
+      "AuthorBulkMetadataRefresh": "Actualizar metadatos de autores",
+      "BulkRunCancel": "Cancelar acción masiva"
     },
     "views": {
       "label": "Mostrar",
@@ -6125,6 +6462,12 @@
     }
   },
   "author": {
+    "gender": {
+      "female": "Femenino",
+      "male": "Masculino",
+      "non_binary": "No binario",
+      "unknown": "Desconocido"
+    },
     "card": {
       "portraitAlt": "Retrato de {name}",
       "viewDetails": "Ver detalles del autor",
@@ -6159,6 +6502,7 @@
       "booksLabel": "Libros",
       "lastAdded": "Último añadido",
       "born": "Nacido",
+      "gender": "Género",
       "died": "Fallecido",
       "website": "Sitio web",
       "genres": "Géneros",
@@ -6230,6 +6574,7 @@
         "name": "Nombre",
         "sortName": "Ordenar nombre",
         "description": "Descripción",
+        "gender": "Género",
         "image": "Imagen",
         "uploading": "Subiendo...",
         "replaceImage": "Reemplazar imagen",
@@ -6386,7 +6731,14 @@
       "readCount": "{count} leídos"
     },
     "card": {
-      "missing": "Faltante"
+      "missing": "Faltante",
+      "moreActions": "Más acciones para {title}",
+      "dock": {
+        "continue": "Continuar",
+        "resume": "Reanudar",
+        "readAgain": "Leer de nuevo",
+        "listenAgain": "Escuchar de nuevo"
+      }
     },
     "file": {
       "primary": "Principal",
@@ -6411,6 +6763,7 @@
       "ogg": "Audio OGG",
       "flac": "Audio FLAC",
       "readAlong": "EPUB de lectura en voz alta",
+      "plainEpub": "EPUB sin lectura en voz alta",
       "primary": "Formato Principal"
     },
     "actions": {
@@ -6434,7 +6787,9 @@
       "sendViaEmail": "Enviar por correo electrónico",
       "rate": "Califica {star}",
       "openAs": "Abrir como {format}",
-      "openReadAlong": "Abrir EPUB de lectura en voz alta"
+      "openReadAlong": "Abrir EPUB de lectura en voz alta",
+      "organize": "Organizar",
+      "create": "Crear"
     },
     "refreshMetadata": {
       "success": "Metadatos actualizados",
@@ -6445,6 +6800,26 @@
       "bulkInProgress": "Volver a extraer portadas de libros",
       "bulkFailed": "No se pudo volver a extraer las portadas",
       "bulkCompleted": "Re-extraídas {updated} de {processed, plural, one {# portada} other {# portadas} many {# portadas}}"
+    },
+    "audioCoverEmbed": {
+      "action": "Incrustar en EPUB con lectura sincronizada",
+      "actionHint": "Escribe esta portada de audiolibro en el EPUB con lectura sincronizada del libro, para que viaje con el archivo.",
+      "inProgress": "Incrustando...",
+      "bulkInProgress": "Incrustando portadas de audiolibro",
+      "requestFailed": "No se pudo incrustar la portada del audiolibro",
+      "bulkFailed": "No se pudieron incrustar las portadas de audiolibro",
+      "bulkCompleted": "Portada de audiolibro incrustada en {embedded} de {processed, plural, one {# libro} other {# libros}}",
+      "bulkCompletedWithFailures": "Portada de audiolibro incrustada en {embedded} de {processed, plural, one {# libro} other {# libros}}, {failed} fallaron",
+      "results": {
+        "embedded": "Portada de audiolibro incrustada en el EPUB con lectura sincronizada",
+        "unchanged": "El EPUB con lectura sincronizada ya tiene esta portada de audiolibro",
+        "no_read_along_file": "Este libro no tiene EPUB con lectura sincronizada",
+        "no_audio_cover": "Este libro no tiene portada de audiolibro para incrustar",
+        "write_disabled": "Esta biblioteca no escribe en los EPUB con lectura sincronizada. Actívalo en los ajustes de escritura de archivos de la biblioteca.",
+        "over_size_limit": "El EPUB con lectura sincronizada supera el límite de tamaño de escritura de esta biblioteca",
+        "unsupported": "No se puede escribir en el EPUB con lectura sincronizada",
+        "failed": "No se pudo incrustar la portada del audiolibro: {reason}"
+      }
     },
     "readStatus": {
       "unread": "No leído",
@@ -6490,6 +6865,7 @@
         "updatedAt": "Fecha de actualización",
         "publishedDate": "Fecha de publicación",
         "publishedYear": "Año de publicación",
+        "originalPublishedYear": "Primera publicación",
         "pageCount": "Recuento de páginas",
         "rating": "Calificación",
         "publisher": "Editorial",
@@ -6509,7 +6885,61 @@
       "customFieldFallback": "Campo personalizado",
       "remove": "Quitar",
       "emptyState": "No hay orden configurado. Se usará título ascendente.",
-      "addLevel": "Añadir nivel de orden"
+      "addLevel": "Añadir nivel de orden",
+      "panelTitle": "Ordenar",
+      "findField": "Buscar un campo",
+      "findFieldAria": "Buscar un campo de orden",
+      "findThenByAria": "Buscar un campo para ordenar después",
+      "sortByList": "Ordenar por",
+      "thenBy": "Luego por",
+      "thenByEllipsis": "Luego por…",
+      "then": "luego",
+      "backToSort": "Volver a ordenar",
+      "orderFor": "Orden de {field}",
+      "removeLevel": "Quitar {field}",
+      "switchLevelOrder": "{field}: {order}. Cambiar",
+      "dragToReorder": "Arrastra para reordenar",
+      "resetTo": "Restablecer a {field}, {order}",
+      "resetToField": "Restablecer a {field}",
+      "shuffleAgain": "Mezclar de nuevo",
+      "noFieldMatch": "Ningún campo coincide con \"{query}\".",
+      "sentenceSortBy": "Ordenar por",
+      "sentenceThenBy": "luego por",
+      "changeField": "Cambiar campo de orden",
+      "groups": {
+        "common": "Comunes",
+        "reading": "Lectura",
+        "details": "Detalles del libro",
+        "files": "Archivos",
+        "other": "Otros",
+        "custom": "Campos personalizados"
+      },
+      "direction": {
+        "text": {
+          "asc": "A → Z",
+          "desc": "Z → A"
+        },
+        "date": {
+          "asc": "Más antiguos primero",
+          "desc": "Más recientes primero"
+        },
+        "number": {
+          "asc": "De menor a mayor",
+          "desc": "De mayor a menor"
+        },
+        "index": {
+          "asc": "1 → 9",
+          "desc": "9 → 1"
+        },
+        "status": {
+          "asc": "Ascendente",
+          "desc": "Descendente"
+        },
+        "boolean": {
+          "asc": "No primero",
+          "desc": "Sí primero"
+        }
+      }
     },
     "filter": {
       "match": "Coincidencia",
@@ -6524,8 +6954,12 @@
         "seriesIndex": "Orden de serie",
         "publishedDate": "Fecha de publicación",
         "publishedYear": "Año de publicación",
+        "originalPublishedYear": "Primera publicación",
         "pageCount": "Recuento de páginas",
         "author": "Autor",
+        "authorGender": "Género del autor",
+        "narrator": "Narrador",
+        "storyArc": "Arco argumental",
         "genre": "Género",
         "tag": "Etiqueta",
         "collection": "Colección",
@@ -6578,6 +7012,7 @@
         "isLocked": "está bloqueado",
         "isUnlocked": "está desbloqueado",
         "isUpNext": "es el siguiente",
+        "hasGaps": "tiene huecos",
         "isTrue": "es sí",
         "isFalse": "es no"
       },
@@ -6613,18 +7048,126 @@
       "group": "Grupo",
       "addRule": "Añadir regla",
       "addGroup": "Añadir grupo",
-      "typeToSearch": "Escribe para buscar..."
+      "typeToSearch": "Escribe para buscar...",
+      "panelTitle": "Filtrar",
+      "filterBy": "Filtrar por…",
+      "findFieldAria": "Buscar un campo para filtrar",
+      "fieldList": "Campos de filtro",
+      "active": "Activos",
+      "clearAll": "Quitar todos",
+      "addAFilter": "Agregar un filtro",
+      "advancedBuilder": "Editor avanzado",
+      "advancedBuilderHint": "Grupos, cualquiera de",
+      "backToFields": "Volver a los campos",
+      "removeThisFilter": "Quitar este filtro",
+      "removeNamed": "Quitar {label}",
+      "editNamed": "Editar {label}",
+      "done": "Listo",
+      "matchCount": "{count, plural, one {# libro coincide} other {# libros coinciden}}",
+      "notAppliedYet": "No se aplica hasta que tenga un valor",
+      "operator": "Operador",
+      "valuesOf": "Valores de {field}",
+      "nothingMatches": "Nada coincide con \"{query}\".",
+      "moreValues": "{count} más. Escribe para acotar.",
+      "typeToFind": "Escribe para buscar más",
+      "custom": "Personalizado…",
+      "dateValue": "Fecha",
+      "dateFrom": "Desde",
+      "dateTo": "Hasta",
+      "quickPicks": "Opciones rápidas",
+      "provider": "Proveedor",
+      "min": "Mín.",
+      "max": "Máx.",
+      "typeValue": "Escribe un valor",
+      "valueLabel": "Valor de {field}",
+      "minimumLabel": "Mínimo de {field}",
+      "maximumLabel": "Máximo de {field}",
+      "stars": "{count, plural, one {# estrella} other {# estrellas}}",
+      "ratingEq": "Exactamente {count}",
+      "ratingGte": "{count} o más",
+      "ratingLte": "{count} o menos",
+      "ratingGt": "Más de {count}",
+      "ratingLt": "Menos de {count}",
+      "valueSearch": {
+        "author": "Buscar autores",
+        "narrator": "Buscar narradores",
+        "series": "Buscar series",
+        "storyArc": "Buscar arcos argumentales",
+        "genre": "Buscar géneros",
+        "tag": "Buscar etiquetas",
+        "publisher": "Buscar editoriales",
+        "language": "Buscar idiomas",
+        "collection": "Buscar colecciones",
+        "library": "Buscar bibliotecas",
+        "readStatus": "Buscar estados",
+        "format": "Buscar formatos"
+      },
+      "emptyNote": {
+        "isEmpty": "Libros donde {field} está vacío.",
+        "isNotEmpty": "Libros donde {field} tiene un valor."
+      },
+      "datePresets": {
+        "last7": "Últimos 7 días",
+        "last30": "Últimos 30 días",
+        "last90": "Últimos 3 meses",
+        "last365": "Últimos 12 meses",
+        "olderThanYear": "Hace más de un año"
+      },
+      "pagePreset": {
+        "under200": "Menos de 200",
+        "from200to400": "De 200 a 400",
+        "over400": "Más de 400"
+      },
+      "groups": {
+        "book": "Libro",
+        "reading": "Lectura",
+        "library": "Biblioteca y archivos",
+        "metadata": "Metadatos",
+        "custom": "Campos personalizados"
+      },
+      "builder": {
+        "matchPrefix": "Coincidir con",
+        "ofTheseFilters": "estos filtros",
+        "ofThese": "de estos",
+        "joinAll": "todos",
+        "joinAny": "cualquiera",
+        "groupAll": "Todos",
+        "groupAny": "Cualquiera",
+        "addFilter": "Agregar filtro",
+        "addGroup": "Agregar grupo",
+        "emptyTitle": "Todavía no hay filtros",
+        "emptyBody": "Acota estos libros por autor, género, estado de lectura, fechas y más. Cada filtro se aplica en cuanto tiene un valor.",
+        "chooseValues": "Elegir valores",
+        "setValue": "Definir un valor",
+        "editValue": "Editar valor",
+        "moreForFilter": "Más opciones de este filtro",
+        "moreForGroup": "Más opciones de este grupo",
+        "duplicate": "Duplicar",
+        "wrapInGroup": "Agrupar",
+        "remove": "Quitar",
+        "ungroup": "Desagrupar",
+        "removeGroup": "Quitar grupo",
+        "matchAllFilters": "Cumplir todos los filtros",
+        "matchAnyFilter": "Cumplir cualquier filtro",
+        "changeField": "Cambiar campo",
+        "changeOperator": "Cambiar operador",
+        "changeJoin": "Cambiar cómo se combinan los filtros"
+      }
     },
     "deleteDialog": {
       "title": "¿Eliminar libro?",
       "description": "Esto eliminará permanentemente el libro y todos sus metadatos, archivos, progreso de lectura y marcadores. Esto no se puede deshacer.",
+      "descriptionWithReadOnly": "Esto elimina para siempre el registro del libro, sus metadatos, el progreso de lectura y los marcadores. Los archivos de origen solo se eliminan en bibliotecas con escritura. Un escaneo puede volver a encontrar archivos en una biblioteca de solo lectura.",
       "keepsHistory": "Las lecturas terminadas permanecen en el historial de cada lector, bajo el título y el autor del libro.",
-      "linkedNotAffected": "Los libros vinculados con este no se ven afectados."
+      "linkedNotAffected": "Los libros vinculados con este no se ven afectados.",
+      "deleted": "Libro eliminado",
+      "failed": "No se pudo eliminar el libro"
     },
     "bulkEdit": {
       "title": "{count, plural, =0 {Editar metadatos - # libro} one {Editar metadatos - # libro} other {Editar metadatos - # libros} many {Editar metadatos - # libros}}",
       "instructions": "Activa los campos para editar y luego configura los valores. Solo se cambiarán los campos activados.",
       "invalidYear": "Introduce un año válido (solo números)",
+      "yearOutOfRange": "Ingresa un año entre {min} y {max}",
       "clearWarning": "Esto quitará todos los {field} de los libros seleccionados.",
       "searchPlaceholder": "Buscar {field}...",
       "enterPlaceholder": "Introduce {field}",
@@ -6637,7 +7180,28 @@
         "remove": "Quitar",
         "replace": "Reemplazar",
         "clear": "Borrar"
-      }
+      },
+      "saved": "{count, plural, one {Se actualizaron los metadatos de # libro} other {Se actualizaron los metadatos de # libros}}",
+      "savedSomeLocked": "{count, plural, one {Se actualizó # libro; se omitieron algunos campos bloqueados} other {Se actualizaron # libros; se omitieron algunos campos bloqueados}}",
+      "allLocked": "Todos los libros seleccionados tienen estos campos bloqueados, así que no cambió nada",
+      "saveFailed": "No se pudieron actualizar los metadatos",
+      "saveError": "Algo salió mal al guardar los cambios"
+    },
+    "bulkActions": {
+      "deleted": "{count, plural, one {Se eliminó # libro} other {Se eliminaron # libros}}",
+      "deleteFailed": "No se pudieron eliminar los libros",
+      "rated": "{count, plural, one {Se calificó # libro con {rating}/5} other {Se calificaron # libros con {rating}/5}}",
+      "ratedSkipped": "{count, plural, one {Se calificó # libro con {rating}/5} other {Se calificaron # libros con {rating}/5}}; {skipped, plural, one {se omitió # libro bloqueado} other {se omitieron # libros bloqueados}}",
+      "ratingCleared": "{count, plural, one {Se quitó la calificación de # libro} other {Se quitaron las calificaciones de # libros}}",
+      "ratingClearedSkipped": "{count, plural, one {Se quitó la calificación de # libro} other {Se quitaron las calificaciones de # libros}}; {skipped, plural, one {se omitió # libro bloqueado} other {se omitieron # libros bloqueados}}",
+      "ratingFailed": "No se pudo actualizar la calificación",
+      "updated": "{count, plural, one {Se actualizó # libro} other {Se actualizaron # libros}}",
+      "updatedSkipped": "{count, plural, one {Se actualizó # libro} other {Se actualizaron # libros}}; {skipped, plural, one {se omitió # libro bloqueado} other {se omitieron # libros bloqueados}}",
+      "updateFailed": "No se pudieron actualizar los libros seleccionados",
+      "locked": "{count, plural, one {Se bloquearon los metadatos de # libro} other {Se bloquearon los metadatos de # libros}}",
+      "unlocked": "{count, plural, one {Se desbloquearon los metadatos de # libro} other {Se desbloquearon los metadatos de # libros}}",
+      "lockFailed": "No se pudieron bloquear los metadatos",
+      "unlockFailed": "No se pudieron desbloquear los metadatos"
     },
     "bulkReadingState": {
       "title": "{count, plural, =0 {Actualizar estado de lectura} one {Actualizar estado de lectura para # libro} other {Actualizar estado de lectura para # libros} many {Actualizar estado de lectura para # libros}}",
@@ -6811,6 +7375,7 @@
         "highlights": "Destacados"
       },
       "discover": {
+        "editions": "Ediciones",
         "moreInSeries": "Más en la serie",
         "byAuthor": "Por autor",
         "similarBooks": "Libros similares"
@@ -6938,13 +7503,18 @@
         "primary": "Principal",
         "peek": "Hojear",
         "sendViaEmail": "Enviar por correo electrónico",
+        "moreActions": "Más acciones",
         "personalReview": {
           "title": "Reseña personal",
           "toggleAria": "Alternar revisión personal",
           "editAria": "Editar reseña personal",
           "placeholder": "Reseña privada",
           "clearAria": "Borrar reseña personal",
-          "cancelEditAria": "Cancelar edición de reseña personal"
+          "cancelEditAria": "Cancelar edición de reseña personal",
+          "read": "Leer reseña",
+          "add": "Agregar reseña personal",
+          "updated": "Actualizada el {date}",
+          "saveFailed": "No se pudo guardar la reseña personal."
         },
         "editCover": "Editar portada",
         "viewCover": "Ver portada más grande",
@@ -7049,6 +7619,8 @@
         "resetHoldReleasing": "Liberando...",
         "resetHoldReleaseFailed": "No se pudo usar esta posición. Inténtalo de nuevo.",
         "editions": "Ediciones",
+        "formatsCard": "Formatos",
+        "firstPublished": "Primera publicación",
         "editionsSummary": "{count} · {size}",
         "moreFormats": "+{count} más",
         "filesOnDisk": "Archivos en disco",
@@ -7076,7 +7648,8 @@
         "onDisk": "En disco",
         "detailsHeading": "Detalles",
         "percentUnderOne": "<1%",
-        "percentOverNinetyNine": ">99%"
+        "percentOverNinetyNine": ">99%",
+        "heroProgress": "{percent} leído"
       },
       "editMetadata": {
         "fieldCount": "{count, plural, =0 {sin campos} one {un campo} other {# campos} many {# campos}}",
@@ -7143,9 +7716,12 @@
         "noProviderRatings": "Sin calificaciones de proveedores",
         "seriesLabel": "Serie",
         "publisherLabel": "Editorial",
+        "editionNameLabel": "Nombre de la edición",
+        "editionNamePlaceholder": "Reparto completo, edición 25.º aniversario",
         "languageLabel": "Idioma",
         "yearLabel": "Año",
         "pageCountLabel": "Número de páginas",
+        "firstPublishedLabel": "Primera publicación",
         "isbn13Label": "ISBN-13",
         "isbn10Label": "ISBN-10",
         "isbnCandidates": {
@@ -7256,6 +7832,7 @@
             "description": "Descripción",
             "publisher": "Editorial",
             "publishedDate": "Publicado",
+            "originalPublishedYear": "Primera publicación",
             "language": "Idioma",
             "pageCount": "Número de páginas",
             "communityRating": "Calificación de la comunidad",
@@ -8084,6 +8661,14 @@
           "description": "No se han guardado tus cambios en los capítulos.",
           "confirm": "Descartar"
         },
+        "saveConflict": {
+          "message": "Los capítulos o las pistas de audio cambiaron mientras editabas. Tu borrador sigue aquí.",
+          "loading": "Cargando los capítulos y pistas de audio más recientes...",
+          "loadFailed": "No se pudieron cargar los capítulos y pistas de audio más recientes.",
+          "applyHint": "Compara el inicio de tus capítulos con el audio actual. Aplicar tu borrador reemplaza la lista de capítulos actual.",
+          "apply": "Aplicar mi borrador",
+          "discard": "Descartar borrador y recargar"
+        },
         "save": {
           "action": "Guardar capítulos",
           "discard": "Descartar",
@@ -8793,7 +9378,18 @@
         "invalidSeriesIndex": "Introduce dígitos con un máximo de un punto decimal, como 5.10.",
         "totalLabel": "Libros en serie",
         "totalPlaceholder": "de",
-        "totalHint": "Total de libros en esta serie. Compartido con todos los que tienen esta serie."
+        "totalHint": "Total de libros en esta serie. Compartido con todos los que tienen esta serie.",
+        "kindLabel": "Tipo",
+        "kindButtonLabel": "Tipo: {kind}",
+        "kindNone": "Ninguno",
+        "kindVolume": "Volumen",
+        "kindChapter": "Capítulo",
+        "kindIssue": "Número",
+        "kindNoneHint": "Ninguno se ordena junto a los volúmenes.",
+        "volumeIndexLabel": "Volumen al que pertenece",
+        "volumeIndexPlaceholder": "Vol.",
+        "volumeIndexHint": "El volumen al que pertenece este capítulo o número. Los números que vuelven a empezar en cada volumen se ordenan volumen por volumen.",
+        "invalidVolumeIndex": "Ingresa el número de volumen en cifras, por ejemplo 2."
       }
     },
     "table": {
@@ -8855,7 +9451,8 @@
         "lockField": "Bloquear campo",
         "unlockField": "Desbloquear campo",
         "clickToLock": "Clic para bloquear",
-        "clickToUnlock": "Clic para desbloquear"
+        "clickToUnlock": "Clic para desbloquear",
+        "failed": "No se pudieron actualizar los bloqueos"
       },
       "progress": {
         "complete": "{percent} completo"
@@ -8937,17 +9534,20 @@
       },
       "progress": {
         "label": "Moviendo libros a {library}",
-        "failed": "{count} fallidos"
+        "failed": "{count} fallidos",
+        "background": "Puedes cerrar esto. El traslado sigue en curso y Tareas muestra cuánto avanzó."
       },
       "done": {
         "summary": "{count} libros movidos a {library}",
         "merged": "{count} fusionados con copias ya existentes",
         "skipped": "{count} omitidos",
-        "failed": "{count} fallidos"
+        "failed": "{count} fallidos",
+        "cancelled": "El traslado se canceló antes de terminar."
       },
       "toast": {
         "success": "{count} libros movidos a {library}",
-        "partial": "Movidos {moved} libros, {failed} fallidos"
+        "partial": "Movidos {moved} libros, {failed} fallidos",
+        "cancelled": "{count, plural, one {Traslado cancelado después de # libro.} other {Traslado cancelado después de # libros.}}"
       }
     },
     "gridShape": {
@@ -9052,6 +9652,8 @@
         "description": "Descripción",
         "publisher": "Editorial",
         "publishedYear": "Publicado",
+        "editionName": "Nombre de la edición",
+        "originalPublishedYear": "Primera publicación",
         "language": "Idioma",
         "pageCount": "Recuento de páginas",
         "series": "Serie",
@@ -9402,6 +10004,106 @@
         "unlinkFailed": "No se pudo desvincular el libro.",
         "leadFailed": "No se pudo cambiar el libro principal."
       }
+    },
+    "editions": {
+      "addAction": "Agregar edición...",
+      "selectionAction": "Agrupar como ediciones...",
+      "remove": "Quitar de las ediciones",
+      "makeMain": "Hacer esta la edición principal",
+      "sheet": {
+        "title": "Ediciones de un libro",
+        "description": "Agrupa registros separados del mismo libro, como su audiolibro, una traducción u otra impresión, incluso entre bibliotecas. Cada edición conserva sus propios archivos y progreso de lectura.",
+        "selectedHeading": "{count, plural, one {# edición} other {# ediciones}}",
+        "mainHint": "La primera es la edición principal. Donde las ediciones se listan juntas, cada lector ve la que leyó por última vez o, si no, la principal.",
+        "confirm": "{count, plural, one {Agrupar # edición} other {Agrupar # ediciones}}",
+        "confirmEmpty": "Agrupar ediciones",
+        "grouping": "Agrupando...",
+        "grouped": "{count, plural, one {Se agrupó # edición} other {Se agruparon # ediciones}}",
+        "pickerHint": "Busca otra edición de este libro en cualquier biblioteca que puedas editar, como su audiolibro o una traducción.",
+        "alreadyGrouped": "Ya está agrupado con otras ediciones",
+        "mainBadge": "Edición principal",
+        "mainHintGrouped": "Algunos ya están agrupados como ediciones, así que la edición principal de ese grupo sigue siéndolo. Donde las ediciones se listan juntas, cada lector ve la que leyó por última vez o, si no, la principal.",
+        "overLimit": "{count, plural, one {Eso suma # edición, más de las {max} que puede tener un libro.} other {Eso suma # ediciones, más de las {max} que puede tener un libro.}}"
+      },
+      "suggestions": {
+        "heading": "Ediciones sugeridas",
+        "loading": "Buscando otras ediciones...",
+        "failed": "No se pudieron cargar las ediciones sugeridas.",
+        "otherFormat": "Otro formato",
+        "otherEdition": "Otra edición",
+        "sameWorkAndTitle": "Misma obra, título y autor",
+        "sameWork": "Misma obra en Hardcover u Open Library",
+        "titleAuthor": "Mismo título y autor"
+      },
+      "strip": {
+        "label": "Ediciones",
+        "pill": "{label}, {formats}, en {library}",
+        "pillProgress": "{label}, {formats}, en {library}, {percent} leído",
+        "pillFinished": "{label}, {formats}, en {library}, terminado",
+        "pillMissing": "{label}, {formats}, en {library}, faltan archivos",
+        "showAll": "{count, plural, one {La # edición} other {Las # ediciones}}",
+        "showAllShort": "{count, plural, one {La #} other {Las #}}",
+        "showAllLabel": "{count, plural, one {Mostrar la # edición} other {Mostrar las # ediciones}}"
+      },
+      "table": {
+        "edition": "Edición",
+        "format": "Formato",
+        "published": "Publicación",
+        "narratedBy": "Narrado por",
+        "yourReading": "Tu lectura",
+        "main": "Principal",
+        "viewing": "Viendo",
+        "titleInLibrary": "{title} · {library}",
+        "noNarrator": "Sin narración",
+        "moreNarrators": "{count, plural, one {+# más} other {+# más}}",
+        "finished": "Terminado",
+        "reading": "Leyendo · {percent}",
+        "notStarted": "Sin empezar",
+        "missing": "Faltan archivos",
+        "actions": "Acciones para {label}",
+        "open": "Abrir edición",
+        "makeMain": "Hacer edición principal",
+        "add": "Agregar edición"
+      },
+      "card": {
+        "count": "{count, plural, one {# edición} other {# ediciones}}"
+      },
+      "disabled": {
+        "queryScoped": "Selecciona los libros uno por uno para agruparlos como ediciones",
+        "tooFew": "Selecciona al menos dos libros para agruparlos como ediciones",
+        "tooMany": "{max, plural, one {Agrupa hasta # edición a la vez} other {Agrupa hasta # ediciones a la vez}}",
+        "notEditable": "Solo se pueden agrupar como ediciones libros de bibliotecas que puedes editar"
+      },
+      "delete": {
+        "groupLabel": "Qué eliminar",
+        "this": "Esta edición",
+        "thisDetail": "{label}, {formats}, en {library}",
+        "all": "{count, plural, one {La # edición} other {Las # ediciones}}",
+        "allDetail": "También {labels}, en {libraries}",
+        "kept": "{count, plural, one {# edición está en una biblioteca donde no puedes eliminar, así que se queda.} other {# ediciones están en bibliotecas donde no puedes eliminar, así que se quedan.}}",
+        "deleted": "{count, plural, one {Se eliminó # edición} other {Se eliminaron # ediciones}}",
+        "includeOthers": "{count, plural, one {Eliminar también # edición más} other {Eliminar también # ediciones más}}"
+      },
+      "toast": {
+        "removed": "Quitado de sus ediciones",
+        "madeMain": "Ahora es la edición principal",
+        "madeMainOther": "{label} ahora es la edición principal",
+        "removedOther": "{label} se quitó de las ediciones"
+      },
+      "errors": {
+        "groupFailed": "No se pudieron agrupar las ediciones.",
+        "removeFailed": "No se pudo quitar el libro de sus ediciones.",
+        "mainFailed": "No se pudo cambiar la edición principal.",
+        "full": "{max, plural, one {Un libro puede tener como máximo # edición. Quita una primero.} other {Un libro puede tener como máximo # ediciones. Quita algunas primero.}}",
+        "notEditable": "Uno de estos libros está agrupado con una edición que no puedes editar."
+      },
+      "othersNotAffected": "Las demás ediciones de los libros seleccionados no se ven afectadas.",
+      "formatsWithEditions": "Formatos: {formats}. Otras ediciones: {editions}"
+    },
+    "bulkRefresh": {
+      "failed": "No se pudieron actualizar los metadatos",
+      "completed": "{processed, plural, one {Se actualizaron los metadatos de # libro} other {Se actualizaron los metadatos de # libros}}",
+      "completedWithFailures": "{processed, plural, one {Se actualizó # libro, {failed} fallaron} other {Se actualizaron # libros, {failed} fallaron}}"
     }
   },
   "bookMetadataFetch": {
@@ -9525,6 +10227,7 @@
       "seriesIndex": "Serie #",
       "genres": "Géneros",
       "genresCommaSeparated": "Géneros (separados por comas)",
+      "tags": "Etiquetas",
       "description": "Descripción"
     },
     "upload": {
@@ -9545,7 +10248,10 @@
         "tooLargeProxy": "Rechazado por ser demasiado grande antes de llegar a BookOrbit, probablemente por un proxy inverso",
         "storageFull": "El servidor está fuera de espacio de almacenamiento",
         "network": "No se pudo alcanzar el servidor",
-        "status": "La subida falló (HTTP {status})"
+        "status": "La subida falló (HTTP {status})",
+        "notAllowed": "{library} no acepta archivos .{extension}",
+        "notAllowedServer": "La biblioteca no acepta este tipo de archivo",
+        "dockOff": "Esta biblioteca no tiene un Library Dock activo"
       }
     },
     "fileList": {
@@ -9572,6 +10278,7 @@
     },
     "sheet": {
       "saved": "Guardado",
+      "waitingForExtraction": "Se puede editar cuando se hayan leído los metadatos incrustados.",
       "providerMetadataFound": "Metadatos del proveedor encontrados",
       "providerMetadataFoundEdited": "Se encontraron metadatos del proveedor: la aplicación masiva omitirá este archivo (tienes ediciones)",
       "review": "Revisar",
@@ -9666,7 +10373,9 @@
         "needsReview": "Necesita revisión",
         "pending": "Pendiente",
         "ready": "Listo",
-        "error": "Error"
+        "error": "Error",
+        "onHold": "En espera",
+        "working": "En proceso"
       },
       "working": {
         "label": "{count} funcionando"
@@ -9685,7 +10394,9 @@
         "refetch": "Actualizar metadatos",
         "clickToZoom": "Haz clic en una portada para agrandar",
         "changedFields": "{count, plural, one {# campo} other {# campos}}",
-        "needMore": "¿Necesitas buscar proveedores o editar otros campos?"
+        "needMore": "¿Necesitas buscar proveedores o editar otros campos?",
+        "alsoIn": "También en {libraries}",
+        "fromDeletedLibrary": "De la biblioteca eliminada {library}"
       },
       "selection": {
         "fileToLibrary": "{count, plural, =0 {Añadir a la biblioteca} one {Añadir # a la biblioteca} other {Añadir # a la biblioteca}}",
@@ -9695,7 +10406,12 @@
       "empty": {
         "nothingToReview": "Nada necesita ser revisado. Cada archivo listo tiene un destino y una coincidencia segura.",
         "nothingReadyToFile": "No hay archivos listos para añadir.",
-        "dropHint": "O suelte archivos en cualquier parte de esta página."
+        "dropHint": "O suelte archivos en cualquier parte de esta página.",
+        "nothingOnHold": "No hay nada en espera.",
+        "nothingWorking": "No se está leyendo ni emparejando nada en este momento.",
+        "nothingFailed": "Ningún archivo falló.",
+        "dockTitle": "No hay nada en el dock {dock}",
+        "dockPrompt": "Deja archivos en {folder} o súbelos aquí, y se emparejan y archivan en {library}."
       },
       "selectAllOnPage": "Seleccionar todos los archivos en esta página",
       "showingOf": "{shown} de {total}",
@@ -9730,6 +10446,89 @@
           "supplement": "Extra"
         }
       }
+    },
+    "uploadTo": "Subir a {dock}",
+    "switcher": {
+      "label": "Docks",
+      "all": "Todos",
+      "unsorted": "Sin clasificar",
+      "otherDock": "Otro dock",
+      "off": "Inactivo",
+      "addDock": "Agregar un dock",
+      "tabSummary": "{total, plural, one {# archivo} other {# archivos}}, {onHold, plural, one {# en espera} other {# en espera}}, {error, plural, one {# fallido} other {# fallidos}}"
+    },
+    "hold": {
+      "rowLabel": "Por qué esperan los archivos",
+      "why": "Motivo",
+      "anyReason": "Cualquier motivo",
+      "managerHint": "Quien lo subió no puede agregar libros a esta biblioteca, así que lo archiva un gestor del dock",
+      "reason": {
+        "low_confidence": "Coincidencia baja",
+        "duplicate": "Ya está en la biblioteca",
+        "destination_conflict": "Ruta ocupada",
+        "not_allowed_in_library": "No corresponde",
+        "unsupported_layout": "Estructura no compatible",
+        "no_destination": "Sin destino",
+        "no_folder": "Carpeta eliminada",
+        "waiting_for_manager": "Esperando a un gestor",
+        "unknown": "Esperando revisión"
+      },
+      "chip": {
+        "lowConfidence": "Coincidencia de {confidence} %, necesita {threshold} %",
+        "duplicate": "Ya está en {library}",
+        "doesNotFit": "No corresponde a {library}"
+      },
+      "action": {
+        "resolve": "Resolver",
+        "chooseFolder": "Elegir una carpeta",
+        "moveTo": "Mover a…"
+      },
+      "duplicate": {
+        "openExisting": "Abrir el libro",
+        "addAsFormat": "Agregar como formato",
+        "keepBoth": "Conservar ambos",
+        "keepBothFailed": "No se pudieron conservar ambos. Inténtalo de nuevo.",
+        "hint": "Agregar como formato pone este archivo en el libro existente. Conservar ambos lo archiva como un segundo libro.",
+        "hintMember": "Agregar como formato pone este archivo en el libro existente. Un gestor del dock también puede conservar ambos."
+      }
+    },
+    "facts": {
+      "defaultSettings": "Configuración por defecto",
+      "dropHint": "Deja archivos aquí para archivarlos en {library}",
+      "filesInto": "Archiva en",
+      "autoFileAt": "Archivado automático desde {threshold} %",
+      "autoFileOff": "Archivado automático desactivado",
+      "moves": "Mueve los archivos",
+      "copies": "Copia los archivos",
+      "copiesHint": "El dock y la biblioteca están en discos distintos, así que al archivar se copia cada archivo",
+      "hardlinks": "Enlaces duros",
+      "keepsOriginals": "Conserva los originales",
+      "joinsBooks": "Une libros coincidentes",
+      "keptForSeeding": "{count, plural, one {{formatted} conservado para compartir} other {{formatted} conservados para compartir}}",
+      "dockSettings": "Configuración del dock"
+    },
+    "strip": {
+      "offTitle": "El dock de {library} está desactivado.",
+      "offBody": "Los archivos nuevos en {folder} no se recogen. Los que ya están aquí se pueden archivar igual.",
+      "turnOn": "Activar",
+      "turnOnFailed": "No se pudo activar.",
+      "folderTitle": "{library} ya no tiene la carpeta donde archivaba este dock.",
+      "folderBody": "Sus archivos esperan hasta que se elija una.",
+      "chooseFolder": "Elegir una carpeta"
+    },
+    "attention": {
+      "title": "Carpetas que requieren tu atención",
+      "matches": "Coincide con {library}, que no tiene dock.",
+      "unowned": "Ningún dock de biblioteca es dueño de esta carpeta, así que sus archivos no se recogen.",
+      "turnOn": "Activar el dock de {library}",
+      "moveToUnsorted": "Mover a Sin clasificar",
+      "remove": "Quitar carpeta",
+      "removeHint": "Solo se puede quitar una carpeta vacía",
+      "files": "{count, plural, one {# archivo} other {# archivos}}",
+      "manyFiles": "{count, plural, one {#+ archivos} other {#+ archivos}}",
+      "loose": "Archivos sueltos, fuera de cualquier dock de biblioteca.",
+      "notEmpty": "{folder} todavía tiene archivos, así que no se quitó.",
+      "failed": "Eso no funcionó. Inténtalo de nuevo."
     }
   },
   "bookRequests": {
@@ -10666,6 +11465,7 @@
       "style": "Estilo",
       "surfacePalette": "Superficie",
       "topGlow": "Brillo superior",
+      "glowTexture": "Textura del brillo",
       "theme": "Tema",
       "accent": "Acento",
       "radius": "Radio",
@@ -10694,6 +11494,7 @@
       "dashboard": "Panel de control",
       "authors": "Autores",
       "series": "Series",
+      "genres": "Géneros",
       "tools": "Herramientas",
       "libraries": "Bibliotecas",
       "newLibrary": "Nueva biblioteca",
@@ -10709,6 +11510,14 @@
         "allActive": "{count, plural, one {# solicitud activa entre todos los usuarios} other {# solicitudes activas entre todos los usuarios}}",
         "mineActive": "{count, plural, one {# solicitud activa tuya} other {# solicitudes activas tuyas}}"
       },
+      "jobs": {
+        "running": "{count, plural, one {# en curso} other {# en curso}}",
+        "waiting": "{count, plural, one {# en espera} other {# en espera}}",
+        "needsYou": "{count, plural, one {# tarea requiere tu atención} other {# tareas requieren tu atención}}",
+        "failed": "{count, plural, one {# fallida} other {# fallidas}}",
+        "background": "También en curso: {types}"
+      },
+      "iconBadgeOverflow": "{count}+",
       "support": "Soporte BookOrbit",
       "supportAria": "Soporte BookOrbit en Ko-fi",
       "appLinks": {
@@ -10717,6 +11526,7 @@
       },
       "sectionHeader": {
         "add": "Añadir",
+        "addToSection": "Agregar a {section}",
         "showAll": "Mostrar todo",
         "showCount": "Mostrar {count}",
         "rowsShown": "Filas mostradas",
@@ -10755,6 +11565,8 @@
         "open": "Personalizar barra lateral",
         "title": "Personalizar barra lateral",
         "hint": "Arrastra para cambiar el orden. Las páginas ocultas siguen apareciendo en la búsqueda.",
+        "primaryIcons": "Páginas principales como íconos",
+        "readingIcons": "Lectura como íconos",
         "reset": "Restablecer",
         "done": "Listo",
         "resetDone": "Barra lateral restablecida",
@@ -10780,6 +11592,9 @@
       "refreshConfirm": "{count, plural, one {¿Actualizar los metadatos de # libro?} other {¿Actualizar los metadatos de # libros?}}",
       "refreshConfirmAction": "Actualizar",
       "reExtractCover": "Reextraer portada",
+      "embedAudioCover": "Incrustar portadas de audiolibro en EPUB con lectura sincronizada",
+      "embedAudioCoverConfirm": "{count, plural, one {¿Incrustar la portada del audiolibro en el EPUB con lectura sincronizada de # libro? Se reescribe cada EPUB.} other {¿Incrustar portadas de audiolibro en los EPUB con lectura sincronizada de # libros? Se reescribe cada EPUB.}}",
+      "embedAudioCoverConfirmAction": "Incrustar",
       "metadataLock": "Bloqueo de metadatos",
       "lockAll": "Bloquear todo",
       "unlockAll": "Desbloquear todo",
@@ -10816,7 +11631,8 @@
         "grid": "Cuadrícula",
         "list": "Lista",
         "select": "Seleccionar",
-        "exitSelect": "Salir seleccionar"
+        "exitSelect": "Salir seleccionar",
+        "label": "Opciones de vista"
       },
       "displayControls": {
         "display": "Visualización",
@@ -10850,6 +11666,7 @@
       "facts": {
         "books": "{count, plural, one {# libro} other {# libros}}",
         "booksOf": "{matching} de {total, plural, one {# libro} other {# libros}}",
+        "editions": "{count, plural, one {# edición} other {# ediciones}}",
         "authors": "{count, plural, one {# autor} other {# autores} many {# autores}}",
         "series": "{count, plural, one {# series} other {# series}}",
         "scanned": "Escanado {time}",
@@ -10868,7 +11685,12 @@
         "removeToken": "Quitar filtro {label}",
         "clearAll": "Borrar búsqueda y filtros",
         "save": "Guardar",
-        "summaryToken": "{count, plural, one {# filtro} other {# filtros}}"
+        "summaryToken": "{count, plural, one {# filtro} other {# filtros}}",
+        "editToken": "{label}. Editar",
+        "joinAll": "Todos",
+        "joinAny": "Cualquiera",
+        "joinAllAria": "Cumple todos los filtros. Cambiar",
+        "joinAnyAria": "Cumple cualquier filtro. Cambiar"
       },
       "tokens": {
         "anyOf": "Cualquiera de {count, plural, one {# regla} other {# reglas}}",
@@ -10877,7 +11699,8 @@
       "sort": {
         "sortBy": "Ordenar por {field}",
         "ascending": "Ascendente. Cambiar a descendente",
-        "descending": "Descendente. Cambiar a ascendente"
+        "descending": "Descendente. Cambiar a ascendente",
+        "switchDirection": "{current}. Cambiar a {next}"
       },
       "facets": {
         "format": "Formato",
@@ -11773,7 +12596,20 @@
       "API_KEY_SCOPE_EXCEEDS_OWNER": "No se puede dar a una clave un acceso que su propietario no tenga.",
       "API_KEY_EXPIRY_EXCEEDS_CAP": "Las claves en este servidor pueden durar como máximo {cap} días.",
       "API_KEY_ADMIN_WITH_LIBRARIES": "Una clave con acceso de administrador no puede limitarse a algunas bibliotecas.",
-      "API_KEY_OWNER_NOT_PERMITTED": "Esta persona no puede tener claves API. Necesita una cuenta activa y el permiso de crear claves API."
+      "API_KEY_OWNER_NOT_PERMITTED": "Esta persona no puede tener claves API. Necesita una cuenta activa y el permiso de crear claves API.",
+      "AI_ENCRYPTION_KEY_MISSING": "Define AI_ENCRYPTION_KEY en el servidor antes de guardar una clave de proveedor o un valor de cabecera.",
+      "AI_INVALID_URL": "Ingresa la URL del proveedor con http:// o https://, y pon la clave en el campo de API key, no en la URL.",
+      "AI_CONNECTION_NAME_TAKEN": "Ya existe una conexión con este nombre.",
+      "AI_CONNECTION_IN_USE": "{unfinishedJobs, plural, =0 {Un espacio usa esta conexión. Elige otra conexión para él primero.} one {# generación sin terminar usa esta conexión.} other {# generaciones sin terminar usan esta conexión.}}",
+      "AI_PRIVACY_CONFIRMATION_REQUIRED": "Confirma qué se envía al proveedor antes de activar esta función.",
+      "AI_SLOT_EMPTY": "Primero elige una conexión y un modelo para este espacio.",
+      "AI_PROVIDER_FAILED": "No se pudo contactar al proveedor, o rechazó la solicitud.",
+      "ANNOTATION_IMPORT_UNREADABLE": "Este no es un archivo CSV o JSON de subrayados.",
+      "ANNOTATION_IMPORT_MISSING_COLUMNS": "El archivo necesita una columna de libro y una de texto.",
+      "ANNOTATION_IMPORT_EMPTY": "Este archivo no tiene subrayados.",
+      "ANNOTATION_IMPORT_TOO_MANY_ROWS": "El archivo tiene demasiados subrayados. Divídelo en archivos más pequeños.",
+      "STORY_GUIDE_IMPORTS_FULL": "Hay demasiadas guías de lectura importadas esperando. Decide sobre algunas primero.",
+      "STORY_GUIDE_EXPORT_UNREADABLE": "El archivo del libro no se puede leer ahora, así que su guía no se puede exportar."
     }
   },
   "hardcover": {
@@ -11998,6 +12834,12 @@
     }
   },
   "library": {
+    "readOnly": {
+      "title": "Biblioteca de solo lectura",
+      "reason": "Los archivos de esta biblioteca son de solo lectura.",
+      "hint": "Protege los archivos de esta biblioteca. Las ediciones de metadatos se quedan en BookOrbit, y eliminar un libro solo borra sus registros. La vigilancia de carpetas usa sondeo.",
+      "option": "{name} (solo lectura)"
+    },
     "creator": {
       "createTitle": "Crear biblioteca",
       "editTitle": "Editar: {name}",
@@ -12315,6 +13157,8 @@
             "authors": "Autores",
             "series": "Series",
             "seriesIndex": "Número de serie",
+            "seriesUnit": "Tipo de serie",
+            "seriesVolumeIndex": "Número de volumen",
             "publishedYear": "Año de publicación",
             "publishedDate": "Fecha de publicación"
           },
@@ -12582,6 +13426,7 @@
         "folderRequired": "Añade al menos una carpeta.",
         "folderOverlap": "{folder} se superpone con una carpeta de {library}. Una carpeta solo puede pertenecer a una biblioteca.",
         "folderNested": "{folder} se solapa con {other}. Una biblioteca no puede leer la misma carpeta dos veces, así que mantén solo una de ellas.",
+        "folderInDock": "{folder} se superpone con la carpeta del Library Dock {dock}. Elige una carpeta fuera del dock.",
         "cronInvalid": "Introduce una expresión cron válida de 5 campos.",
         "readingStartRange": "La lectura inicial debe estar entre el 0,05% y el 5%.",
         "fileSizeRange": "Los límites de tamaño de archivo deben ser números naturales de 1 a 10.000 MB.",
@@ -12822,6 +13667,20 @@
       "dropzone": {
         "title": "Suelta los archivos aquí o haz clic para explorar",
         "hint": "{formats} - hasta {size} MB cada uno"
+      },
+      "dock": {
+        "howToAdd": "Cómo agregarlos",
+        "remembered": "Se recuerda para {library}",
+        "review": "Revisar primero en el dock",
+        "reviewHint": "Obtiene metadatos en el dock de {library}. Ahí los revisas y archivas.",
+        "fileNow": "Archivar ahora",
+        "fileNowHint": "Los agrega a {library} de inmediato, con los datos que traen los archivos.",
+        "send": "{count, plural, one {Enviar # al dock de {library}} other {Enviar # al dock de {library}}}",
+        "sent": "{count, plural, one {# archivo enviado al dock} other {# archivos enviados al dock}}",
+        "openDock": "Abrir el dock",
+        "sendEmpty": "Enviar al dock de {library}",
+        "notAllowed": "{library} no acepta {format}",
+        "refusedCount": "{count, plural, one {# archivo no se puede agregar a {library}} other {# archivos no se pueden agregar a {library}}}"
       }
     }
   },
@@ -12905,7 +13764,9 @@
     }
   },
   "metadataScore": {
-    "missingFields": "{count, plural, =0 {no faltan campos - editar metadatos} one {# falta campo - editar metadatos} other {# faltan campos - editar metadatos} many {# faltan campos - editar metadatos}}"
+    "missingFields": "{count, plural, =0 {no faltan campos - editar metadatos} one {# falta campo - editar metadatos} other {# faltan campos - editar metadatos} many {# faltan campos - editar metadatos}}",
+    "chipLabel": "Metadatos",
+    "chipAria": "Puntuación de metadatos: {score}"
   },
   "migration": {
     "sidebarTitle": "Importación de Booklore",
@@ -13268,6 +14129,22 @@
       "reviewExpiringMessage": "La lectura en voz alta generada se descartará en unos días a menos que la revises.",
       "untitledBook": "Libro sin título"
     },
+    "bookDock": {
+      "digestTitle": "Library Dock: {library}",
+      "digestTitleUnsorted": "Library Dock: Sin clasificar",
+      "digestTitleUnknown": "Library Dock",
+      "digestFiled": "{filed, plural, one {# libro archivado.} other {# libros archivados.}}",
+      "digestHeld": "{held, plural, one {# libro necesita revisión.} other {# libros necesitan revisión.}}",
+      "digestFiledAndHeld": "{filed, plural, one {# libro archivado} other {# libros archivados}}, {held, plural, one {# necesita revisión.} other {# necesitan revisión.}}"
+    },
+    "bulkRuns": {
+      "completedTitle": "Terminado: {action}",
+      "completedMessage": "{count, plural, one {# elemento listo.} other {# elementos listos.}}",
+      "completedWithErrorsTitle": "Terminado con errores: {action}",
+      "completedWithErrorsMessage": "{total, plural, one {{failed} de # elemento falló.} other {{failed} de # elementos fallaron.}}",
+      "failedTitle": "No se pudo terminar: {action}",
+      "interruptedTitle": "Interrumpido: {action}"
+    },
     "preferences": {
       "title": "Notificaciones",
       "subtitle": "Elige qué categorías de notificaciones quieres recibir.",
@@ -13312,6 +14189,10 @@
         "authorEnrichment": {
           "label": "Enriquecimiento de autores",
           "description": "Cuando termina la obtención de biografías y fotos de autores."
+        },
+        "bulkActions": {
+          "label": "Acciones masivas",
+          "description": "Cuando una acción masiva que iniciaste termina después de que la dejaste, se detiene o se corta por un reinicio."
         },
         "fileWriteBack": {
           "label": "Escritura en archivos",
@@ -13387,9 +14268,17 @@
       "engineOpenError": "El PDF no pudo ser abierto por el motor de documentos.",
       "noPages": "PDF abierto sin ninguna página",
       "noPagesHint": "Vuelve a cargar el documento para recuperarlo de la respuesta incompleta del motor de PDF.",
+      "password": {
+        "title": "Se necesita contraseña",
+        "description": "Ingresa la contraseña del documento para abrir este PDF.",
+        "placeholder": "Contraseña del documento",
+        "incorrect": "Esa contraseña no desbloqueó el PDF.",
+        "unlock": "Desbloquear"
+      },
       "externalLinkTitle": "¿Abrir enlace externo?",
       "externalLinkDescription": "Este PDF quiere abrir {host} en una nueva pestaña.",
       "openLink": "Abrir enlace",
+      "openExternalLink": "Abrir enlace a {url}",
       "annotationsLoadError": "No se pudieron cargar los destacados de este PDF.",
       "loadingAnnotations": "Cargando destacados PDF",
       "loadMoreAnnotations": "Cargar más destacados",
@@ -13426,6 +14315,8 @@
         "navigation": "Navegación de documentos",
         "previousPage": "Página anterior",
         "currentPage": "Página actual",
+        "pageLabelDescription": "Etiqueta de página del PDF: {label}",
+        "pageLabelRange": "{start}–{end}",
         "nextPage": "Siguiente página",
         "zoomOut": "Alejar",
         "zoomIn": "Acercar",
@@ -13459,7 +14350,8 @@
       "bookmarkSaveFailed": "No se pudo añadir el marcador",
       "bookmarkDeleteFailed": "No se ha podido quitar el marcador",
       "bookmarkUpdateFailed": "No se pudo guardar el marcador",
-      "marksLoadFailed": "No se han podido cargar tus destacados y marcadores"
+      "marksLoadFailed": "No se han podido cargar tus destacados y marcadores",
+      "noteDeleteFailed": "No se pudo eliminar la nota"
     },
     "newerPositionDialog": {
       "title": "¿Continuar desde otro dispositivo?",
@@ -13473,6 +14365,8 @@
       "toggleBookmark": "Alternar marcador",
       "cycleFooterMode": "Cambiar el modo de información del pie de página",
       "keyboardShortcutsHint": "Atajos de teclado (?)",
+      "pinToolbar": "Fijar barra de herramientas",
+      "unpinToolbar": "Soltar barra de herramientas",
       "enterFullscreen": "Entrar en pantalla completa",
       "exitFullscreen": "Salir de pantalla completa",
       "narrationPlaying": "Reproduciendo narración",
@@ -13498,6 +14392,8 @@
     "settings": {
       "title": "Ajustes",
       "ariaLabel": "Ajustes del lector",
+      "pinToolbarByDefault": "Fijar la barra de herramientas por defecto",
+      "pinToolbarByDefaultHint": "Empieza con la barra de herramientas fijada cada vez que se abre un libro.",
       "close": "Cerrar ajustes",
       "reset": "Restablecer valores predeterminados",
       "modeLabel": "Modo color",
@@ -13728,8 +14624,34 @@
         "action": "Leer siguiente",
         "open": "Leer a continuación: {title}",
         "numbered": "#{index}: {title}",
+        "positioned": "{position} {title}",
         "untitled": "Sin título",
         "autoAdvanceHint": "Pasa la página de nuevo para continuar"
+      },
+      "notes": {
+        "title": "Notas",
+        "button": "Notas",
+        "buttonOnPage": "{count, plural, one {Notas, # en esta página} other {Notas, # en esta página}}",
+        "buttonOnPages": "{count, plural, one {Notas, # en estas páginas} other {Notas, # en estas páginas}}",
+        "close": "Cerrar notas",
+        "addToPage": "Agregar nota a la página {page}",
+        "addToPages": "Agregar nota a las páginas {start}-{end}",
+        "empty": "Todavía no hay notas en este libro",
+        "emptyHint": "Las notas se quedan en la página donde se agregan.",
+        "loading": "Cargando notas",
+        "loadError": "No se pudieron cargar tus notas",
+        "loadMore": "Cargar más notas",
+        "loadingMore": "Cargando más notas…",
+        "page": "Página {page}",
+        "more": "Más opciones de la nota de la página {page}",
+        "edit": "Editar",
+        "delete": "Eliminar",
+        "addTitle": "Agregar nota",
+        "editTitle": "Editar nota",
+        "whichPage": "Qué página",
+        "color": "Color",
+        "note": "Nota",
+        "saveShortcut": "Pulsa Ctrl+Enter o ⌘+Enter para guardar"
       }
     },
     "audiobook": {
@@ -13867,6 +14789,10 @@
       "allHighlights": "{count, plural, one {El destacado de esta lectura} other {Todos los # destacados de esta lectura} many {Todos los # destacados de esta lectura}}",
       "readingLog": "Registro de lectura"
     },
+    "personalReview": {
+      "loading": "Cargando reseña personal",
+      "failed": "No se pudo cargar la reseña personal."
+    },
     "rating": {
       "group": "Calificar esta lectura",
       "rate": "{count, plural, one {Calificar # estrella} other {Calificar # estrellas} many {Calificar # estrellas}}",
@@ -13874,6 +14800,14 @@
       "ofFive": "{rating} de 5 estrellas",
       "notRated": "Sin calificación",
       "failed": "No se pudo guardar la calificación."
+    },
+    "remove": {
+      "action": "Quitar del historial",
+      "description": "La entrada de “{title}” ({date}) se quitará de tu historial de lectura y de tus estadísticas.",
+      "confirm": "Quitar lectura",
+      "success": "Lectura quitada del historial.",
+      "unavailable": "Esta entrada del historial de lectura ya no está disponible para quitar.",
+      "failed": "No se pudo quitar la lectura. Inténtalo de nuevo."
     },
     "panel": {
       "label": "Lectura de {title}",
@@ -14026,7 +14960,8 @@
   },
   "scanner": {
     "filesProgress": "Archivos {processed}/{total}",
-    "booksFound": "{count, plural, =0 {no se encontraron libros} one {# libro encontrado} other {# libros encontrados} many {# libros encontrados}}"
+    "booksFound": "{count, plural, =0 {no se encontraron libros} one {# libro encontrado} other {# libros encontrados} many {# libros encontrados}}",
+    "booksAdded": "{count, plural, one {Se agregó # libro nuevo} other {Se agregaron # libros nuevos}}"
   },
   "series": {
     "completion": {
@@ -14174,6 +15109,29 @@
       "complete": "Completado",
       "moreVolumes": "{count, plural, one {# volumen más} other {# volúmenes más}}",
       "label": "{name}, {read} de {total} volúmenes leídos"
+    },
+    "units": {
+      "volumeToken": "Vol. {index}",
+      "chapterToken": "Cap. {index}",
+      "issueToken": "#{index}",
+      "issueInVolumeToken": "v{volume} #{index}",
+      "chapterInVolumeToken": "Vol. {volume} Cap. {index}",
+      "chapterCount": "{count, plural, one {# capítulo} other {# capítulos}}",
+      "issueCount": "{count, plural, one {# número} other {# números}}",
+      "volumesAndChapters": "{volumes, plural, one {# volumen} other {# volúmenes}} · {chapters, plural, one {# capítulo} other {# capítulos}}",
+      "volumesAndIssues": "{volumes, plural, one {# volumen} other {# volúmenes}} · {issues, plural, one {# número} other {# números}}",
+      "chaptersRead": "{count, plural, one {# capítulo} other {# capítulos}} · {read} leídos",
+      "issuesRead": "{count, plural, one {# número} other {# números}} · {read} leídos",
+      "missingList": "faltan {list}",
+      "countChip": "{volumes} + {chapters}",
+      "cardLabel": "{name}, {read} de {total} leídos",
+      "tabs": {
+        "label": "Filtrar libros por tipo",
+        "all": "Todos",
+        "volumes": "Volúmenes",
+        "chapters": "Capítulos",
+        "issues": "Números"
+      }
     }
   },
   "smartScope": {
@@ -14181,6 +15139,51 @@
     "syncToKoboHint": "Los libros que coincidan con este alcance aparecerán en tu dispositivo Kobo",
     "visibleToAll": "Visible para todos los usuarios",
     "visibleToAllHint": "Cada usuario puede ver y usar este alcance inteligente",
+    "transfer": {
+      "shareAction": "Compartir como plantilla",
+      "shareTitle": "Compartir {name}",
+      "shareDescription": "Copia o descarga esta plantilla para que otra persona pueda importar su propio SmartScope.",
+      "shareReminder": "Revisa el texto antes de compartirlo. Incluye el nombre del SmartScope, las reglas, el orden y los nombres de bibliotecas, colecciones o campos personalizados usados en esas reglas.",
+      "iconFallback": "La plantilla usa el ícono por defecto de SmartScope porque el ícono original no está disponible fuera de este servidor.",
+      "templateText": "Texto de la plantilla",
+      "download": "Descargar JSON",
+      "copy": "Copiar plantilla",
+      "copied": "Plantilla copiada.",
+      "copyFailed": "No se pudo acceder al portapapeles. Selecciona el texto de la plantilla para copiarlo, o descarga el archivo JSON.",
+      "importTitle": "Importar SmartScope",
+      "importDescription": "Elige un archivo JSON de SmartScope de BookOrbit o pega el texto de la plantilla compartida.",
+      "chooseFile": "Elegir archivo JSON",
+      "pasteLabel": "Pegar texto de la plantilla",
+      "review": "Revisar plantilla",
+      "preparing": "Preparando plantilla…",
+      "reviewDescription": "Revisa las reglas y elige cómo se aplican a tu cuenta.",
+      "mappingTitle": "Asociar con tu cuenta",
+      "mappingHint": "Se sugieren las coincidencias exactas. Confírmalas o elige un reemplazo para cada elemento de la lista.",
+      "reference": {
+        "library": "Biblioteca “{name}”",
+        "collection": "Colección “{name}”",
+        "customField": "Campo personalizado “{name}”"
+      },
+      "chooseMapping": "Elegir una coincidencia",
+      "noOptions": "No hay elementos compatibles",
+      "collectionOption": "{name} ({count, plural, one {# colección visible} other {# colecciones visibles}})",
+      "customFieldOption": "{name} (ID de campo {id})",
+      "unmapped": "Elige una coincidencia para cada elemento. Si no hay ninguna, agrega el elemento u obtén acceso a él antes de importar.",
+      "sharedRules": "Reglas y orden de la plantilla",
+      "emptyRules": "Esta plantilla no tiene reglas. Agrega una regla después de importar para empezar a encontrar libros.",
+      "sortSpec": "{field}, {direction}",
+      "privateCopy": "Esto crea una copia privada con la sincronización con Kobo desactivada. El estado de lectura, el progreso y las calificaciones usan los datos de tu cuenta.",
+      "importCopy": "Importar copia",
+      "importing": "Importando…",
+      "invalid": "Esta plantilla no es válida o usa reglas que esta versión de BookOrbit no admite.",
+      "unsupportedVersion": "Esta plantilla de SmartScope usa una versión de formato que esta versión de BookOrbit no admite.",
+      "tooLarge": "Las plantillas de SmartScope pueden pesar hasta 128 KiB.",
+      "missingCustomField": "Falta un campo de metadatos personalizado referenciado o está archivado. Actualiza las reglas o el orden del SmartScope antes de compartirlo.",
+      "catalogFailed": "No se pudieron cargar las opciones de bibliotecas, colecciones o campos personalizados. Inténtalo de nuevo.",
+      "readFailed": "No se pudo leer el archivo. Elige otro archivo JSON o pega el texto de la plantilla.",
+      "validationFailed": "No se pudieron ejecutar las reglas o el orden importados. Revisa la plantilla e inténtalo de nuevo.",
+      "importFailed": "No se pudo importar el SmartScope. Inténtalo de nuevo."
+    },
     "dialog": {
       "name": "Nombre",
       "namePlaceholder": "por ej. Ciencia ficción no leída",
@@ -14265,6 +15268,11 @@
       "emptyTitle": "Aún no hay datos",
       "emptyDescription": "No hay datos disponibles para este gráfico",
       "unknownField": "{count, plural, =0 {no hay datos para este campo} one {# libro no tiene datos para este campo} other {# libros no tienen datos para este campo} many {# libros no tienen datos para este campo}}"
+    },
+    "drillDown": {
+      "entryBooks": "{name}, {count, plural, one {# libro} other {# libros}}",
+      "entrySize": "{name}, {size}",
+      "tapAgain": "Toca de nuevo para abrir"
     },
     "breakdown": {
       "ariaLabel": "Desglosar por fuente o formato"
@@ -14410,6 +15418,78 @@
         "emptyDescriptionWithAppleClients": "Lee en la web, la aplicación iOS, Apple Watch, KOReader o Kobo para ver tu división de fuentes.",
         "emptyDescriptionWithNativeClients": "Lee en la web, en la app para iOS o Android, en el Apple Watch, en KOReader o en Kobo para ver el desglose de tus fuentes."
       }
+    }
+  },
+  "taxonomy": {
+    "index": {
+      "genresTitle": "Géneros",
+      "tagsTitle": "Etiquetas",
+      "genreCount": "{count, plural, one {# género} other {# géneros}}",
+      "tagCount": "{count, plural, one {# etiqueta} other {# etiquetas}}",
+      "kindSwitch": "Géneros o etiquetas",
+      "searchGenres": "Buscar géneros",
+      "searchTags": "Buscar etiquetas",
+      "sortBy": "Ordenar por",
+      "sort": {
+        "bookCount": "Libros",
+        "name": "Nombre",
+        "readProgress": "Leídos",
+        "lastAddedAt": "Agregados recientemente",
+        "libraryCount": "Bibliotecas"
+      },
+      "countBooksIn": "Contar libros en",
+      "viewList": "Vista de lista",
+      "viewCloud": "Vista de nube",
+      "columnGenre": "Género",
+      "columnTag": "Etiqueta",
+      "columnBooks": "Libros",
+      "columnRead": "Leídos",
+      "columnLibraries": "Bibliotecas",
+      "columnAdded": "Último agregado",
+      "rowLabel": "{name}, {count, plural, one {# libro} other {# libros}}",
+      "libraryCount": "{count, plural, one {# biblioteca} other {# bibliotecas}}",
+      "readingAndLibraries": "{reading, plural, one {# leyendo} other {# leyendo}} · {libraries, plural, one {# biblioteca} other {# bibliotecas}}",
+      "mostBooks": "Más libros",
+      "noGenreMatch": "Ningún género coincide con “{query}”",
+      "noTagMatch": "Ninguna etiqueta coincide con “{query}”",
+      "noMatchHint": "Los nombres se buscan en cualquier parte, sin importar las tildes.",
+      "clearSearch": "Borrar búsqueda",
+      "noGenres": "Todavía no hay géneros",
+      "noGenresHint": "Los géneros vienen de los metadatos de los libros. Aparecen aquí cuando tus libros los tengan.",
+      "noTags": "Todavía no hay etiquetas",
+      "noTagsHint": "Las etiquetas vienen de los metadatos de los libros. Aparecen aquí cuando tus libros las tengan.",
+      "loadError": "No se pudo cargar esta lista. Inténtalo de nuevo en un momento."
+    },
+    "page": {
+      "searchIn": "Buscar en {name}",
+      "findGenre": "Buscar un género",
+      "findTag": "Buscar una etiqueta",
+      "similarNames": "Nombres parecidos",
+      "moreSimilar": "+{count} más",
+      "tidyUp": "Ordenar en el Gestor de entidades",
+      "manageGenre": "Gestionar género",
+      "manageTag": "Gestionar etiqueta",
+      "rename": "Renombrar…",
+      "mergeGenreEllipsis": "Fusionar con otro género…",
+      "mergeTagEllipsis": "Fusionar con otra etiqueta…",
+      "openInEntityManager": "Abrir en el Gestor de entidades",
+      "deleteGenre": "Eliminar género…",
+      "deleteTag": "Eliminar etiqueta…",
+      "mergeGenre": "Fusionar con otro género",
+      "mergeTag": "Fusionar con otra etiqueta",
+      "mergeDescription": "Todos los libros con “{name}” pasan al elegido abajo, y “{name}” desaparece.",
+      "mergeNoMatch": "Nada coincide con esta búsqueda.",
+      "mergeConfirm": "Fusionar con “{name}”",
+      "mergeConfirmEmpty": "Fusionar",
+      "renamed": "Renombrado a “{name}”",
+      "renameFailed": "No se pudo renombrar. Inténtalo de nuevo.",
+      "merged": "Fusionado con “{name}”",
+      "mergeFailed": "No se pudo fusionar. Inténtalo de nuevo.",
+      "deleted": "Se eliminó “{name}”",
+      "deleteFailed": "No se pudo eliminar. Inténtalo de nuevo.",
+      "noBooksInLibrary": "No hay libros en esta biblioteca",
+      "noBooksInLibraryHint": "Elige otra biblioteca, o todas.",
+      "loadError": "No se pudo cargar esta página."
     }
   },
   "tools": {
@@ -14585,6 +15665,7 @@
         "series_position": "Misma posición en serie"
       },
       "notDuplicates": "No duplicados",
+      "notEditions": "No son ediciones",
       "unknownAuthor": "Autor desconocido",
       "unknown": "Desconocido",
       "none": "Ninguno",
@@ -14645,7 +15726,9 @@
         "main": "Libro principal",
         "merge": "Fusionar en",
         "link": "Enlace",
-        "other": "Otra copia"
+        "other": "Otra copia",
+        "mainEdition": "Edición principal",
+        "otherEdition": "Otra edición"
       },
       "keepCopy": "Mantener {name}",
       "selectGroup": "Seleccionar {title}",
@@ -14746,12 +15829,14 @@
         "show": "{count, plural, one {Muestra # par descartado} other {Muestra # pares descartados}}",
         "hide": "Ocultar pares descartados",
         "restore": "Restaurar este par",
-        "restored": "Par restaurado. Puede volver a coincidir en el siguiente escaneo."
+        "restored": "Par restaurado. Puede volver a coincidir en el siguiente escaneo.",
+        "withDetail": "{title} ({detail})"
       },
       "kinds": {
         "label": "Tipo de coincidencia",
         "duplicate": "Duplicados",
-        "other_format": "Mismo libro, otro formato"
+        "other_format": "Mismo libro, otro formato",
+        "other_edition": "Otras ediciones"
       },
       "actions": {
         "label": "Acción",
@@ -14759,17 +15844,20 @@
         "delete": "Eliminar extras",
         "merge": "Fusionar en el conservado",
         "link": "Enlace",
+        "linkEditions": "Agrupar como ediciones",
         "skip": "Dejar como está"
       },
       "reviewMerge": "Revisar fusión",
       "reviewLink": "Revisar enlace",
+      "reviewEditions": "Revisar agrupación",
       "mergeUnavailable": {
         "TOO_MANY_BOOKS": "La fusión no está disponible: el grupo tiene más libros de los que una fusión puede tomar.",
         "DIFFERENT_LIBRARIES": "La fusión no está disponible: los libros están en bibliotecas diferentes.",
         "FILE_PER_BOOK_LIBRARY": "La fusión no está disponible: la biblioteca guarda un libro por archivo.",
         "TARGET_NOT_PRESENT": "La fusión no está disponible: faltan los archivos del libro conservado.",
         "BOTH_HAVE_AUDIO": "La fusión no está disponible: más de un libro tiene un audiolibro.",
-        "linkOffered": "Vincular los mantiene como libros separados mostrados juntos."
+        "linkOffered": "Vincular los mantiene como libros separados mostrados juntos.",
+        "editionsOffered": "Agrupar como ediciones los mantiene como libros separados que se muestran juntos."
       },
       "crossLibrary": {
         "into": "En {library}",
@@ -14798,7 +15886,8 @@
         "deleted": "Eliminado",
         "linked": "Vinculado",
         "skipped": "Omitido",
-        "failed": "Fallido"
+        "failed": "Fallido",
+        "grouped": "Agrupado"
       },
       "outcomeReasons": {
         "STALE": "cambiado desde el escaneo",
@@ -15044,6 +16133,7 @@
         "broken_covers": "{count, plural, =0 {Nada que limpiar} one {Se eliminó una referencia de portada rota} other {Se eliminaron # referencias de portada rotas}}",
         "orphaned_cover_dirs": "{count, plural, =0 {Nada que limpiar} one {Se quitó una carpeta de portada huérfana} other {Se quitaron # carpetas de portada huérfanas} many {Se quitaron # carpetas de portada huérfanas}}"
       },
+      "stillOnDisk": "{count, plural, one {Se conservó un libro porque su archivo sigue en el disco. Vuelve a escanear su biblioteca para recuperarlo.} other {Se conservaron # libros porque sus archivos siguen en el disco. Vuelve a escanear sus bibliotecas para recuperarlos.}}",
       "pagination": {
         "label": "Páginas de recursos faltantes",
         "page": "Página {page} de {total}"
@@ -15319,10 +16409,284 @@
     }
   },
   "jobsArea": {
+    "title": "Tareas",
+    "subtitle": "Trabajos largos y en qué estado está cada uno.",
+    "sectionsLabel": "Secciones de tareas",
+    "unknownType": "Tarea",
+    "unavailable": "Algo que ya no puedes abrir",
+    "loading": "Cargando tareas",
+    "loadFailed": "No se pudo cargar la lista de tareas.",
+    "actionFailed": "No se pudieron cambiar las tareas.",
+    "cost": "Costo",
+    "costSoFar": "Costo hasta ahora",
+    "moreActions": "Más acciones: {name}",
+    "moreActionsShort": "Más acciones",
+    "whyLocked": "Por qué no puedes cambiar {name}",
+    "providerMessage": {
+      "show": "Lo que dijo el proveedor de IA sobre {name}",
+      "title": "El proveedor dijo"
+    },
+    "noBulkActions": "Nada se aplica a estas tareas.",
+    "bulkAppliesTo": "{total, plural, one {Se aplica a {count} de # tarea seleccionada} other {Se aplica a {count} de # tareas seleccionadas}}",
+    "views": {
+      "needsYou": "Requieren tu atención",
+      "needsReview": "Por revisar"
+    },
+    "filter": {
+      "typeLabel": "Tipo de tarea",
+      "allTypes": "Todos los tipos"
+    },
+    "status": {
+      "needsYou": "Requiere tu atención",
+      "unknown": "Desconocido"
+    },
+    "columns": {
+      "job": "Tarea",
+      "type": "Tipo",
+      "requester": "Solicitada por"
+    },
+    "actions": {
+      "continue": "Continuar",
+      "move-to-top": "Pasar al principio de mis tareas",
+      "prioritize": "Pasar delante de todos"
+    },
+    "actionsOn": {
+      "continue": "Continuar {name}",
+      "move-to-top": "Pasar al principio de mis tareas: {name}",
+      "prioritize": "Pasar delante de todos: {name}"
+    },
+    "results": {
+      "continue": "{count, plural, one {Se continuó # tarea.} other {Se continuaron # tareas.}}",
+      "move-to-top": "{count, plural, one {Se pasó # tarea al principio de tus tareas.} other {Se pasaron # tareas al principio de tus tareas.}}",
+      "prioritize": "{count, plural, one {Se pasó # tarea delante de las de todos.} other {Se pasaron # tareas delante de las de todos.}}"
+    },
+    "confirmCancel": {
+      "body": "Cada tarea se detiene en cuanto puede hacerlo sin riesgo."
+    },
     "empty": {
+      "queue": {
+        "title": "No hay nada en curso ni en espera.",
+        "hint": "El trabajo que inicias, como crear una guía de lectura, espera y se ejecuta aquí."
+      },
+      "needs-you": {
+        "title": "Nada requiere tu atención.",
+        "hint": "Las tareas que esperan tu respuesta aparecen aquí."
+      },
+      "failed": {
+        "title": "No hay tareas fallidas.",
+        "hint": "Las tareas que se detienen por un problema aparecen aquí, listas para reintentar."
+      },
       "history": {
+        "title": "Todavía no hay tareas terminadas.",
         "hint": "Los trabajos terminados y cancelados se mantienen aquí."
       }
+    },
+    "bands": {
+      "running": {
+        "name": "En curso",
+        "hint": "Distintos tipos de tarea se ejecutan a la vez."
+      },
+      "next": {
+        "name": "Siguiente en cada cola",
+        "hint": "Cada una empieza en cuanto su propia cola tiene espacio."
+      },
+      "later": {
+        "name": "Más adelante",
+        "hint": "En orden de cola: todas las #2, luego todas las #3."
+      },
+      "paused": {
+        "name": "En pausa",
+        "hint": "Detenidas hasta que alguien las reanude."
+      }
+    },
+    "pager": {
+      "page": "Página {page}"
+    },
+    "days": {
+      "today": "Hoy",
+      "yesterday": "Ayer"
+    },
+    "notes": {
+      "unknown": "No puedes cambiar esta tarea.",
+      "read-along-requester": "Solo quien la inició puede cambiarla.",
+      "demo": "Las cuentas de demostración no pueden cambiar tareas.",
+      "chapter-edit-requester": "Solo quien la inició puede reintentarla.",
+      "request-download-driver": "Solo quien gestiona esta solicitud puede cambiarla.",
+      "metadata-config": "Solo quienes gestionan la configuración de metadatos pueden cambiarla.",
+      "bulk-run-continue-later": "Puede continuar cuando el servidor termine de revisar sus bibliotecas."
+    },
+    "types": {
+      "story-guide": {
+        "label": "Guía de lectura",
+        "next": "Siguiente en guías de lectura",
+        "position": "#{position} en guías de lectura",
+        "completed": "Guía de lectura lista."
+      },
+      "read-along": {
+        "label": "Lectura en voz alta",
+        "next": "Siguiente en lecturas en voz alta",
+        "position": "#{position} en lecturas en voz alta",
+        "completed": "Lectura en voz alta agregada al libro.",
+        "completedWarnings": "Lectura en voz alta agregada, con advertencias.",
+        "review": "Lista para revisar en la página del libro.",
+        "reviewUntil": "Lista para revisar en la página del libro hasta el {date}."
+      },
+      "book-merge": {
+        "label": "Fusión de libros",
+        "next": "Siguiente en fusiones",
+        "position": "#{position} en fusiones",
+        "completed": "Libros fusionados.",
+        "phases": {
+          "moving": "Moviendo archivos",
+          "committing": "Guardando la fusión",
+          "committed": "Terminando"
+        },
+        "reasons": {
+          "rolled-back": "Deshecha, no se cambió nada."
+        }
+      },
+      "chapter-edit": {
+        "label": "Capítulos",
+        "next": "Siguiente en cambios de capítulos",
+        "position": "#{position} en cambios de capítulos",
+        "kinds": {
+          "write": "Escribiendo capítulos en los archivos",
+          "read": "Leyendo capítulos de los archivos",
+          "revert": "Volviendo a los capítulos de los archivos"
+        },
+        "completedKinds": {
+          "write": "Capítulos escritos en los archivos.",
+          "read": "Capítulos leídos de los archivos.",
+          "revert": "Capítulos restaurados desde los archivos."
+        },
+        "reasons": {
+          "book_chapters_operation_failed": "El cambio de capítulos se detuvo por un error inesperado.",
+          "book_chapters_operation_interrupted": "El servidor se reinició antes de que terminara el cambio de capítulos."
+        }
+      },
+      "chapter-lookup": {
+        "label": "Búsqueda de capítulos",
+        "title": "Búsquedas de capítulos",
+        "remaining": "{count, plural, one {Queda # libro} other {Quedan # libros}}",
+        "toReview": "{count, plural, one {# libro por revisar} other {# libros por revisar}}",
+        "failedCount": "{count, plural, one {# libro falló} other {# libros fallaron}}"
+      },
+      "duplicate-scan": {
+        "label": "Búsqueda de duplicados",
+        "title": "Búsqueda de duplicados",
+        "next": "Siguiente en búsquedas de duplicados",
+        "position": "#{position} en búsquedas de duplicados",
+        "running": "Buscando duplicados",
+        "completed": "Búsqueda terminada.",
+        "reasons": {
+          "scan_failed": "La búsqueda se detuvo por un error inesperado.",
+          "scan_interrupted": "El servidor se reinició durante la búsqueda."
+        }
+      },
+      "request-download": {
+        "label": "Descarga de solicitud",
+        "phases": {
+          "downloading": "Descargando",
+          "downloaded": "Descargado, esperando importación",
+          "importing": "Importando"
+        },
+        "completed": "Descargado e importado.",
+        "failedDefault": "La descarga no terminó.",
+        "reasons": {
+          "review": "Descargado. Revísalo antes de que se importe.",
+          "removed": "Quitado antes de terminar.",
+          "discarded": "Descartado en la revisión."
+        }
+      },
+      "library-scan": {
+        "label": "Escaneo de biblioteca",
+        "running": "Escaneando archivos",
+        "completedKinds": {
+          "manual": "Escaneo terminado.",
+          "watcher": "Cambios detectados.",
+          "schedule": "Escaneo programado terminado."
+        },
+        "reasons": {
+          "error": "El escaneo se detuvo por un error."
+        }
+      },
+      "metadata-fetch": {
+        "label": "Obtención automática de metadatos",
+        "title": "Obtención automática de metadatos",
+        "remaining": "{count, plural, one {Queda # libro} other {Quedan # libros}}",
+        "failedCount": "{count, plural, one {# libro falló} other {# libros fallaron}}"
+      },
+      "author-enrichment": {
+        "label": "Datos de autores",
+        "title": "Datos de autores",
+        "remaining": "{count, plural, one {Queda # autor} other {Quedan # autores}}",
+        "failedCount": "{count, plural, one {# autor falló} other {# autores fallaron}}",
+        "reasons": {
+          "rate-limited": "Esperando a que se restablezca el límite de solicitudes del proveedor."
+        }
+      },
+      "bulk-run": {
+        "label": "Acción masiva",
+        "title": "Acción masiva",
+        "titles": {
+          "book-refresh-metadata": "Actualizar metadatos de libros",
+          "book-re-extract-cover": "Volver a extraer portadas",
+          "book-embed-audio-cover": "Incrustar portadas de audiolibro",
+          "author-refresh-metadata": "Actualizar metadatos de autores",
+          "book-move": "Mover libros"
+        },
+        "next": "Siguiente en tus acciones masivas",
+        "position": "#{position} en tus acciones masivas",
+        "progress": "{done} de {total}",
+        "phases": {
+          "cancelling": "Cancelando"
+        },
+        "completed": "Terminada.",
+        "completedFailed": "{count, plural, one {Terminada, # elemento falló.} other {Terminada, # elementos fallaron.}}",
+        "cancelledAt": "Cancelada después de {done} de {total}.",
+        "failedDefault": "Se detuvo por un error.",
+        "reasons": {
+          "interrupted": "Se detuvo cuando el servidor se reinició. Continuar retoma donde quedó.",
+          "credential-revoked": "Detenida: la API key que la inició fue revocada o venció.",
+          "access-revoked": "Detenida: la cuenta que la inició ya no puede hacer esto.",
+          "requester-gone": "Detenida: se eliminó la cuenta que la inició.",
+          "error": "Se detuvo por un error.",
+          "unknown-kind": "Este servidor no puede ejecutar este tipo de acción masiva."
+        }
+      },
+      "story-guide-import": {
+        "label": "Importación de guías de lectura",
+        "title": "Guías de lectura importadas",
+        "progress": "{done} de {total}",
+        "toReview": "{count, plural, one {# guía por decidir} other {# guías por decidir}}"
+      }
+    },
+    "reasons": {
+      "needsYou": "Esperando una respuesta."
+    },
+    "summary": {
+      "remaining": "{count, plural, one {Queda #} other {Quedan #}}",
+      "toReview": "{count, plural, one {# por revisar} other {# por revisar}}",
+      "failedCount": "{count, plural, one {# fallida} other {# fallidas}}"
+    },
+    "bulk": {
+      "labels": {
+        "book-refresh-metadata": "Actualizando metadatos",
+        "author-refresh-metadata": "Actualizando metadatos de autores",
+        "book-move": "Moviendo libros"
+      },
+      "count": "{processed} / {total}",
+      "waiting": "Esperando para empezar",
+      "cancelling": "Cancelando",
+      "cancel": "Cancelar esta acción masiva",
+      "hide": "Seguir en segundo plano",
+      "background": "La acción masiva sigue en segundo plano.",
+      "stopped": "La acción masiva se detuvo antes de terminar.",
+      "lost": "Se perdió la conexión con la acción masiva. Puede que siga en curso.",
+      "openJobs": "Abrir Tareas",
+      "cancelled": "Acción masiva cancelada después de {processed} de {total}.",
+      "cancelFailed": "No se pudo cancelar la acción masiva.",
+      "tooMany": "{count, plural, one {Ya tienes # acción masiva en espera o en curso. Espera a que termine, o cancélala en Tareas.} other {Ya tienes # acciones masivas en espera o en curso. Espera a que termine una, o cancela una en Tareas.}}"
     }
   },
   "titles": {
@@ -15357,12 +16721,17 @@
     "author": "Autor",
     "book": "Libro",
     "seriesItem": "Serie",
+    "genres": "Géneros",
+    "tags": "Etiquetas",
+    "genre": "Género",
+    "tag": "Etiqueta",
     "appearance": {
       "theme": "Visualización",
       "book-covers": "Portadas de libros",
       "icons": "Iconos",
       "layout": "Diseño de pantalla",
       "behavior": "Comportamiento de la biblioteca",
+      "library-visibility": "Visibilidad de bibliotecas",
       "language": "Idioma"
     },
     "reader": {
@@ -15399,6 +16768,7 @@
       "oidc": "OIDC/SSO",
       "server-fonts": "Fuentes del servidor",
       "tts": "Texto a voz",
+      "ai": "IA",
       "api-keys": "Claves API",
       "usage-stats": "Uso por título"
     },
@@ -15424,7 +16794,10 @@
     "bookRequestReleases": "Elige una versión",
     "tts": "Texto a voz",
     "chapterHealth": "Estado de los capítulos",
-    "readingHistory": "Progreso de lectura"
+    "readingHistory": "Progreso de lectura",
+    "aiActivity": "Actividad de IA",
+    "jobs": "Tareas",
+    "importedGuides": "Guías de lectura importadas"
   },
   "tts": {
     "readerControls": {
@@ -15547,6 +16920,11 @@
     "title": "Buscar",
     "description": "Busca libros, autores, series y ajustes, salta a un lugar o ejecuta una acción.",
     "placeholder": "Buscar libros, autores, series o ir a…",
+    "dockPlaceholder": "Buscar nombres de archivo en Library Dock…",
+    "dockPrompt": "Escribe al menos dos caracteres para buscar un archivo.",
+    "dockFiles": "Archivos que coinciden",
+    "dockSearchFailed": "Falló la búsqueda en Library Dock. Inténtalo de nuevo.",
+    "dockFileUnavailable": "No se pudo abrir este archivo de Library Dock.",
     "close": "Cerrar búsqueda",
     "clear": "Borrar búsqueda",
     "tabs": {
@@ -15984,9 +17362,246 @@
     }
   },
   "setupOverview": {
-    "out": {
+    "title": "Cómo está configurado",
+    "navDescription": "Cada flujo que BookOrbit ejecuta por ti, con tu propia configuración. Nada de aquí cambia nada.",
+    "loading": "Leyendo cómo está configurada esta instalación",
+    "empty": "Todavía no hay nada configurado. Agrega una biblioteca y un dock para ver esto completo.",
+    "needYou": "{count, plural, one {# requiere tu atención} other {# requieren tu atención}}",
+    "allClear": "Nada requiere tu atención",
+    "error": {
+      "title": "No se pudo leer",
+      "detail": "El servidor no pudo describir su configuración. La configuración en sí no se vio afectada.",
+      "retry": "Intentar de nuevo"
+    },
+    "map": {
+      "title": "Todo, en una imagen",
+      "lede": "Tres formas en que entra un libro, lo que el dock hace con él y todos los lugares adonde va después.",
+      "alt": "Un mapa de cada flujo: cómo llegan los libros, qué hace el dock con ellos y adónde van después",
+      "dock": "El dock",
+      "out": "Salida",
+      "services": "Consultados por los demás, no son un flujo propio"
+    },
+    "ingest": {
+      "title": "Libros que entran",
+      "summary": "{docks} de {libraries, plural, one {# biblioteca recibe} other {# bibliotecas reciben}} archivos directo desde un dock. Todo lo demás espera en Sin clasificar.",
+      "state": {
+        "ok": "Todo se archiva",
+        "attention": "{count, plural, one {# requiere tu atención} other {# requieren tu atención}}"
+      },
+      "stats": {
+        "libraries": "{count, plural, one {biblioteca} other {bibliotecas}}",
+        "docks": "{count, plural, one {dock} other {docks}}"
+      },
+      "steps": {
+        "arrives": "Llega",
+        "read": "Se lee",
+        "matched": "Se empareja",
+        "files": "Se archiva solo",
+        "library": "En la biblioteca"
+      },
+      "lines": {
+        "arrivesA": "una subida, o un archivo",
+        "arrivesB": "dejado en un dock",
+        "readA": "portada y metadatos",
+        "readB": "incrustados, siempre",
+        "matchedA": "gana la mejor puntuación",
+        "filesA": "{auto} de {total, plural, one {# dock} other {# docks}}",
+        "filesB": "archivan solos"
+      },
+      "edges": {
+        "docks": "{count, plural, one {# dock} other {# docks}}",
+        "fetch": "{count, plural, =0 {no se obtiene nada} one {# dock obtiene} other {# docks obtienen}}",
+        "threshold": "desde {percent} %",
+        "byHand": "archivado a mano",
+        "filed": "se agrega"
+      },
+      "branch": {
+        "onHold": "En espera",
+        "waiting": "{count, plural, one {# esperando ahora} other {# esperando ahora}}"
+      },
+      "facts": {
+        "folder": "Carpeta de docks _libraries",
+        "unsorted": "Sin clasificar recibe el resto",
+        "mode": {
+          "safe_merge": "Fusión segura de metadatos",
+          "fetched_only": "Solo metadatos obtenidos",
+          "embedded_only": "Solo metadatos incrustados"
+        },
+        "autoOn": "Se archiva solo desde {percent} %",
+        "autoOff": "Nunca se archiva solo"
+      },
+      "table": {
+        "dock": "Dock",
+        "folder": "Carpeta",
+        "filesAt": "Se archiva solo desde",
+        "metadata": "Metadatos",
+        "filing": "Archivado",
+        "state": "Estado"
+      },
+      "cells": {
+        "at": "{percent} %",
+        "never": "Nunca",
+        "mode": {
+          "safe_merge": "Fusión segura",
+          "fetched_only": "Solo obtenidos",
+          "embedded_only": "Solo incrustados"
+        },
+        "keepsOriginal": "Conserva el original",
+        "moves": "Mueve el archivo",
+        "folderMissing": "Falta la carpeta",
+        "off": "Inactivo",
+        "on": "Activo",
+        "paused": "En pausa",
+        "onWaiting": "Activo · {count} en espera",
+        "unsorted": "Sin clasificar",
+        "dockRoot": "Raíz del dock"
+      },
+      "warnings": {
+        "paused": "El Book Dock está en pausa, así que nada de lo que se deja se lee ni se archiva hasta que se reanude.",
+        "folderMissing": "tiene un dock cuya carpeta no está en el disco, así que no se recibe nada de lo que se deja ahí.",
+        "noFolder": "archiva en una carpeta que se quitó de la biblioteca, así que lo que llega espera hasta que se elija una.",
+        "unrecognised": "{count, plural, one {# carpeta en _libraries no pertenece a ningún dock, así que los archivos que se dejan ahí nunca se reciben.} other {# carpetas en _libraries no pertenecen a ningún dock, así que los archivos que se dejan ahí nunca se reciben.}}",
+        "stray": "{count, plural, one {# archivo está directamente en _libraries, donde ningún dock lo recibe.} other {# archivos están directamente en _libraries, donde ningún dock los recibe.}}",
+        "strayMany": "Más de {count} archivos están directamente en _libraries, donde ningún dock los recibe.",
+        "fix": {
+          "chooseFolder": "Elegir una carpeta",
+          "openDock": "Abrir Book Dock"
+        }
+      },
       "links": {
-        "kobo": "Kobo"
+        "bookDock": "Book Dock",
+        "libraries": "Bibliotecas"
+      },
+      "map": {
+        "dropped": "Se deja",
+        "upload": "Una subida",
+        "dockFolder": "La carpeta del dock",
+        "readSub": "siempre",
+        "matchedSub": "gana la mejor puntuación",
+        "onHold": "{count, plural, one {# en espera} other {# en espera}}",
+        "onDisk": "Ya en el disco",
+        "libraryFolder": "Una carpeta de biblioteca",
+        "scanned": "Escaneado",
+        "scanBoth": "{watched} vigiladas, {scheduled} programadas",
+        "scanWatched": "{count, plural, one {# biblioteca vigilada} other {# bibliotecas vigiladas}}",
+        "scanScheduled": "{count, plural, one {# programada} other {# programadas}}",
+        "scanByHand": "cuando lo pides",
+        "library": "Tu biblioteca",
+        "books": "{count, plural, one {# libro} other {# libros}}",
+        "libraries": "{count, plural, one {# biblioteca} other {# bibliotecas}}"
+      }
+    },
+    "metadata": {
+      "title": "De dónde vienen los metadatos",
+      "summary": "{providers, plural, one {# proveedor responde} other {# proveedores responden}} para {fields, plural, one {# campo} other {# campos}}, cada uno en su propio orden.",
+      "state": {
+        "ok": "Todos responden",
+        "attention": "{count, plural, one {# requiere tu atención} other {# requieren tu atención}}",
+        "off": "Ningún proveedor elegido"
+      },
+      "stats": {
+        "providers": "{count, plural, one {proveedor de metadatos} other {proveedores de metadatos}}"
+      },
+      "steps": {
+        "book": "Un libro",
+        "asked": "Se consulta en orden",
+        "merged": "Se combina",
+        "saved": "Se guarda"
+      },
+      "lines": {
+        "bookA": "nuevo, o actualizado",
+        "bookB": "a mano",
+        "askedA": "{count, plural, one {# proveedor} other {# proveedores}}",
+        "askedB": "gana la primera respuesta",
+        "mergedA": "por campo, no por libro",
+        "mergedB": "géneros hasta {count}",
+        "mergedNoCap": "géneros sin límite",
+        "savedA": "{count, plural, one {# campo se conserva} other {# campos se conservan}}"
+      },
+      "edges": {
+        "perField": "por campo",
+        "firstWins": "primera respuesta",
+        "saved": "escrito en el libro"
+      },
+      "facts": {
+        "genresMerged": "Géneros combinados de todos los proveedores",
+        "genresFirst": "Géneros del primer proveedor que responde",
+        "genresBlocked": "{count, plural, one {# género bloqueado} other {# géneros bloqueados}}",
+        "idsSaved": "Se guardan los ids de proveedor",
+        "idsNotSaved": "No se guardan los ids de proveedor"
+      },
+      "table": {
+        "field": "Campo",
+        "order": "Se consulta en este orden",
+        "whenPresent": "Cuando el libro ya tiene uno"
+      },
+      "cells": {
+        "noProvider": "Sin proveedor",
+        "notFetched": "No se obtiene",
+        "strategy": {
+          "fillMissing": "Completar si falta",
+          "overwrite": "Reemplazar",
+          "overwriteIfProvided": "Reemplazar si hay respuesta",
+          "mergeExisting": "Combinar con lo existente"
+        }
+      },
+      "warnings": {
+        "noProvider": "{count, plural, one {# campo se obtiene pero no tiene proveedor a quien consultar, así que queda vacío.} other {# campos se obtienen pero no tienen proveedor a quien consultar, así que quedan vacíos.}}",
+        "fix": {
+          "openPreferences": "Abrir reglas de campos"
+        }
+      },
+      "links": {
+        "preferences": "Reglas de campos",
+        "providers": "Proveedores"
+      },
+      "map": {
+        "service": "Metadatos",
+        "serviceSub": "{count, plural, one {# proveedor, por campo} other {# proveedores, por campo}}"
+      }
+    },
+    "out": {
+      "title": "Libros que salen",
+      "summary": "Un libro de la biblioteca puede llegar a {places, plural, one {# lugar} other {# lugares}} desde aquí.",
+      "state": {
+        "ok": "Todo accesible",
+        "attention": "{count, plural, one {# requiere tu atención} other {# requieren tu atención}}"
+      },
+      "stats": {
+        "places": "{count, plural, one {lugar adonde van los libros} other {lugares adonde van los libros}}"
+      },
+      "steps": {
+        "library": "Tu biblioteca",
+        "email": "Correo"
+      },
+      "lines": {
+        "library": "donde está un libro",
+        "emailA": "{count, plural, one {# proveedor} other {# proveedores}}",
+        "emailB": "{count, plural, one {# destinatario} other {# destinatarios}}"
+      },
+      "facts": {
+        "twoWay": "{count, plural, one {# cuenta de Kobo devuelve el progreso} other {# cuentas de Kobo devuelven el progreso}}",
+        "sharedMail": "{count, plural, one {# proveedor de correo compartido con todos} other {# proveedores de correo compartidos con todos}}"
+      },
+      "table": {
+        "goesTo": "Va a",
+        "howSet": "Cómo está configurado",
+        "state": "Estado"
+      },
+      "cells": {
+        "on": "En uso",
+        "unused": "Nadie lo configuró",
+        "emailSet": "{count, plural, one {# destinatario} other {# destinatarios}}"
+      },
+      "warnings": {
+        "noRecipient": "El correo está configurado sin nadie a quien enviar, así que todavía no se puede enviar nada.",
+        "fix": {
+          "openEmail": "Agregar un destinatario"
+        }
+      },
+      "links": {
+        "kobo": "Kobo",
+        "email": "Correo"
       }
     }
   }
