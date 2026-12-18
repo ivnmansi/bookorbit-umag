@@ -27,6 +27,7 @@ import UserPermissionsSection from './components/UserPermissionsSection.vue'
 import UserRestrictionsSection from './components/UserRestrictionsSection.vue'
 import ApiKeyManager from '@/features/api-keys/components/ApiKeyManager.vue'
 import { useUserForm, type UserFormSection, type UserFormTarget } from './composables/useUserForm'
+import { useCareers } from './composables/useCareers'
 
 interface LibraryOption {
   id: number
@@ -56,12 +57,14 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useI18n()
+const { careers } = useCareers()
 
 const {
   name,
   username,
   email,
   kindleEmail,
+  career,
   active,
   isSharedAccount,
   selectedPermissionNames,
@@ -452,6 +455,20 @@ async function handleSubmit() {
                 class="h-9 w-full rounded-lg border border-input bg-background px-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50"
               />
               <p class="settings-hint">{{ t('adminFeature.userForm.emailHint') }}</p>
+            </div>
+
+            <div v-if="careers.length > 0 && !isSharedAccount" class="space-y-1.5">
+              <label for="user-form-career" class="settings-label block">{{ t('adminFeature.userForm.career') }}</label>
+              <select
+                id="user-form-career"
+                v-model="career"
+                class="h-9 w-full rounded-lg border border-input bg-background px-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50"
+              >
+                <option value="">{{ t('adminFeature.userForm.noCareer') }}</option>
+                <option v-if="career && !careers.includes(career)" :value="career">{{ career }}</option>
+                <option v-for="option in careers" :key="option" :value="option">{{ option }}</option>
+              </select>
+              <p class="settings-hint">{{ t('adminFeature.userForm.careerHint') }}</p>
             </div>
 
             <UserKindleRecipients

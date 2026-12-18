@@ -39,6 +39,8 @@ export const users = pgTable(
     oidcSubject: text('oidc_subject'),
     oidcIssuer: text('oidc_issuer'),
     avatarUrl: text('avatar_url'),
+    /** UMAG: set by an administrator from the configured career list, for usage reports by reader career. */
+    career: text('career'),
     avatarSource: userAvatarSourceEnum('avatar_source').notNull().default('none'),
     avatarVersion: integer('avatar_version').notNull().default(0),
     provisioningMethod: varchar('provisioning_method', { length: 20 }).notNull().default('local'),

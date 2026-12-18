@@ -14,7 +14,13 @@ function makeService(visibleLibraryIds: number[] | null = null) {
     assertVisible: vi.fn().mockResolvedValue(undefined),
   };
   const collections = { findOne: vi.fn().mockResolvedValue({ id: 9 }) };
-  return { service: new UsageStatsService(repository as never, libraryScope as never, collections as never), repository, libraryScope, collections };
+  const config = { careers: ['Medicina'] };
+  return {
+    service: new UsageStatsService(repository as never, libraryScope as never, collections as never, config as never),
+    repository,
+    libraryScope,
+    collections,
+  };
 }
 
 describe('UsageStatsService', () => {
@@ -47,6 +53,21 @@ describe('UsageStatsService', () => {
 
     expect(result).toMatchObject({ from: '2026-11-05', to: '2026-12-04' });
     expect(repository.titleUsage).toHaveBeenCalledWith(expect.objectContaining({ toExclusive: new Date('2026-12-05T00:00:00.000Z') }));
+  });
+
+  it('filters by a configured reader career', async () => {
+    const { service, repository } = makeService();
+
+    await service.titleUsage(admin, { ...query, career: 'Medicina' });
+
+    expect(repository.titleUsage).toHaveBeenCalledWith(expect.objectContaining({ career: 'Medicina' }));
+  });
+
+  it('rejects a reader career outside the configured list', async () => {
+    const { service, repository } = makeService();
+
+    await expect(service.titleUsage(admin, { ...query, career: 'Astrología' })).rejects.toBeInstanceOf(BadRequestException);
+    expect(repository.titleUsage).not.toHaveBeenCalled();
   });
 
   it('rejects a range that ends before it starts', async () => {

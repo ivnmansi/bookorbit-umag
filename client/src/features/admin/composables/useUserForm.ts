@@ -11,6 +11,7 @@ export type UserFormSection = 'profile' | 'libraries' | 'permissions' | 'restric
  */
 export interface UserFormTarget extends Partial<AuthUser> {
   createdAt?: string
+  career?: string | null
   lockedUntil?: string | null
 }
 
@@ -31,6 +32,7 @@ interface FormSnapshot {
   name: string
   email: string
   kindleEmail: string
+  career: string
   active: boolean
   permissions: string
   libraries: string
@@ -49,6 +51,7 @@ export function useUserForm(
   const username = ref('')
   const email = ref('')
   const kindleEmail = ref('')
+  const career = ref('')
   const active = ref(true)
   const isSharedAccount = ref(false)
   const selectedPermissionNames = ref<Set<string>>(new Set())
@@ -109,6 +112,7 @@ export function useUserForm(
       name: name.value,
       email: email.value.trim(),
       kindleEmail: kindleEmail.value.trim(),
+      career: career.value,
       active: active.value,
       permissions: [...selectedPermissionNames.value].sort().join(','),
       libraries: [...selectedLibraryIds.value].sort((a, b) => a - b).join(','),
@@ -137,6 +141,7 @@ export function useUserForm(
     if (base.name !== next.name) changes++
     if (base.kindleEmail !== next.kindleEmail) changes++
     if (base.email !== next.email) changes++
+    if (base.career !== next.career) changes++
     if (base.active !== next.active) changes++
     if (base.libraries !== next.libraries) changes++
     if (base.permissions !== next.permissions) changes++
@@ -185,6 +190,7 @@ export function useUserForm(
     username.value = target?.username ?? ''
     email.value = target?.email ?? ''
     kindleEmail.value = ''
+    career.value = target?.career ?? ''
     active.value = target?.active ?? true
     isSharedAccount.value = target?.provisioningMethod === 'shared'
     selectedPermissionNames.value = new Set(target?.id ? target.permissions?.filter((name) => name !== '*') : startingPermissions.value)
@@ -270,6 +276,7 @@ export function useUserForm(
       email: next.email !== base.email ? next.email || undefined : undefined,
       active: next.active !== base.active ? next.active : undefined,
       kindleEmail: next.kindleEmail !== base.kindleEmail ? next.kindleEmail || undefined : undefined,
+      career: next.career !== base.career ? next.career || null : undefined,
     }
     if (Object.values(profile).some((value) => value !== undefined)) {
       const userRes = await api(`/api/v1/users/${userId}`, {
@@ -278,7 +285,7 @@ export function useUserForm(
         body: JSON.stringify(profile),
       })
       if (!userRes.ok) return profileFailure(userRes, 'updateUser')
-      Object.assign(base, { name: next.name, email: next.email, active: next.active, kindleEmail: next.kindleEmail })
+      Object.assign(base, { name: next.name, email: next.email, active: next.active, kindleEmail: next.kindleEmail, career: next.career })
     }
     if (base.permissions !== next.permissions) {
       const permissionsRes = await api(`/api/v1/users/${userId}/permissions`, {
@@ -340,7 +347,7 @@ export function useUserForm(
     const res = await api('/api/v1/users', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...payload, email: trimmedEmail }),
+      body: JSON.stringify({ ...payload, email: trimmedEmail, career: career.value || undefined }),
     })
     if (!res.ok) return profileFailure(res, 'createUser')
     const { resetUrl, resetLinkExpiresAt }: PasswordResetLink = await res.json()
@@ -381,6 +388,7 @@ export function useUserForm(
     username,
     email,
     kindleEmail,
+    career,
     active,
     isSharedAccount,
     selectedPermissionNames,

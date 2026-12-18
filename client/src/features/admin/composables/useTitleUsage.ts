@@ -13,6 +13,7 @@ export function useTitleUsage() {
   const to = ref('')
   const libraryId = ref<number | null>(null)
   const collectionId = ref<number | null>(null)
+  const career = ref('')
   const sortBy = ref<UsageStatsSortField>('sessions')
   const sortDir = ref<'asc' | 'desc'>('desc')
   const loading = ref(false)
@@ -27,6 +28,7 @@ export function useTitleUsage() {
     if (to.value) params.set('to', to.value)
     if (libraryId.value) params.set('libraryId', String(libraryId.value))
     if (collectionId.value) params.set('collectionId', String(collectionId.value))
+    if (career.value) params.set('career', career.value)
     return params
   }
 
@@ -72,6 +74,7 @@ export function useTitleUsage() {
     to,
     libraryId,
     collectionId,
+    career,
     sortBy,
     sortDir,
     loading,

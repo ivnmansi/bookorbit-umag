@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { flushPromises, mount } from '@vue/test-utils'
+import { ref } from 'vue'
 import { Permission, type UserLibraryGrant } from '@bookorbit/types'
 import UserFormDrawer from '../UserFormDrawer.vue'
 import { grantingPermissions } from '../lib/permission-presets'
@@ -9,6 +10,9 @@ const { apiMock } = vi.hoisted(() => ({
 }))
 
 vi.mock('@/lib/api', () => ({ api: apiMock }))
+
+const careers = ref<string[]>([])
+vi.mock('../composables/useCareers', () => ({ useCareers: () => ({ careers }) }))
 
 // The sheet portals its content out of the wrapper, which puts every assertion behind
 // `document`. Stubbing it keeps the markup under test where Test Utils can see it.
@@ -90,6 +94,7 @@ function checkboxFor(wrapper: Drawer, label: string) {
 
 beforeEach(() => {
   vi.clearAllMocks()
+  careers.value = []
   stubViewport(true)
   stubApi()
 })
@@ -304,6 +309,26 @@ describe('UserFormDrawer saving', () => {
       ],
     ])
     expect(wrapper.emitted('saved')).toHaveLength(1)
+  })
+
+  it('saves the career an administrator picks from the configured list', async () => {
+    careers.value = ['Medicina', 'Enfermería']
+    const wrapper = await mountDrawer()
+    await wrapper.get('#user-form-career').setValue('Enfermería')
+    await wrapper
+      .findAll('button')
+      .find((button) => button.text() === 'Save')
+      ?.trigger('click')
+    await flushPromises()
+    const writes = apiMock.mock.calls.filter(([, init]) => init?.method)
+    expect(writes).toEqual([
+      ['/api/v1/users/7', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ career: 'Enfermería' }) }],
+    ])
+  })
+
+  it('hides the career field when no careers are configured', async () => {
+    const wrapper = await mountDrawer()
+    expect(wrapper.find('#user-form-career').exists()).toBe(false)
   })
 
   it('surfaces a failed step and moves to the section that owns it', async () => {

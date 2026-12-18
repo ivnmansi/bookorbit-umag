@@ -126,6 +126,7 @@ export class UserRepository {
         avatarUrl: schema.users.avatarUrl,
         createdAt: schema.users.createdAt,
         lastAuthenticatedAt: schema.users.lastAuthenticatedAt,
+        career: schema.users.career,
         permissionName: schema.userPermissions.permissionName,
       })
       .from(schema.users)
@@ -147,6 +148,7 @@ export class UserRepository {
       avatarUrl: string | null;
       createdAt: Date;
       lastAuthenticatedAt: Date | null;
+      career: string | null;
       permissions: Permission[];
       hasContentFilters: boolean;
       libraryAccessCount: number;
@@ -169,6 +171,7 @@ export class UserRepository {
           avatarUrl: row.avatarUrl,
           createdAt: row.createdAt,
           lastAuthenticatedAt: row.lastAuthenticatedAt,
+          career: row.career,
           permissions: [],
           hasContentFilters: false,
           libraryAccessCount: 0,
@@ -486,7 +489,7 @@ export class UserRepository {
   async updateManagedUser(
     requestingUserId: number,
     targetUserId: number,
-    data: Partial<Pick<typeof schema.users.$inferInsert, 'name' | 'email' | 'active'>> & { kindleEmail?: string },
+    data: Partial<Pick<typeof schema.users.$inferInsert, 'name' | 'email' | 'active' | 'career'>> & { kindleEmail?: string },
   ): Promise<{ status: ManagedUserMutationStatus; user?: Awaited<ReturnType<UserRepository['update']>> }> {
     return this.db.transaction(async (tx) => {
       await this.authenticationPolicy.lockAdministratorAvailability(tx);
@@ -509,6 +512,7 @@ export class UserRepository {
           name: schema.users.name,
           email: schema.users.email,
           active: schema.users.active,
+          career: schema.users.career,
           isDefaultPassword: schema.users.isDefaultPassword,
           settings: schema.users.settings,
           createdAt: schema.users.createdAt,

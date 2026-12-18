@@ -1,6 +1,6 @@
 import { USAGE_STATS_SORT_FIELDS, type UsageStatsSortField } from '@bookorbit/types';
 import { Type } from 'class-transformer';
-import { IsDateString, IsIn, IsInt, IsOptional, Max, Min } from 'class-validator';
+import { IsDateString, IsIn, IsInt, IsOptional, IsString, Max, MaxLength, Min } from 'class-validator';
 
 export class TitleUsageFilterDto {
   @IsOptional()
@@ -22,6 +22,12 @@ export class TitleUsageFilterDto {
   @IsInt()
   @Min(1)
   collectionId?: number;
+
+  /** Reader career (users.career), checked against the configured list in the service. */
+  @IsOptional()
+  @IsString()
+  @MaxLength(255)
+  career?: string;
 }
 
 export class TitleUsageQueryDto extends TitleUsageFilterDto {

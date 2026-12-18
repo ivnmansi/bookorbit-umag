@@ -22,6 +22,7 @@ export interface UserRow extends AuthUser {
   createdAt?: string
   lastAuthenticatedAt?: string | null
   libraryAccessCount?: number
+  career?: string | null
   provisioningMethod: ProvisioningMethod
 }
 

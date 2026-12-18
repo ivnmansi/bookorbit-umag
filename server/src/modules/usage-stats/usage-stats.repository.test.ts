@@ -80,6 +80,17 @@ describe('UsageStatsRepository', () => {
     }
   });
 
+  it('scopes both queries to readers of the given career', async () => {
+    const { repo, calls } = makeRepository();
+
+    await repo.titleUsage({ ...query, career: 'Medicina' });
+
+    for (const call of calls) {
+      expect(call.text).toContain('"reading_sessions"."user_id" in (select "id" from "users" where "users"."career" = $3)');
+      expect(call.params[2]).toBe('Medicina');
+    }
+  });
+
   it('reads export batches by ascending book id after the last one seen', async () => {
     const { repo, calls } = makeRepository();
 

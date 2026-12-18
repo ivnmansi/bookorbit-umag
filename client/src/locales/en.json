@@ -5780,6 +5780,9 @@
       "lockedHint": "Too many failed sign-in attempts. Unlock from the users list.",
       "usernameFixedHint": "Usernames cannot be changed.",
       "emailHint": "Used for password resets and notifications.",
+      "career": "Career",
+      "noCareer": "No career",
+      "careerHint": "Used to filter usage statistics by reader career.",
       "libraryAccessHint": "Books outside these libraries are invisible to this user.",
       "selectAll": "Select all",
       "clearAll": "Clear",
@@ -5972,6 +5975,8 @@
         "allLibraries": "All libraries",
         "collection": "Collection",
         "allCollections": "All collections",
+        "career": "Reader career",
+        "allCareers": "All careers",
         "apply": "Apply"
       },
       "export": "Export CSV",

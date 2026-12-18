@@ -1,6 +1,8 @@
-import { BadRequestException, Injectable, Logger } from '@nestjs/common';
+import { BadRequestException, Inject, Injectable, Logger } from '@nestjs/common';
+import type { ConfigType } from '@nestjs/config';
 import type { TitleUsageResponse } from '@bookorbit/types';
 
+import { appConfig } from '../../config/config';
 import { LibraryScopeService } from '../../common/library-scope/library-scope.service';
 import type { RequestUser } from '../../common/types/request-user';
 import { sanitizeLogValue } from '../../common/utils/log-sanitize.utils';
@@ -31,6 +33,7 @@ export class UsageStatsService {
     private readonly repository: UsageStatsRepository,
     private readonly libraryScope: LibraryScopeService,
     private readonly collections: CollectionService,
+    @Inject(appConfig.KEY) private readonly appConfiguration: ConfigType<typeof appConfig>,
   ) {}
 
   async titleUsage(user: RequestUser, query: TitleUsageQueryDto): Promise<TitleUsageResponse> {
@@ -51,7 +54,7 @@ export class UsageStatsService {
 
   private async *csvRows(user: RequestUser, scope: TitleUsageScope, range: DateRange): AsyncGenerator<string> {
     const start = Date.now();
-    const ids = `userId=${user.id} libraryIds=${scope.libraryIds?.join(',') ?? 'all'} collectionId=${scope.collectionId ?? 'none'}`;
+    const ids = `userId=${user.id} libraryIds=${scope.libraryIds?.join(',') ?? 'all'} collectionId=${scope.collectionId ?? 'none'} career="${sanitizeLogValue(scope.career ?? 'none')}"`;
     let exported = 0;
     this.logger.log(`[usage_stats.export_titles] [start] ${ids} from=${range.from} to=${range.to} - title usage export started`);
     try {
@@ -85,9 +88,10 @@ export class UsageStatsService {
     const libraryIds = await this.resolveLibraryIds(user, filter.libraryId);
     // Throws NotFound/Forbidden unless the collection is the admin's own, public, or the admin is a superuser.
     if (filter.collectionId !== undefined) await this.collections.findOne(filter.collectionId, user);
+    if (filter.career !== undefined && !this.appConfiguration.careers.includes(filter.career)) throw new BadRequestException('Unknown career');
 
     return {
-      scope: { from, toExclusive: new Date(to.getTime() + DAY_MS), libraryIds, collectionId: filter.collectionId },
+      scope: { from, toExclusive: new Date(to.getTime() + DAY_MS), libraryIds, collectionId: filter.collectionId, career: filter.career },
       range: { from: toIsoDate(from), to: toIsoDate(to) },
     };
   }

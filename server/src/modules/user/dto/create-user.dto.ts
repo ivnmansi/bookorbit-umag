@@ -1,5 +1,5 @@
 import { Permission } from '@bookorbit/types';
-import { IsArray, IsEmail, IsEnum, IsInt, IsOptional, IsString, MaxLength, MinLength } from 'class-validator';
+import { IsArray, IsEmail, IsEnum, IsInt, IsOptional, IsString, MaxLength, MinLength, ValidateIf } from 'class-validator';
 
 import { KindleRecipientDto } from './kindle-recipient.dto';
 
@@ -26,4 +26,10 @@ export class CreateUserDto extends KindleRecipientDto {
   @IsInt({ each: true })
   @IsOptional()
   libraryIds?: number[];
+
+  @ValidateIf((_, value) => value !== null)
+  @IsString()
+  @MaxLength(255)
+  @IsOptional()
+  career?: string | null;
 }

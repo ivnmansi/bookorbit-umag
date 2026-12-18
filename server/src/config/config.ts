@@ -19,6 +19,8 @@ export const appConfig = registerAs('app', () => ({
   koboCloudscraperPython: process.env.KOBO_CLOUDSCRAPER_PYTHON?.trim() || undefined,
   koreaderPluginSourcePath: process.env.KOREADER_PLUGIN_PATH?.trim() || undefined,
   umagMode: parseBooleanFlag(process.env.UMAG_MODE, false),
+  // Semicolon-separated: some official career names contain commas.
+  careers: parseList(process.env.UMAG_CAREERS, ';'),
 }));
 
 export const dbConfig = registerAs('db', () => ({
@@ -133,6 +135,17 @@ function parsePositiveInteger(value: string | undefined, fallback: number): numb
     return fallback;
   }
   return Math.floor(parsed);
+}
+
+function parseList(value: string | undefined, separator: string): string[] {
+  return [
+    ...new Set(
+      (value ?? '')
+        .split(separator)
+        .map((item) => item.trim())
+        .filter(Boolean),
+    ),
+  ];
 }
 
 function parseBooleanFlag(value: string | undefined, fallback: boolean): boolean {

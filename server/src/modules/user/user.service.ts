@@ -148,7 +148,17 @@ export class UserService {
     return { id, name, username };
   }
 
+  careers(): string[] {
+    return this.appConfiguration.careers;
+  }
+
+  private assertKnownCareer(career: string | null | undefined) {
+    if (career && !this.appConfiguration.careers.includes(career)) throw new BadRequestException('Unknown career');
+  }
+
   private async createManagedAccount(dto: CreateUserDto | CreateSharedUserDto, shared: boolean) {
+    const career = 'career' in dto ? dto.career : undefined;
+    this.assertKnownCareer(career);
     if (await this.userRepo.findByUsernameIgnoreCase(dto.username)) throw new ConflictException('Username already taken');
     if (dto.email && (await this.userRepo.findByEmail(dto.email))) throw new ConflictException('Email already in use');
     const libraryIds = await this.resolveNewUserLibraryIds(dto.libraryIds);
@@ -162,6 +172,7 @@ export class UserService {
         passwordHash,
         isDefaultPassword: !shared,
         provisioningMethod: shared ? 'shared' : 'local',
+        career: career ?? null,
       },
       this.uniquePermissions(dto.permissionNames ?? []),
       libraryIds,
@@ -192,6 +203,7 @@ export class UserService {
     if (dto.email !== undefined && dto.email !== null) {
       await this.assertEmailAvailable(dto.email, id);
     }
+    this.assertKnownCareer(dto.career);
 
     const result = await this.userRepo.updateManagedUser(requestingUser.id, id, dto);
     if (result.status === 'target_not_found') throw new NotFoundException('User not found');

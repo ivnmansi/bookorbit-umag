@@ -56,7 +56,7 @@ describe('UserService', () => {
   };
 
   const issuedToken = { rawToken: 'reset-token', expiresAt: new Date('2026-07-01T12:00:00Z') };
-  const appConfiguration = { appUrl: '', umagMode: false };
+  const appConfiguration = { appUrl: '', umagMode: false, careers: ['Medicina', 'Enfermería'] };
   const appSettingsService = {
     getInvitationLifetimeMinutes: vi.fn(),
     getDefaultLibraryAccessLibraryIds: vi.fn(),
@@ -269,6 +269,24 @@ describe('UserService', () => {
     userRepo.findByEmail.mockResolvedValue({ id: 9 });
 
     await expect(service.updateUser(2, { email: 'dup@example.com' }, reqUser({ isSuperuser: true }))).rejects.toBeInstanceOf(ConflictException);
+  });
+
+  it('updateUser rejects a career outside the configured list', async () => {
+    userRepo.findByIdWithPermissions.mockResolvedValue({ id: 2, isSuperuser: false });
+
+    await expect(service.updateUser(2, { career: 'Astrología' }, reqUser({ isSuperuser: true }))).rejects.toBeInstanceOf(BadRequestException);
+    expect(userRepo.updateManagedUser).not.toHaveBeenCalled();
+  });
+
+  it('updateUser saves a configured career and lets an admin clear it', async () => {
+    userRepo.findByIdWithPermissions.mockResolvedValue({ id: 2, isSuperuser: false });
+    userRepo.updateManagedUser.mockResolvedValue({ status: 'updated', user: { id: 2 } });
+
+    await service.updateUser(2, { career: 'Medicina' }, reqUser({ isSuperuser: true }));
+    await service.updateUser(2, { career: null }, reqUser({ isSuperuser: true }));
+
+    expect(userRepo.updateManagedUser).toHaveBeenNthCalledWith(1, expect.any(Number), 2, { career: 'Medicina' });
+    expect(userRepo.updateManagedUser).toHaveBeenNthCalledWith(2, expect.any(Number), 2, { career: null });
   });
 
   it('updateUser throws if repository update returns null after checks', async () => {

@@ -14,6 +14,7 @@ export interface TitleUsageScope {
   /** null means every library. */
   libraryIds: number[] | null;
   collectionId?: number;
+  career?: string;
 }
 
 export interface TitleUsageQuery extends TitleUsageScope {
@@ -89,6 +90,12 @@ export class UsageStatsRepository {
               .select({ id: schema.collectionBooks.bookId })
               .from(schema.collectionBooks)
               .where(eq(schema.collectionBooks.collectionId, scope.collectionId)),
+          )
+        : undefined,
+      scope.career !== undefined
+        ? inArray(
+            schema.readingSessions.userId,
+            this.db.select({ id: schema.users.id }).from(schema.users).where(eq(schema.users.career, scope.career)),
           )
         : undefined,
     );

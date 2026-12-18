@@ -77,7 +77,9 @@ El cliente lo fija **al compilar** y el servidor lo lee **al arrancar**, por eso
 3. Activar el modo UMAG:
    - En `server/.env`: `UMAG_MODE=true`.
    - Crear `client/.env` con `VITE_UMAG_MODE=true`.
-4. `pnpm dev` desde la raíz. Si se cambia cualquiera de las dos variables, reiniciar `pnpm dev`.
+4. Opcional: en `server/.env`, la lista de carreras que el admin puede asignar a un usuario, separadas por `;`
+   (algunos nombres llevan coma): `UMAG_CAREERS=Medicina;Enfermería;Derecho`.
+5. `pnpm dev` desde la raíz. Si se cambia cualquiera de estas variables, reiniciar `pnpm dev`.
 
 ### En producción (Docker)
 
@@ -96,7 +98,11 @@ La imagen oficial de BookOrbit no trae el código del fork: hay que construir la
 
    ```
    APP_IMAGE=bookorbit-umag:latest
+   UMAG_CAREERS=Medicina;Enfermería;Derecho
    ```
+
+   `UMAG_CAREERS` se lee al iniciar el servidor (no hace falta reconstruir la imagen; basta con reiniciar el
+   contenedor). Sin ella, el campo carrera no aparece.
 
 3. Levantar: `docker compose up -d`.
 
@@ -144,8 +150,8 @@ vista administrativa de uso por título.
 - [ ] Verificar que se registre la apertura de un PDF aunque se lea solo unos segundos. Hoy no queda sesión
       si dura menos de 10 s; si debe contar, agregar un evento de "consulta" al abrir el título
       (ver [Decisiones pendientes](#decisiones-pendientes)).
-- [ ] Filtro por **carrera del lector** en "Uso por título" (endpoint, CSV, pantalla y tests). Depende del campo
-      carrera en usuarios (ver [1.6](#16-filtrar-libros-por-carrera)).
+- [x] Filtro por **carrera del lector** en "Uso por título": parámetro `career`, en pantalla y en el CSV (detalle
+      en [1.6](#16-filtrar-libros-por-carrera)).
 - [ ] **Enviar las estadísticas a la plataforma web de la Biblioteca** (repositorio
       `Dysnomia9/BiblioUMAG_publico_web_v2`), manteniendo también las de BookOrbit. Lo más simple: que esa
       plataforma **lea** el endpoint que ya existe (`GET /api/v1/usage-stats/titles`, o el CSV) con una API key de una
@@ -361,33 +367,46 @@ Alternativas descartadas:
 - [ ] Crear una colección **pública** por carrera (y, si se pide, por bibliografía básica / complementaria).
 - [ ] Asignar los libros a sus colecciones (se puede hacer en lote desde la selección de libros).
 - [ ] Probar con el usuario de prueba que un lector ve las colecciones y puede filtrar por ellas.
-- [ ] Si se quiere que cada estudiante vea **solo** su carrera, eso requiere saber la carrera del usuario
-      (Keycloak o SID3, ver [Decisiones pendientes](#decisiones-pendientes)) y sería desarrollo nuevo.
 
 **Estadísticas de uso por carrera.** "Por carrera" puede significar dos cosas, y cambian mucho el trabajo:
 
-| Qué se quiere saber                                                                         | Estado                                                                                                                                                                                                                                                                                                                                                                                                      |
-| ------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Por carrera del libro:** cuánto se usan los libros de la colección de Medicina.           | **Ya funciona.** "Uso por título" tiene el filtro de colección (`collectionId`, ver 1.1), en pantalla y en el CSV. Basta con crear las colecciones de arriba.                                                                                                                                                                                                                                               |
-| **Por carrera del lector:** cuánto leen los estudiantes de Medicina, sea cual sea el libro. | **No existe.** BookOrbit no sabe la carrera de cada usuario. Requiere: (1) obtenerla de Keycloak o del SID3 (ver [Decisiones pendientes](#decisiones-pendientes)), (2) guardarla por usuario (cambio de esquema y migración en el servidor), (3) agregar el filtro `career` al endpoint de 1.1, al CSV y a la pantalla. Hoy los grupos de Keycloak solo asignan permisos al iniciar sesión y no se guardan. |
+| Qué se quiere saber                                                                         | Estado                                                                                                                                                                     |
+| ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Por carrera del libro:** cuánto se usan los libros de la colección de Medicina.           | **Ya funciona.** "Uso por título" tiene el filtro de colección (`collectionId`, ver 1.1), en pantalla y en el CSV. Basta con crear las colecciones de arriba.              |
+| **Por carrera del lector:** cuánto leen los estudiantes de Medicina, sea cual sea el libro. | **Hecho.** "Uso por título" tiene el filtro "Carrera del lector" (`career`), en pantalla y en el CSV. Cuenta las sesiones de los usuarios que tienen esa carrera asignada. |
 
 Se necesitan **las dos**. La primera solo pide crear y llenar las colecciones; la segunda necesita el campo
 carrera en usuarios.
 
 **Campo carrera en usuarios:**
 
-- [ ] Agregar la columna `career` (texto, opcional) a la tabla de usuarios, con su migración, y exponerla en los
-      tipos compartidos y en la API de usuarios.
-- [ ] **Por ahora la llena un admin** en Admin → Usuarios, al crear o editar un usuario (`create-user.dto.ts` y
-      `update-user.dto.ts`). El usuario **no** la edita: el reporte de acreditación no puede depender de lo que
-      cada uno declare.
-- [ ] Elegir la carrera de una **lista fija** (un select), no texto libre: "Medicina" y "medicina " contarían como
-      dos carreras distintas en el reporte. La lista sale de "Lista de carreras" en
-      [Requerimientos](#requerimientos-a-la-universidad).
+**Hecho:**
+
+- [x] Columna `career` (texto, opcional) en la tabla `users`, migración `0179_user_career.sql`.
+- [x] La lista de carreras se configura en el servidor con `UMAG_CAREERS` (separadas por `;`, ver
+      [Cómo levantar el fork](#cómo-levantar-el-fork)). No está en el código porque falta la lista oficial
+      (ver [Requerimientos](#requerimientos-a-la-universidad)); así se completa sin recompilar.
+- [x] `GET /api/v1/users/careers` devuelve la lista (con `ManageUsers` o `ViewUserActivity`).
+- [x] **La llena un admin** en Admin → Usuarios, al crear o editar un usuario, con un select de la lista fija. El
+      servidor rechaza una carrera que no esté en la lista (400). El usuario no la puede editar. Las cuentas
+      compartidas no tienen carrera.
+- [x] Si se quita una carrera de `UMAG_CAREERS`, los usuarios que ya la tenían la conservan y el formulario la sigue
+      mostrando, pero no se puede asignar a nadie nuevo ni filtrar por ella.
+- [x] Filtro "Carrera del lector" en "Uso por título" (endpoint, CSV, pantalla). Solo aparece si hay carreras
+      configuradas.
+- [x] Tests: config, validación en `user.service` y `usage-stats.service`, la consulta del repositorio y el
+      formulario de usuario.
+
+**Pendiente:**
+
+- [ ] Recibir la lista oficial de carreras y ponerla en `UMAG_CAREERS` en producción. Escribir los nombres
+      exactamente igual siempre: si se corrige un nombre, hay que actualizar a mano los usuarios que tenían el anterior.
+- [ ] Asignar la carrera a los usuarios. No hay carga masiva: con muchos estudiantes, se necesitaría una (por
+      ejemplo, un CSV) o esperar a que venga de Keycloak.
 - [ ] Más adelante, cuando se resuelva Keycloak: llenarla al iniciar sesión desde un claim del token (o desde el
       SID3), y que el admin solo corrija. Pendiente en [Decisiones pendientes](#decisiones-pendientes).
-- [ ] Agregar el filtro por carrera del lector a "Uso por título" (endpoint, CSV, pantalla y tests).
 - [ ] Con el campo listo, la opción de que cada estudiante vea solo su carrera (tarea de arriba) queda al alcance.
+- [ ] Probar en pantalla: asignar una carrera, leer un libro con ese usuario y filtrar "Uso por título" por ella.
 
 ---
 

@@ -9,12 +9,14 @@ import type { UsageStatsSortField } from '@bookorbit/types'
 import { formatNumber } from '@/i18n/formatters'
 import { useCollections } from '@/features/collection/composables/useCollections'
 import { useLibraries } from '@/features/library/composables/useLibraries'
+import { useCareers } from './composables/useCareers'
 import { useTitleUsage } from './composables/useTitleUsage'
 
 const { t } = useI18n()
 const usage = useTitleUsage()
 const { libraries, fetchLibraries } = useLibraries()
 const { collections, fetchCollections } = useCollections()
+const { careers } = useCareers()
 const exporting = ref(false)
 
 const columns: { field: UsageStatsSortField; numeric: boolean }[] = [
@@ -86,7 +88,8 @@ function minutesLabel(seconds: number): string {
     </div>
 
     <form
-      class="grid gap-2 rounded-lg border border-border bg-card p-2 sm:grid-cols-2 xl:grid-cols-[repeat(4,minmax(0,1fr))_auto_auto]"
+      class="grid gap-2 rounded-lg border border-border bg-card p-2 sm:grid-cols-2"
+      :class="careers.length > 0 ? 'xl:grid-cols-[repeat(5,minmax(0,1fr))_auto_auto]' : 'xl:grid-cols-[repeat(4,minmax(0,1fr))_auto_auto]'"
       @submit.prevent="handleApplyFilters"
     >
       <label class="block">
@@ -117,6 +120,17 @@ function minutesLabel(seconds: number): string {
         >
           <option :value="null">{{ t('adminFeature.titleUsage.filters.allCollections') }}</option>
           <option v-for="collection in collections" :key="collection.id" :value="collection.id">{{ collection.name }}</option>
+        </select>
+      </label>
+      <label v-if="careers.length > 0" class="block">
+        <span class="mb-1 block text-xs font-medium text-muted-foreground">{{ t('adminFeature.titleUsage.filters.career') }}</span>
+        <select
+          v-model="usage.career.value"
+          class="h-9 w-full rounded-md border border-input bg-background px-3 text-sm"
+          @change="handleApplyFilters"
+        >
+          <option value="">{{ t('adminFeature.titleUsage.filters.allCareers') }}</option>
+          <option v-for="option in careers" :key="option" :value="option">{{ option }}</option>
         </select>
       </label>
       <Button size="sm" type="submit" class="h-9 self-end">{{ t('adminFeature.titleUsage.filters.apply') }}</Button>

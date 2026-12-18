@@ -25,6 +25,7 @@ import { stat } from 'fs/promises';
 import { InteractiveOnly } from '../../common/decorators/api-key-policy.decorator';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { RequirePermission } from '../../common/decorators/require-permission.decorator';
+import { RequireAnyPermission } from '../../common/decorators/require-any-permission.decorator';
 import { Auditable } from '../../common/decorators/auditable.decorator';
 import { ForbidPermission } from '../../common/decorators/forbid-permission.decorator';
 import type { MultipartRequest } from '../../common/types/multipart-request';
@@ -70,6 +71,12 @@ export class UserController {
   @RequirePermission(Permission.ManageUsers)
   findNeedingAttention() {
     return this.userService.findNeedingAttention();
+  }
+
+  @Get('careers')
+  @RequireAnyPermission(Permission.ManageUsers, Permission.ViewUserActivity)
+  careers() {
+    return this.userService.careers();
   }
 
   @Get('assignable')

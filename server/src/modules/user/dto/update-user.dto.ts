@@ -1,4 +1,4 @@
-import { IsBoolean, IsEmail, IsOptional, IsString, MaxLength, MinLength } from 'class-validator';
+import { IsBoolean, IsEmail, IsOptional, IsString, MaxLength, MinLength, ValidateIf } from 'class-validator';
 
 import { KindleRecipientDto } from './kindle-recipient.dto';
 
@@ -16,4 +16,10 @@ export class UpdateUserDto extends KindleRecipientDto {
   @IsBoolean()
   @IsOptional()
   active?: boolean;
+
+  @ValidateIf((_, value) => value !== null)
+  @IsString()
+  @MaxLength(255)
+  @IsOptional()
+  career?: string | null;
 }

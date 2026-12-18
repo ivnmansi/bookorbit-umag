@@ -5172,6 +5172,9 @@
       "lockedHint": "Demasiados intentos fallidos de inicio de sesión. Desbloquea de la lista de usuarios.",
       "usernameFixedHint": "El nombre de usuario no se puede cambiar.",
       "emailHint": "Usar para restablecer las contraseñas y notificaciones.",
+      "career": "Carrera",
+      "noCareer": "Sin carrera",
+      "careerHint": "Se usa para filtrar las estadísticas de uso por carrera del lector.",
       "libraryAccessHint": "Los libros fuera de estas bibliotecas son invisibles para este usuario.",
       "selectAll": "Seleccionar todo",
       "clearAll": "Borrar",
@@ -5364,6 +5367,8 @@
         "allLibraries": "Todas las bibliotecas",
         "collection": "Colección",
         "allCollections": "Todas las colecciones",
+        "career": "Carrera del lector",
+        "allCareers": "Todas las carreras",
         "apply": "Aplicar"
       },
       "export": "Exportar CSV",
