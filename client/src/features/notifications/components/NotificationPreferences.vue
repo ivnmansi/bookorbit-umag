@@ -14,6 +14,7 @@ import ToggleSwitch from '@/components/ui/ToggleSwitch.vue'
 import NotificationLevelSegmented from './NotificationLevelSegmented.vue'
 import { NOTIFICATION_CATEGORY_GROUPS, NOTIFICATION_CATEGORY_ICONS } from '../lib/notification-category-groups'
 import { useBookRequestVisibility } from '@/features/book-requests/composables/useBookRequestVisibility'
+import { UMAG_MODE } from '@/lib/umag'
 
 const props = withDefaults(defineProps<{ embedded?: boolean }>(), { embedded: false })
 
@@ -33,7 +34,7 @@ const { popupEnabled, setPopupEnabled, loadPrefs } = useWhatsNew()
 const saving = ref(false)
 
 onMounted(() => {
-  void loadPrefs()
+  if (!UMAG_MODE) void loadPrefs()
 })
 
 async function handleWhatsNewToggle() {
@@ -69,6 +70,7 @@ function isCategoryVisible(category: NotificationCategory): boolean {
   if (category === 'readAloud') return showReadAloud.value
   if (category === 'storyGuides') return showStoryGuides.value
   if (category === 'bulkActions') return showBulkActions.value
+  if (category === 'achievements') return !UMAG_MODE
   return true
 }
 
@@ -180,7 +182,7 @@ async function handleSave() {
       </div>
     </section>
 
-    <section aria-labelledby="notification-group-app" class="space-y-2">
+    <section v-if="!UMAG_MODE" aria-labelledby="notification-group-app" class="space-y-2">
       <h2 id="notification-group-app" class="settings-group-label">{{ t('notifications.preferences.groups.app') }}</h2>
 
       <div class="divide-y divide-border overflow-hidden rounded-lg border border-border bg-card shadow-xs">

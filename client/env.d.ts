@@ -17,3 +17,8 @@ declare module 'vue-router' {
     titleRow?: boolean
   }
 }
+
+interface ImportMetaEnv {
+  /** Fork UMAG: hides achievements, text-to-speech and release notes. */
+  readonly VITE_UMAG_MODE?: string
+}

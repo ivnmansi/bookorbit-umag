@@ -24,6 +24,7 @@ import { useBookRequestVisibility } from '@/features/book-requests/composables/u
 import { useAppInfo } from '@/features/settings/composables/useAppInfo'
 import { useJobsSummary } from '@/features/jobs/composables/useJobsSummary'
 import { formatList } from '@/i18n/formatters'
+import { UMAG_MODE } from '@/lib/umag'
 
 /** `primary` is pinned on top; useSidebarLayout places the others among the list sections in the user's order. */
 export const SIDEBAR_ZONE_IDS = ['primary', 'browse', 'reading'] as const
@@ -335,7 +336,7 @@ export function useSidebarNav(getOutstandingRequestTotal: () => number = () => 0
     return {
       hasPermission,
       showBookRequests: showBookRequests.value,
-      achievementsEnabled: user.value?.settings?.achievementPreferences?.enabled !== false,
+      achievementsEnabled: !UMAG_MODE && user.value?.settings?.achievementPreferences?.enabled !== false,
       bookDockTotal: bookDockSummary.value.total,
       outstandingRequestTotal,
       outstandingRequestLabel: t(outstandingRequestLabelKey, { count: outstandingRequestTotal }),

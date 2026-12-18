@@ -18,6 +18,7 @@ import ConfirmDialog from '@/components/ui/ConfirmDialog.vue'
 import AchievementResetSetting from './components/AchievementResetSetting.vue'
 import { useOnboardingTour } from '@/features/onboarding/composables/useOnboardingTour'
 import { useLoginOptions } from '@/features/auth/composables/useLoginOptions'
+import { UMAG_MODE } from '@/lib/umag'
 
 const props = withDefaults(defineProps<{ embedded?: boolean }>(), { embedded: false })
 
@@ -474,7 +475,7 @@ function closeUnlinkDialog() {
           </select>
         </div>
 
-        <div class="flex items-center justify-between gap-4 px-4 py-4 md:px-5 md:py-5">
+        <div v-if="!UMAG_MODE" class="flex items-center justify-between gap-4 px-4 py-4 md:px-5 md:py-5">
           <div class="flex min-w-0 max-w-2xl items-start gap-2.5">
             <Trophy :size="16" class="mt-0.5 shrink-0 text-muted-foreground" aria-hidden="true" />
             <div class="min-w-0">
@@ -491,7 +492,7 @@ function closeUnlinkDialog() {
           />
         </div>
 
-        <AchievementResetSetting v-if="achievementsEnabled" :time-zone="savedTimezone" :disabled="accountEditBlocked" />
+        <AchievementResetSetting v-if="achievementsEnabled && !UMAG_MODE" :time-zone="savedTimezone" :disabled="accountEditBlocked" />
 
         <div class="hidden items-center justify-between gap-4 px-4 py-4 md:flex md:px-5 md:py-5">
           <div class="flex min-w-0 max-w-2xl items-start gap-2.5">

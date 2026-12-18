@@ -56,7 +56,7 @@ describe('UserService', () => {
   };
 
   const issuedToken = { rawToken: 'reset-token', expiresAt: new Date('2026-07-01T12:00:00Z') };
-  const appConfiguration = { appUrl: '' };
+  const appConfiguration = { appUrl: '', umagMode: false };
   const appSettingsService = {
     getInvitationLifetimeMinutes: vi.fn(),
     getDefaultLibraryAccessLibraryIds: vi.fn(),
@@ -444,6 +444,15 @@ describe('UserService', () => {
     await expect(service.isAchievementEnabled(5)).resolves.toBe(true);
 
     expect(userRepo.findSettingsById).toHaveBeenCalledTimes(1);
+  });
+
+  it('turns achievements off for everyone in UMAG mode', async () => {
+    appConfiguration.umagMode = true;
+    userRepo.findSettingsById.mockResolvedValue({});
+
+    await expect(service.isAchievementEnabled(5)).resolves.toBe(false);
+    expect(userRepo.findSettingsById).not.toHaveBeenCalled();
+    appConfiguration.umagMode = false;
   });
 
   it('updateReaderStorageMode updates syncReaderPreferences setting', async () => {

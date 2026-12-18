@@ -9,6 +9,7 @@ import SidebarAppLinks from '@/components/sidebar/SidebarAppLinks.vue'
 import { buildSidebarVersionUi } from '@/components/sidebar/versionUi'
 import { useAppInfo } from '@/features/settings/composables/useAppInfo'
 import { useWhatsNew } from '@/features/whats-new/composables/useWhatsNew'
+import { UMAG_MODE } from '@/lib/umag'
 
 defineProps<{ isRail: boolean }>()
 
@@ -55,7 +56,7 @@ function handleNavigate() {
 
       <div class="flex min-w-0 items-center justify-center gap-1 group-data-[collapsible=icon]:hidden">
         <RouterLink
-          v-if="versionUi.currentLabel"
+          v-if="versionUi.currentLabel && !UMAG_MODE"
           to="/whats-new"
           class="inline-flex min-w-0 items-center gap-1.5 rounded-md text-[12.5px] font-medium text-muted-foreground outline-hidden transition-colors duration-150 hover:text-sidebar-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring"
           @click="handleNavigate"

@@ -23,6 +23,7 @@ import { useAuth } from '@/features/auth/composables/useAuth'
 import { usePermissions } from '@/features/auth/composables/usePermissions'
 import NotificationSheet from '@/features/notifications/components/NotificationSheet.vue'
 import { useWhatsNew } from '@/features/whats-new/composables/useWhatsNew'
+import { UMAG_MODE } from '@/lib/umag'
 import { useThemeStore } from '@/stores/theme'
 
 const props = defineProps<{ isRail: boolean; isMobile: boolean }>()
@@ -165,7 +166,7 @@ function handleLogout() {
                   <ExternalLink :size="12" class="ml-auto text-muted-foreground" />
                 </a>
               </DropdownMenuItem>
-              <DropdownMenuItem @click="navigateToWhatsNew">
+              <DropdownMenuItem v-if="!UMAG_MODE" @click="navigateToWhatsNew">
                 <Sparkles :size="14" class="mr-2 text-muted-foreground" />
                 {{ t('components.appHeader.whatsNew') }}
                 <span v-if="hasUnseenWhatsNew" class="ml-auto h-1.5 w-1.5 rounded-full bg-primary" :aria-label="t('components.appHeader.new')" />

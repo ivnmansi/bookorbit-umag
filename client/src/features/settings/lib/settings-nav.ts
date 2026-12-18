@@ -49,6 +49,7 @@ import {
   Zap,
 } from '@lucide/vue'
 import { Permission } from '@bookorbit/types'
+import { UMAG_MODE } from '@/lib/umag'
 
 export interface SettingsNavContext {
   isSuperuser: boolean
@@ -231,6 +232,7 @@ export const SETTINGS_NAV: readonly SettingsNavGroup[] = [
             descriptionKey: 'settings.nav.descriptions.readerTts',
             icon: AudioLines,
             keywords: 'tts text to speech read aloud voice narration speed',
+            isVisible: () => !UMAG_MODE,
           },
         ],
       },

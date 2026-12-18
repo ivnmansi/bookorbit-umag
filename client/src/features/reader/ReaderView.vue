@@ -60,6 +60,7 @@ import { resolveReaderResumeTarget } from '@/lib/reading-checkpoint'
 import { api } from '@/lib/api'
 import { useAuth } from '@/features/auth/composables/useAuth'
 import { useCoverVersions } from '@/features/book/composables/useCoverVersions'
+import { UMAG_MODE } from '@/lib/umag'
 
 const PdfV4ReaderView = defineAsyncComponent(() => import('./pdf-v4/PdfV4ReaderView.vue'))
 
@@ -84,7 +85,7 @@ const isPeekMode = computed(() => {
   return (Array.isArray(mode) ? mode[0] : mode) === 'peek'
 })
 const trackingEnabled = computed(() => !isPeekMode.value)
-const isTtsAvailable = normalizedFileFormat === 'epub'
+const isTtsAvailable = normalizedFileFormat === 'epub' && !UMAG_MODE
 
 const containerRef = ref<HTMLElement | null>(null)
 const showSidebar = ref(false)

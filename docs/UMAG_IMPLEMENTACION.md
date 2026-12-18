@@ -1,42 +1,19 @@
+Dysnomia9/BiblioUMAG_publico_web_v2
+usar google oauth?
+
+ldap api test
+
+las estadisticas de uso en el bookorbit podrian sincronizarse con los de la plataforma biblioteca umag. que se mande la estadística ahí y que se mantenga el del bookorbit
+
+considerar que los libros se puedan filtrar por carrera.
+
+preguntar a ariel si el keycloack baja carrera del usuario
+
+ver si se tiene un historial de acciones
+
+se puede tener un link directo a cada libro para regisstrarlo en horizon?
+
 # Fork UMAG: lista de implementación
-
-Lista de trabajo del fork de BookOrbit para el **repositorio digital de la Biblioteca Central UMAG**
-(Propuesta 1 del informe, cap. 6). Cada tarea se vincula con un requerimiento del informe (RF/RNF).
-La Propuesta 2 (tótem de ingreso) no usa BookOrbit y queda fuera de este fork.
-
-> Regla del fork (RNF6): cambios chicos, aislados y documentados aquí, para poder seguir haciendo
-> `git merge upstream/main` sin conflictos grandes.
-
-## Índice
-
-- [Estado general](#estado-general)
-- [Decisiones pendientes](#decisiones-pendientes)
-- [1. Desarrollo](#1-desarrollo)
-  - [1.1 Estadísticas de uso exportables](#11-estadísticas-de-uso-exportables-rf6-rf7)
-  - [1.2 Ocultar funciones no pertinentes](#12-ocultar-funciones-no-pertinentes)
-  - [1.3 Bloquear la descarga de archivos](#13-bloquear-la-descarga-de-archivos-rf4)
-  - [1.4 Identidad institucional](#14-identidad-institucional-rnf1)
-  - [1.5 Traducción al español](#15-traducción-al-español-rnf1)
-- [2. Configuración](#2-configuración)
-  - [2.1 Inicio de sesión con Keycloak](#21-inicio-de-sesión-con-keycloak-rnf2-rf5)
-- [3. Infraestructura y despliegue](#3-infraestructura-y-despliegue)
-- [4. Mantenimiento del fork](#4-mantenimiento-del-fork-rnf6)
-
----
-
-## Estado general
-
-En el orden sugerido de trabajo:
-
-| #   | Tarea                                                                       | Prioridad | Estado                                      | Siguiente paso                                       |
-| --- | --------------------------------------------------------------------------- | --------- | ------------------------------------------- | ---------------------------------------------------- |
-| 1   | [1.1 Estadísticas exportables](#11-estadísticas-de-uso-exportables-rf6-rf7) | Alta      | Casi lista: endpoint, CSV, pantalla y tests | Decidir qué cuenta como "consulta" (lecturas cortas) |
-| 2   | [1.3 Bloqueo de descargas](#13-bloquear-la-descarga-de-archivos-rf4)        | Alta      | Lista (con límite documentado)              | Probar a mano con un usuario lector                  |
-| 3   | [1.2 Ocultar funciones](#12-ocultar-funciones-no-pertinentes)               | Media     | Evaluada, sin implementar                   | Perfil "Lector" y flag `VITE_UMAG_MODE`              |
-| 4   | [1.5 Español](#15-traducción-al-español-rnf1)                               | Media     | Idioma por defecto listo                    | Completar las claves que faltan                      |
-| 5   | [1.4 Identidad](#14-identidad-institucional-rnf1)                           | Baja      | Sin empezar                                 | Nombre, logo y enlace al código fuente               |
-| 6   | [2. Configuración](#2-configuración)                                        | :         | Sin empezar                                 | Bibliotecas, colecciones y permisos en el piloto     |
-| 7   | [3. Infraestructura](#3-infraestructura-y-despliegue)                       | :         | Sin empezar                                 | Coordinar NAS y red con la DSI                       |
 
 ## Decisiones pendientes
 
@@ -45,10 +22,97 @@ Afectan el diseño; conviene resolverlas antes de seguir desarrollando.
 - **Inicio de sesión con el Keycloak de la Universidad** (en conversación con la DSI): es el inicio de sesión
   único de todas las páginas de la UMAG. Keycloak es un proveedor OIDC, así que BookOrbit lo soporta sin
   código nuevo (ver [2.1](#21-inicio-de-sesión-con-keycloak-rnf2-rf5)). Falta confirmar con la DSI que
-  registren el cliente y qué grupos o roles pueden enviar (define RF5 y el desglose por carrera).
+  registren el cliente y qué grupos o roles pueden enviar (define RF5 y el desglose por carrera). Preguntar
+  si el token puede traer la **carrera** del usuario; si no, pedir acceso a la API del SID3 para obtenerla.
 - ¿Acreditación necesita el uso por **carrera del lector** o por **colección del libro**? Cambia la consulta de 1.1.
 - ¿Cuenta como "consulta" cada apertura o solo las lecturas de más de N segundos? Hoy el lector descarta
   las sesiones de menos de 10 segundos (`MIN_SESSION_MS` en `useReadingSession.ts`).
+
+## Requerimientos a la Universidad
+
+Lo que hay que pedir para poder hacer el piloto.
+
+### A la DSI
+
+**Servidor**
+
+- **Máquina virtual** Linux (Ubuntu o Debian LTS) con Docker: 4 vCPU, 8 GB de RAM y 50 GB de disco.
+- **~200 GB para los libros**, con RAID (en la VM o desde el NAS).
+- **Acceso SSH** a la VM para el equipo (o VPN si está solo en la red interna).
+- **Salida a internet** desde la VM, para descargar las imágenes Docker.
+- **Respaldos:** dónde se guardan y por cuánto tiempo.
+
+**Red**
+
+- **Subdominio fijo**, por ejemplo `repositorio.biblioteca.umag.cl` (va en Keycloak y en las fichas MARC).
+- **HTTPS** con certificado institucional.
+- **Definir si se accede desde internet** o solo desde la red de la universidad. Se recomienda internet,
+  para que los estudiantes lean desde la casa.
+
+**Keycloak** (detalle en [2.1](#21-inicio-de-sesión-con-keycloak-rnf2-rf5))
+
+- **Registrar un cliente OIDC** para BookOrbit y entregar `client_id`, `client_secret` y URL del realm.
+- **Cuentas de prueba:** una de estudiante, una de funcionario y una de catalogador.
+- **Lista de grupos o roles** que puede enviar el token.
+- **¿El token puede incluir la carrera del usuario?** Si no, pedir **acceso a la API del SID3** para
+  consultarla. Solo se necesita para el reporte por carrera.
+
+**Contacto**
+
+- Un responsable técnico en la DSI para incidencias y actualizaciones.
+
+### A la Biblioteca
+
+- Acceso a la carpeta del Drive con los ~1.000 títulos.
+- Lista de carreras y su bibliografía básica y complementaria.
+- Quiénes serán catalogadores y quiénes verán las estadísticas.
+- Alguien que pueda editar las fichas MARC en Horizon.
+- Logo, colores y nombre oficial del repositorio.
+
+### A Acreditación
+
+- Formato y cada cuánto se necesita el reporte de uso, y si es por carrera del lector o por colección.
+
+## Cómo levantar el fork
+
+El modo UMAG (`UMAG_MODE`) oculta logros, texto a voz y novedades (ver [1.2](#12-ocultar-funciones-no-pertinentes)).
+El cliente lo fija **al compilar** y el servidor lo lee **al arrancar**, por eso se configura en dos lugares.
+
+### En desarrollo
+
+1. Base de datos: `docker compose -f docker-compose.dev.yml up -d`.
+2. Primera vez: `cp server/.env.example server/.env`, `pnpm install` y `cd server && pnpm db:migrate`.
+3. Activar el modo UMAG:
+   - En `server/.env`: `UMAG_MODE=true`.
+   - Crear `client/.env` con `VITE_UMAG_MODE=true`.
+4. `pnpm dev` desde la raíz. Si se cambia cualquiera de las dos variables, reiniciar `pnpm dev`.
+
+### En producción (Docker)
+
+La imagen oficial de BookOrbit no trae el código del fork: hay que construir la propia.
+
+1. Construir la imagen con el modo UMAG:
+
+   ```bash
+   docker build --build-arg UMAG_MODE=true -t bookorbit-umag:latest .
+   ```
+
+   El `Dockerfile` pasa el argumento al cliente (`VITE_UMAG_MODE`) y lo deja como variable `UMAG_MODE` del
+   servidor dentro de la imagen. No hace falta ponerlo también en el `.env`.
+
+2. Preparar el `.env` de la raíz (primera vez: `cp .env.example .env`) y apuntar a la imagen construida:
+
+   ```
+   APP_IMAGE=bookorbit-umag:latest
+   ```
+
+3. Levantar: `docker compose up -d`.
+
+Para **apagar** el modo UMAG hay que volver a construir la imagen sin `--build-arg UMAG_MODE=true`. Poner
+`UMAG_MODE=false` en el `.env` solo afecta al servidor: el cliente seguiría ocultando esas funciones.
+
+Cuando exista la imagen del fork en GHCR (ver [3.3](#33-publicación-del-fork-rnf5)), el workflow que la construye debe
+pasar `UMAG_MODE=true` como `build-args`, y `APP_IMAGE` apuntará a esa imagen.
 
 ---
 
@@ -89,6 +153,7 @@ vista administrativa de uso por título.
       si dura menos de 10 s; si debe contar, agregar un evento de "consulta" al abrir el título
       (ver [Decisiones pendientes](#decisiones-pendientes)).
 - [ ] Opcional para acreditación: desglose por tipo de usuario / carrera, si Keycloak envía esos grupos.
+      Si Keycloak no entrega la carrera, obtenerla de la API del SID3 (ver [Requerimientos](#requerimientos-a-la-universidad)).
       Hoy BookOrbit usa los grupos solo para asignar permisos al iniciar sesión; no los guarda por usuario,
       así que el desglose requiere guardarlos (cambio en el servidor).
 
@@ -129,12 +194,26 @@ Se ven **igual para todos** (no dependen de un permiso):
 
 1. **Sin código:** definir un perfil "Lector" con los permisos mínimos y dejarlo como permisos iniciales de
    cuentas nuevas (Admin → Usuarios → valores por defecto). Las cuentas nuevas ya empiezan sin permisos.
-2. **Con poco código:** flag de compilación del cliente `VITE_UMAG_MODE=true` que oculte del menú y de las
+2. **Con poco código:** flag `UMAG_MODE=true` (hecho, ver abajo) que oculte del menú y de las
    rutas logros, texto a voz y novedades. Si además hay que bloquearlos en el servidor, el cambio es mayor.
 
 **Hecho:**
 
 - [x] Revisar que el onboarding y el dashboard no apunten a pantallas ocultas: no enlazan a ninguna de estas funciones.
+- [x] **Flag `UMAG_MODE`** para logros, texto a voz y novedades.
+  - **Interruptor:** `UMAG_MODE`; cómo activarlo en desarrollo y en Docker en
+    [Cómo levantar el fork](#cómo-levantar-el-fork).
+  - Constante del cliente en `client/src/lib/umag.ts`; en el servidor, `appConfig.umagMode`.
+  - **Logros:** fuera del menú lateral y de Ajustes → Cuenta; `/achievements` redirige al perfil; sin la
+    categoría en Notificaciones. El servidor deja de otorgarlos (`UserService.isAchievementEnabled` devuelve
+    `false`), así que tampoco llegan avisos de "logro desbloqueado".
+  - **Texto a voz:** fuera de Ajustes → Lectura; `/settings/tts` redirige al inicio; el lector EPUB no muestra el
+    botón ni la opción en la selección de texto. También se ocultan las narraciones EPUB3 con audio incluido
+    (media overlays), porque comparten el mismo botón.
+  - **Novedades:** no se abre el aviso de versión nueva; fuera del pie del menú, del menú de ayuda, de la paleta
+    de comandos y de Notificaciones; `/whats-new` redirige al inicio.
+- [x] **Botón de lectura en voz alta en el lector:** se veía en todo EPUB aunque no hubiera proveedor (al pulsarlo
+      solo mostraba un error; no hay voz del navegador de respaldo). En PDF nunca aparece. Con el flag queda oculto.
 
 **Pendiente:**
 
@@ -142,9 +221,7 @@ Se ven **igual para todos** (no dependen de un permiso):
       `EmailSend`, `HardcoverSync`, `ReadwiseSync`, `StorygraphSync`, `ApiKeys`, `BookRequestAccess`,
       `LibraryDownload`, `LibraryGenerateReadAloud`, `LibraryGenerateStoryGuide`.
 - [ ] Confirmar con un usuario de prueba (local y con Keycloak) que no recibe permisos de más y que esas pantallas no aparecen.
-- [ ] Implementar `VITE_UMAG_MODE` para logros, texto a voz y novedades.
-- [ ] Revisar si el botón de lectura en voz alta dentro del lector se ve sin un proveedor configurado.
-- [ ] Al implementar el flag, documentar aquí qué quedó oculto y dónde está el interruptor.
+- [ ] Probar una compilación con `UMAG_MODE=true` y revisar a mano que no aparezcan logros, texto a voz ni novedades.
 
 ### 1.3 Bloquear la descarga de archivos: RF4
 
@@ -259,7 +336,8 @@ Se hace con la DSI.
 
 ### 3.1 Servidor: RNF3
 
-- [ ] NAS con RAID 5, Docker y `docker-compose.yml` del fork (app + PostgreSQL).
+- [ ] Máquina virtual de la DSI con Docker y `docker-compose.yml` del fork (app + PostgreSQL); libros en
+      almacenamiento con RAID 5 (ver [Requerimientos](#requerimientos-a-la-universidad)).
 - [ ] Volúmenes de libros, Book Dock y datos fuera del contenedor.
 - [ ] Respaldos periódicos: `pg_dump` de la base de datos + archivos, con copia al disco externo.
 - [ ] Probar una restauración completa al menos una vez.

@@ -16,6 +16,7 @@ import { resolveRouteViewKey } from '@/router/view-key'
 import LegalNotices from '@/components/legal/LegalNotices.vue'
 import StoryGuideBuildDialog from '@/features/story-guide/components/StoryGuideBuildDialog.vue'
 import { useStoryGuideBuildRequest } from '@/features/story-guide/composables/useStoryGuideBuildRequest'
+import { UMAG_MODE } from '@/lib/umag'
 
 const TOASTER_BOTTOM = 'max(16px, var(--tts-mini-player-clearance, 0px), var(--chapter-save-bar-clearance, 0px))'
 const TOASTER_OFFSET = { right: '16px', bottom: TOASTER_BOTTOM }
@@ -32,7 +33,7 @@ const { popupOpen, evaluate, syncPopup } = useWhatsNew()
 watch(
   () => user.value,
   async (current) => {
-    if (!current) return
+    if (!current || UMAG_MODE) return
     await evaluate()
     syncPopup(route.name as string | undefined)
   },

@@ -5,6 +5,7 @@ import { useChangePasswordDialog } from '@/composables/useChangePasswordDialog'
 import { useSetupStatus } from '@/features/auth/composables/useSetupStatus'
 import { useLoginOptions } from '@/features/auth/composables/useLoginOptions'
 import { whenSessionResolved } from '@/features/auth/composables/useSessionBootstrap'
+import { UMAG_MODE } from '@/lib/umag'
 
 const PASSWORD_ONLY_PUBLIC_PATHS = new Set(['/forgot-password', '/reset-password'])
 
@@ -77,8 +78,12 @@ export function registerAuthGuard(router: Router): void {
       return permissionFallback(to.meta.permissionFallback)
     }
 
-    if (to.name === 'achievements' && user.value.settings.achievementPreferences?.enabled === false) {
+    if (to.name === 'achievements' && (UMAG_MODE || user.value.settings.achievementPreferences?.enabled === false)) {
       return { name: 'settings-account-profile' }
+    }
+
+    if (UMAG_MODE && (to.name === 'whats-new' || to.name === 'settings-tts')) {
+      return { path: '/' }
     }
 
     if (

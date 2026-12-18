@@ -25,7 +25,9 @@ COPY packages/ ./packages/
 RUN pnpm --config.verify-deps-before-run=false --filter @bookorbit/types run build
 
 COPY client/ ./client/
-RUN pnpm --config.verify-deps-before-run=false --filter client run build-only
+# Fork UMAG: build with --build-arg UMAG_MODE=true to hide achievements, text-to-speech and release notes.
+ARG UMAG_MODE=false
+RUN VITE_UMAG_MODE=${UMAG_MODE} pnpm --config.verify-deps-before-run=false --filter client run build-only
 
 # Stage 2: Build server + create deploy bundle
 FROM base AS server-builder
@@ -53,6 +55,8 @@ WORKDIR /app
 
 ARG APP_VERSION=dev
 ENV APP_VERSION=${APP_VERSION}
+ARG UMAG_MODE=false
+ENV UMAG_MODE=${UMAG_MODE}
 ENV KOBO_CLOUDSCRAPER_PYTHON=/opt/bookorbit-python/bin/python
 ENV KOREADER_PLUGIN_PATH=/app/koreader-plugin/bookorbit.koplugin
 

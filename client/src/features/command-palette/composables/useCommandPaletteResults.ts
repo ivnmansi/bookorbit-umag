@@ -21,6 +21,7 @@ import { useSmartScopes } from '@/features/smart-scope/composables/useSmartScope
 import { useThemeStore } from '@/stores/theme'
 import { usePaletteDockSearch } from './usePaletteDockSearch'
 import { rankBooks } from '../lib/rank'
+import { UMAG_MODE } from '@/lib/umag'
 
 export const PALETTE_MIN_QUERY = 2
 
@@ -208,13 +209,14 @@ export function useCommandPaletteResults(query: Ref<string>, tab: Ref<PaletteTab
       icon: toLight ? Sun : Moon,
       run: themeStore.toggleTheme,
     })
-    list.push({
-      kind: 'action',
-      key: 'action:whats-new',
-      label: t('components.appHeader.whatsNew'),
-      icon: Sparkles,
-      run: () => handlers.navigate({ name: 'whats-new' }),
-    })
+    if (!UMAG_MODE)
+      list.push({
+        kind: 'action',
+        key: 'action:whats-new',
+        label: t('components.appHeader.whatsNew'),
+        icon: Sparkles,
+        run: () => handlers.navigate({ name: 'whats-new' }),
+      })
     list.push({
       kind: 'action',
       key: 'action:customize-sidebar',

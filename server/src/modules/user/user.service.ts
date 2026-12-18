@@ -277,6 +277,7 @@ export class UserService {
   }
 
   async isAchievementEnabled(userId: number): Promise<boolean> {
+    if (this.appConfiguration.umagMode) return false;
     const cached = this.achievementEnabledCache.get(userId);
     if (cached && cached.expiresAt > Date.now()) return cached.enabled;
 
