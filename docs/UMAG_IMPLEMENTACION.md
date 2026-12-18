@@ -261,13 +261,43 @@ Se ven **igual para todos** (no dependen de un permiso):
 
 **Prioridad baja.** Imagen de la Biblioteca.
 
-- [ ] Nombre visible "Repositorio Digital - Biblioteca Central UMAG", logo, favicon y colores.
-- [ ] Mantener los créditos y el aviso de licencia de BookOrbit (AGPL, `NOTICE`, `ADDITIONAL_TERMS.md`).
-- [ ] Enlace visible al código fuente del fork (obligación AGPL §13, ver 3.3).
+Los términos adicionales de BookOrbit (`ADDITIONAL_TERMS.md`) obligan a una versión modificada a: no usar
+"BookOrbit" ni su logo como nombre o marca principal (§4), decir que es una versión modificada con una fecha de
+modificación (§3), ofrecer su propio código fuente (§2) y mantener visible el aviso "Powered by BookOrbit" (§1).
+Por eso el cambio de nombre se aplica siempre, no depende de `UMAG_MODE`.
+
+**Hecho:**
+
+- [x] **Nombre:** "Repositorio UMAG" en la pestaña del navegador (`client/src/lib/page-title.ts`, `index.html`),
+      el menú lateral (`AppSidebar.vue`) y la pantalla de inicio de sesión (`AuthPlate.vue`, con "Biblioteca
+      Central UMAG" debajo). Nombre completo "Repositorio Digital - Biblioteca Central UMAG" en la app instalable
+      (`vite.config.ts`, manifiesto PWA) y en la cabecera de los correos del sistema (`system-mail.service.ts`).
+- [x] **Logo provisional:** el ícono Orbit de BookOrbit se cambió por el ícono "Library" de Lucide en el menú
+      lateral, el favicon y los íconos de la app (`client/public/pwa-icon-source.svg`, regenerados con
+      `pnpm generate-pwa-icons`).
+- [x] **Créditos de BookOrbit:** "Powered by BookOrbit" con enlace al proyecto original, copyright, licencia y
+      términos adicionales siguen en "Acerca de" (menú de ayuda) y al pie de la pantalla de inicio de sesión. En
+      español "Powered by BookOrbit" quedó sin traducir, igual que el texto exigido.
+- [x] **Versión modificada:** "Acerca de" muestra "Esta es una versión modificada de BookOrbit y no es una versión
+      oficial de BookOrbit." y la fecha de compilación (`__BUILD_DATE__`, definida en `vite.config.ts`).
+- [x] **Código fuente del fork:** el botón "Código fuente" de "Acerca de" apunta a
+      `https://github.com/ivnmansi/bookorbit-umag` (`LegalNotices.vue`).
+
+**Pendiente:**
+
+- [ ] Logo oficial y colores de la Biblioteca (ver [Requerimientos](#a-la-biblioteca)). Para el logo: reemplazar
+      `client/public/pwa-icon-source.svg`, correr `pnpm generate-pwa-icons` en `client/`, y cambiar el ícono de
+      `AppSidebar.vue`. Los colores van en los tokens de `client/src/assets/main.css` y en `theme_color` de
+      `vite.config.ts`.
+- [ ] El enlace al código apunta a la rama principal del fork, no a la versión exacta que corre. Si se exige la
+      versión exacta (§2), enlazar al tag o commit de la imagen cuando exista el build en GHCR (ver 3.3).
+- [ ] Textos que todavía dicen "BookOrbit" dentro de pantallas: la mayoría son de funciones ocultas (Kobo,
+      KOReader, OPDS). Revisar las que sí ven los lectores al completar la traducción (1.5).
+- [ ] Probar a mano con un build completo (`pnpm build` en `client/` o la imagen Docker): que "Repositorio UMAG" no
+      se corte en el menú lateral (escritorio y móvil), que se vean el nuevo favicon y el ícono de la app instalable,
+      y que "Acerca de" muestre el aviso de versión modificada con la fecha.
 
 ### 1.5 Traducción al español: RNF1
-
-**Prioridad media.** `client/src/locales/es.json` ya existe, pero tiene **12.646 de 15.520 claves** (faltan ~2.874).
 
 **Hecho:**
 
@@ -276,10 +306,9 @@ Se ven **igual para todos** (no dependen de un permiso):
 
 **Pendiente:**
 
-- [ ] Completar las claves que faltan en las pantallas que se usan (lector, biblioteca, colecciones,
-      Book Dock, admin, estadísticas nuevas). Las de funciones ocultas pueden quedar sin traducir.
-- [ ] Idealmente subirlas a Crowdin del proyecto original en vez de mantenerlas solo en el fork
-      (ver `docs/LOCALIZATION.md`), así no hay conflictos en cada merge.
+- [ ] Arreglar el test `client/src/features/auth/components/__tests__/AuthAppearanceToolbar.spec.ts`
+      ("names the current language on its picker button"): espera inglés por defecto y falla desde que el idioma
+      por defecto es español.
 
 ---
 

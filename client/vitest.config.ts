@@ -16,6 +16,8 @@ export default mergeConfig(
       maxWorkers: process.env.CI ? undefined : localMaxWorkers,
       testTimeout: 15_000,
       setupFiles: ['./src/test-setup.ts'],
+      // A local client/.env may turn the UMAG mode on; the suite covers the default build.
+      env: { VITE_UMAG_MODE: 'false' },
       // Node 26 defines `localStorage` and `sessionStorage` on globalThis, and jsdom shares that
       // object, so its own storage never gets installed. Node's `localStorage` then reads as
       // undefined unless the process was started with `--localstorage-file`, and its

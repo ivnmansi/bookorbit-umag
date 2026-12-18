@@ -28,10 +28,10 @@ describe('usePageTitle', () => {
     )
 
     route.fullPath = '/genres/31?libraryId=14'
-    document.title = 'Genre #31 · BookOrbit'
+    document.title = 'Genre #31 · Repositorio UMAG'
     await nextTick()
 
-    expect(document.title).toBe('Fantasy · BookOrbit')
+    expect(document.title).toBe('Fantasy · Repositorio UMAG')
     wrapper.unmount()
   })
 
@@ -49,10 +49,10 @@ describe('usePageTitle', () => {
 
     route.path = '/authors'
     route.fullPath = '/authors'
-    document.title = 'Authors · BookOrbit'
+    document.title = 'Authors · Repositorio UMAG'
     await nextTick()
 
-    expect(document.title).toBe('Authors · BookOrbit')
+    expect(document.title).toBe('Authors · Repositorio UMAG')
     wrapper.unmount()
   })
 
@@ -76,16 +76,16 @@ describe('usePageTitle', () => {
       }),
     )
 
-    expect(document.title).toBe('Fiction · BookOrbit')
+    expect(document.title).toBe('Fiction · Repositorio UMAG')
 
     active.value = false
     await nextTick()
-    document.title = 'Library #4 · BookOrbit'
+    document.title = 'Library #4 · Repositorio UMAG'
 
     active.value = true
     await nextTick()
 
-    expect(document.title).toBe('Fiction · BookOrbit')
+    expect(document.title).toBe('Fiction · Repositorio UMAG')
     wrapper.unmount()
   })
 
@@ -111,11 +111,11 @@ describe('usePageTitle', () => {
 
     active.value = false
     await nextTick()
-    document.title = 'Authors · BookOrbit'
+    document.title = 'Authors · Repositorio UMAG'
     title.value = 'Renamed Fiction'
     await nextTick()
 
-    expect(document.title).toBe('Authors · BookOrbit')
+    expect(document.title).toBe('Authors · Repositorio UMAG')
     wrapper.unmount()
   })
 })

@@ -30,9 +30,10 @@ describe('LegalNotices', () => {
     expect(wrapper.get('.legal-dialog').text()).toContain('Copyright (C) 2025-2026 neon.')
     expect(wrapper.get('.legal-dialog').text()).toContain('Additional copyright is held by the respective BookOrbit contributors.')
     expect(wrapper.get('.legal-dialog').text()).toContain('provided without warranty')
+    expect(wrapper.get('.legal-dialog').text()).toContain('This is a modified version of BookOrbit and is not an official BookOrbit release.')
   })
 
-  it('links attribution, source, license, and additional terms to the project', async () => {
+  it('links attribution, license, and additional terms to the project and source to the fork', async () => {
     const wrapper = mount(LegalNotices)
     useLegalNotices().openLegalNotices()
     await nextTick()
@@ -40,7 +41,7 @@ describe('LegalNotices', () => {
     const links = wrapper.findAll('a')
     expect(links.map((link) => link.attributes('href'))).toEqual([
       'https://github.com/bookorbit/bookorbit',
-      'https://github.com/bookorbit/bookorbit',
+      'https://github.com/ivnmansi/bookorbit-umag',
       'https://github.com/bookorbit/bookorbit/blob/main/LICENSE',
       'https://github.com/bookorbit/bookorbit/blob/main/ADDITIONAL_TERMS.md',
     ])

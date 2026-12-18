@@ -18,7 +18,11 @@ declare module 'vue-router' {
   }
 }
 
-interface ImportMetaEnv {
-  /** Fork UMAG: hides achievements, text-to-speech and release notes. */
-  readonly VITE_UMAG_MODE?: string
+declare global {
+  const __BUILD_DATE__: string
+
+  interface ImportMetaEnv {
+    /** Fork UMAG: hides achievements, text-to-speech and release notes. */
+    readonly VITE_UMAG_MODE?: string
+  }
 }

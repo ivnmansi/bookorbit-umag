@@ -44,11 +44,11 @@ afterEach(() => {
 })
 
 describe('AuthAppearanceToolbar', () => {
-  it('names the current language on its picker button', () => {
+  it('names the current language on its picker button, Spanish until the visitor picks another', () => {
     wrapper = mountToolbar()
 
     expect(wrapper.get('[data-testid="auth-language-control"]').attributes('aria-label')).toBe('Language')
-    expect(wrapper.get('[data-testid="auth-language-control"]').text()).toContain('English')
+    expect(wrapper.get('[data-testid="auth-language-control"]').text()).toContain('Español')
   })
 
   it('offers an endpaper picker in place of the app background and corner pickers', async () => {

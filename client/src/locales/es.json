@@ -10983,15 +10983,17 @@
       "collectionsEmptyHint": "Las colecciones agrupan libros que eliges manualmente."
     },
     "legalNotices": {
-      "about": "Acerca de BookOrbit",
+      "about": "Acerca de",
       "trigger": "Avisos legales",
-      "title": "Acerca de BookOrbit",
-      "description": "Atribución de BookOrbit, licencias y código fuente.",
-      "poweredBy": "Desarrollado por BookOrbit",
+      "title": "Acerca de este sitio",
+      "description": "Atribución, licencias y código fuente.",
+      "poweredBy": "Powered by BookOrbit",
       "originalDevelopment": "Este software contiene material desarrollado originalmente como BookOrbit.",
       "copyright": "Copyright (C) 2025-2026 neon.",
       "contributors": "Los respectivos colaboradores de BookOrbit tienen derechos de autor adicionales.",
       "licenseSummary": "Con licencia GNU Affero General Public License, versión 3 solamente, con términos adicionales. Este software se proporciona sin garantía. Puedes redistribuirlo y modificarlo bajo esos términos.",
+      "modifiedVersion": "Esta es una versión modificada de BookOrbit y no es una versión oficial de BookOrbit.",
+      "modifiedOn": "Versión modificada compilada el {date}.",
       "sourceCode": "Código fuente",
       "license": "Licencia AGPLv3",
       "additionalTerms": "Términos adicionales"
