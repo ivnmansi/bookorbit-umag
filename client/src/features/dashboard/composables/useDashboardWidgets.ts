@@ -4,8 +4,11 @@ import type { DashboardConfig, WidgetConfig, WidgetType } from '@bookorbit/types
 import { WIDGET_TYPES } from '@bookorbit/types'
 import { api } from '@/lib/api'
 import { useAuth } from '@/features/auth/composables/useAuth'
+import { UMAG_MODE } from '@/lib/umag'
 
-const DEFAULT_WIDGETS: WidgetConfig[] = [
+const AVAILABLE_TYPES: readonly WidgetType[] = UMAG_MODE ? ['currently-reading'] : WIDGET_TYPES
+
+const ALL_DEFAULT_WIDGETS: WidgetConfig[] = [
   { id: '1', type: 'reading-streak', enabled: true, order: 1 },
   { id: '2', type: 'currently-reading', enabled: true, order: 2 },
   { id: '3', type: 'reading-goal', enabled: true, order: 3 },
@@ -20,7 +23,8 @@ const DEFAULT_WIDGETS: WidgetConfig[] = [
   { id: '12', type: 'long-wait', enabled: false, order: 12 },
 ]
 
-const VALID_TYPES = new Set<WidgetType>(WIDGET_TYPES)
+const VALID_TYPES = new Set<WidgetType>(AVAILABLE_TYPES)
+const DEFAULT_WIDGETS = ALL_DEFAULT_WIDGETS.filter((w) => VALID_TYPES.has(w.type))
 
 function cloneDefaultWidgets(): WidgetConfig[] {
   return DEFAULT_WIDGETS.map((w) => ({ ...w }))
@@ -57,7 +61,7 @@ function normalizeWidgets(raw: unknown): WidgetConfig[] {
   // Types outside the default set are added disabled so they don't clutter the dashboard.
   const defaultTypes = new Set(DEFAULT_WIDGETS.map((d) => d.type))
   const nextOrder = normalized.length + 1
-  const missing = WIDGET_TYPES.filter((t) => !seenTypes.has(t)).map((t, i) => ({
+  const missing = AVAILABLE_TYPES.filter((t) => !seenTypes.has(t)).map((t, i) => ({
     id: String(nextOrder + i),
     type: t,
     enabled: defaultTypes.has(t),

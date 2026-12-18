@@ -569,7 +569,7 @@
         "usage": {
           "libraries": "{count, plural, =0 {sin bibliotecas} one {# biblioteca} other {# bibliotecas} many {# bibliotecas}}",
           "collections": "{count, plural, =0 {sin colecciones} one {# colección} other {# colecciones} many {# colecciones}}",
-          "smartScopes": "{count, plural, =0 {sin alcances inteligentes} one {# alcance inteligente} other {# alcances inteligentes} many {# alcances inteligentes}}"
+          "smartScopes": "{count, plural, =0 {sin filtros guardados} one {# filtro guardado} other {# filtros guardados} many {# filtros guardados}}"
         },
         "confirm": {
           "deleteOne": "¿Eliminar \"{name}\"? Los usos existentes volverán a su icono predeterminado.",
@@ -4591,7 +4591,7 @@
         "profile": "Tu nombre, foto, zona horaria y seguimiento de logros, además de tu contraseña y los proveedores de inicio de sesión vinculados a esta cuenta.",
         "appearance-theme": "Elige dónde se guardarán tus ajustes de apariencia y, a continuación, configura el estilo, la combinación de colores, el color de contraste, las esquinas, el brillo de la superficie y el patrón de fondo de tu biblioteca.",
         "appearance-book-covers": "Cómo se ven las portadas en la aplicación: la imagen provisional para los libros que no tienen portada, cómo se adaptan las portadas a sus espacios, los efectos de lomo y brillo, y el tinte de la portada en las páginas del libro.",
-        "appearance-icons": "Sube tus propios iconos para usar junto con el conjunto integrado para bibliotecas, alcances inteligentes y colecciones.",
+        "appearance-icons": "Sube tus propios iconos para usar junto con el conjunto integrado para bibliotecas, filtros guardados y colecciones.",
         "appearance-layout": "Tamaños de las portadas y espaciado de la cuadrícula de la biblioteca, la portada que se muestra para una serie oculta y cómo se distribuye la cuadrícula de autores.",
         "appearance-behavior": "Qué ocurre al abrir un libro desde una cuadrícula o una lista, si las series se agrupan en una sola ficha y si las solicitudes de libros aparecen en esta cuenta.",
         "appearance-library-visibility": "Qué bibliotecas aparecen en tus estantes de lectura, en la página Series y en tus estadísticas.",
@@ -5959,7 +5959,7 @@
       "Library": "Biblioteca",
       "Book": "Libro",
       "Collection": "Colección",
-      "SmartScope": "Alcance Inteligente",
+      "SmartScope": "Filtro guardado",
       "BookDockFile": "Archivo de Library Dock",
       "LibraryDock": "Dock de biblioteca",
       "BookRequest": "Solicitud de libro",
@@ -6055,9 +6055,9 @@
       "CollectionDelete": "Eliminar colección",
       "CollectionBooksAdd": "Añadir libros a la colección",
       "CollectionBooksRemove": "Quitar libros de la colección",
-      "SmartScopeCreate": "Crear Alcance Inteligente",
-      "SmartScopeUpdate": "Actualizar Alcance Inteligente",
-      "SmartScopeDelete": "Eliminar Alcance Inteligente",
+      "SmartScopeCreate": "Crear Filtro guardado",
+      "SmartScopeUpdate": "Actualizar Filtro guardado",
+      "SmartScopeDelete": "Eliminar Filtro guardado",
       "BookDockFinalize": "Finalizar archivo de Library Dock",
       "LibraryDockUpdate": "Actualizar dock de biblioteca",
       "LibraryDockFolderRename": "Renombrar carpeta de dock de biblioteca",
@@ -11499,9 +11499,9 @@
       "libraries": "Bibliotecas",
       "newLibrary": "Nueva biblioteca",
       "scanProgress": "{processed} / {total} libros",
-      "smartScopes": "Alcances inteligentes",
-      "newSmartScope": "Nuevo Alcance Inteligente",
-      "noSmartScopes": "Aún no hay Alcances Inteligentes",
+      "smartScopes": "Filtros guardados",
+      "newSmartScope": "Nuevo Filtro guardado",
+      "noSmartScopes": "Aún no hay Filtros guardados",
       "collections": "Colecciones",
       "newCollection": "Nueva colección",
       "noCollections": "Aún no hay colecciones",
@@ -11539,12 +11539,12 @@
       "filterSummary": "{shown} de {total} mostrados",
       "filterLibraries": "Filtrar bibliotecas",
       "filterLibrariesPlaceholder": "Filtrar bibliotecas...",
-      "filterSmartScopes": "Filtrar Alcances Inteligentes",
-      "filterSmartScopesPlaceholder": "Filtrar Alcances Inteligentes...",
+      "filterSmartScopes": "Buscar filtros guardados",
+      "filterSmartScopesPlaceholder": "Buscar filtros guardados...",
       "filterCollections": "Filtrar colecciones",
       "filterCollectionsPlaceholder": "Filtrar colecciones...",
       "seeAllLibraries": "Ver todas las bibliotecas ({count})",
-      "seeAllSmartScopes": "Ver todos los Alcances Inteligentes ({count})",
+      "seeAllSmartScopes": "Ver todos los Filtros guardados ({count})",
       "seeAllCollections": "Ver todas las colecciones ({count})",
       "updateAvailable": "Actualizar {version}",
       "updateTooltip": "Actualización {version} disponible",
@@ -11659,7 +11659,7 @@
     "browseHeader": {
       "eyebrow": {
         "library": "Biblioteca",
-        "smartScope": "Alcance inteligente",
+        "smartScope": "Filtro guardado",
         "collection": "Colección",
         "browse": "Explorar"
       },
@@ -11677,7 +11677,7 @@
         "open": "Cambiar de {name}",
         "jumpTo": "Saltar a...",
         "libraries": "Bibliotecas",
-        "smartScopes": "Alcances inteligentes",
+        "smartScopes": "Filtros guardados",
         "collections": "Colecciones",
         "empty": "No hay coincidencias"
       },
@@ -11713,7 +11713,7 @@
       "menu": {
         "more": "Más de {name}",
         "editRules": "Editar reglas",
-        "deleteSmartScope": "Eliminar alcance inteligente",
+        "deleteSmartScope": "Eliminar filtro guardado",
         "deleteCollection": "Eliminar colección",
         "confirmDelete": "¿Eliminar \"{name}\"? Esta acción no se puede deshacer.",
         "upload": "Subir libros"
@@ -11802,7 +11802,7 @@
       "noMatchesHint": "Prueba con otro término de búsqueda.",
       "bookCount": "Libros: {count}",
       "librariesEmptyHint": "Crea una biblioteca para empezar a añadir libros.",
-      "smartScopesEmptyHint": "Los Alcances Inteligentes guardan un conjunto de filtros que usas a menudo.",
+      "smartScopesEmptyHint": "Los Filtros guardados guardan un conjunto de filtros que usas a menudo.",
       "collectionsEmptyHint": "Las colecciones agrupan libros que eliges manualmente."
     },
     "legalNotices": {
@@ -11900,7 +11900,7 @@
         "wantToRead": "Aún no hay libros marcados como quiero leer.",
         "upNextInSeries": "Aún no hay selecciones de la próxima serie. Termina un volumen para mostrar el siguiente.",
         "recentlyAdded": "Aún no hay libros en tu biblioteca.",
-        "smartScope": "Ningún libro coincide con este Alcance Inteligente.",
+        "smartScope": "Ningún libro coincide con este Filtro guardado.",
         "default": "No se encontraron libros."
       }
     },
@@ -11932,7 +11932,7 @@
         "wantToRead": "Quiero leer",
         "upNextInSeries": "Siguiente en la serie",
         "random": "Descubre algo nuevo",
-        "smartScope": "Alcance inteligente"
+        "smartScope": "Filtro guardado"
       },
       "shelfLayout": {
         "title": "Diseño de estantería",
@@ -11962,8 +11962,8 @@
       },
       "reorderHintWidget": "Arrastra para reordenar. Alternar para mostrar u ocultar un widget.",
       "reorderHintShelf": "Arrastra para reordenar. Alternar para mostrar u ocultar una estantería.",
-      "smartScope": "Alcance inteligente",
-      "noSmartScopes": "Aún no hay Alcances Inteligentes. Crea uno desde la barra lateral.",
+      "smartScope": "Filtro guardado",
+      "noSmartScopes": "Aún no hay Filtros guardados. Crea uno desde la barra lateral.",
       "addShelf": "Añadir estantería",
       "resetToDefaults": "Restablecer los valores predeterminados"
     },
@@ -15136,9 +15136,9 @@
   },
   "smartScope": {
     "syncToKobo": "Sincronizar con Kobo",
-    "syncToKoboHint": "Los libros que coincidan con este alcance aparecerán en tu dispositivo Kobo",
+    "syncToKoboHint": "Los libros que coincidan con este filtro aparecerán en tu dispositivo Kobo",
     "visibleToAll": "Visible para todos los usuarios",
-    "visibleToAllHint": "Cada usuario puede ver y usar este alcance inteligente",
+    "visibleToAllHint": "Cada usuario puede ver y usar este filtro guardado",
     "transfer": {
       "shareAction": "Compartir como plantilla",
       "shareTitle": "Compartir {name}",
@@ -15196,22 +15196,22 @@
       "saving": "Guardando..."
     },
     "createDialog": {
-      "title": "Nuevo Alcance Inteligente",
-      "createFailed": "No se pudo crear el alcance inteligente"
+      "title": "Nuevo Filtro guardado",
+      "createFailed": "No se pudo crear el filtro guardado"
     },
     "saveAsDialog": {
-      "title": "Guardar como alcance inteligente",
-      "save": "Guardar alcance inteligente",
-      "saveFailed": "No se pudo guardar el Alcance Inteligente"
+      "title": "Guardar como filtro",
+      "save": "Guardar filtro",
+      "saveFailed": "No se pudo guardar el Filtro guardado"
     },
     "editorPanel": {
-      "untitled": "Alcance Inteligente sin título",
-      "subtitle": "Configurar los ajustes del Alcance Inteligente",
+      "untitled": "Filtro guardado sin título",
+      "subtitle": "Configurar los ajustes del Filtro guardado",
       "counting": "contando...",
       "bookCount": "{count, plural, =0 {sin libros} one {un libro} other {# libros} many {# libros}}",
       "identity": "Identidad",
       "filters": "Filtros",
-      "noFilters": "No hay filtros establecidos. Todos los libros accesibles se incluirán en este Alcance Inteligente.",
+      "noFilters": "No hay filtros establecidos. Todos los libros accesibles se incluirán en este Filtro guardado.",
       "buildFromScratch": "Construir desde cero",
       "replaceWithTemplate": "Reemplazar con plantilla:",
       "defaultSort": "Orden predeterminado",
@@ -15226,11 +15226,11 @@
       }
     },
     "errors": {
-      "load": "No se pudieron cargar tus alcances inteligentes",
-      "save": "Error al guardar el alcance inteligente",
-      "delete": "Error al eliminar el alcance inteligente",
-      "reorder": "Error al reordenar los alcances inteligentes",
-      "koboSync": "Error al actualizar la sincronización de Kobo para este alcance inteligente"
+      "load": "No se pudieron cargar tus filtros guardados",
+      "save": "Error al guardar el filtro guardado",
+      "delete": "Error al eliminar el filtro guardado",
+      "reorder": "Error al reordenar los filtros guardados",
+      "koboSync": "Error al actualizar la sincronización de Kobo para este filtro guardado"
     }
   },
   "statistics": {
@@ -16214,7 +16214,7 @@
       "book": "Libro",
       "collection": "Colección",
       "library": "Biblioteca",
-      "smartScope": "Alcance Inteligente"
+      "smartScope": "Filtro guardado"
     },
     "common": {
       "retry": "Reintentar"
@@ -16315,9 +16315,9 @@
       "pageTitle": "Biblioteca · {name}",
       "pageTitleWithId": "Biblioteca #{id}",
       "filterRules": "Reglas de filtrado",
-      "saveAsSmartScope": "Guardar como Alcance Inteligente",
+      "saveAsSmartScope": "Guardar como Filtro guardado",
       "saveScope": "Guardar alcance",
-      "saveAsSmartScopeTooltip": "Guarda este filtro como un alcance inteligente con nombre",
+      "saveAsSmartScopeTooltip": "Guarda este filtro como un filtro guardado con nombre",
       "saved": "Guardado",
       "saveFilter": "Guardar filtro",
       "filterSaved": "Filtro guardado",
@@ -16338,22 +16338,22 @@
       }
     },
     "smartScope": {
-      "title": "Alcance Inteligente",
-      "pageTitle": "Alcance Inteligente · {name}",
-      "pageTitleWithId": "Alcance Inteligente #{id}",
-      "defaultName": "Alcance Inteligente",
+      "title": "Filtro guardado",
+      "pageTitle": "Filtro guardado · {name}",
+      "pageTitleWithId": "Filtro guardado #{id}",
+      "defaultName": "Filtro guardado",
       "filter": "Filtrar",
-      "edit": "Editar Alcance Inteligente",
+      "edit": "Editar Filtro guardado",
       "koboSync": {
         "label": "Sincronizar con mi Kobo",
-        "enabledHint": "Los libros en este alcance inteligente compartido se sincronizan con tu dispositivo Kobo. Desactiva para dejar de sincronizarlos.",
-        "disabledHint": "Activa para sincronizar los libros de este alcance inteligente compartido con tu dispositivo Kobo."
+        "enabledHint": "Los libros en este filtro guardado compartido se sincronizan con tu dispositivo Kobo. Desactiva para dejar de sincronizarlos.",
+        "disabledHint": "Activa para sincronizar los libros de este filtro guardado compartido con tu dispositivo Kobo."
       },
-      "showControlsAria": "Mostrar controles de Alcance Inteligente",
+      "showControlsAria": "Mostrar controles de Filtro guardado",
       "hideFilter": "Ocultar filtro",
       "showFilter": "Mostrar filtro",
       "confirmDelete": "¿Confirmar?",
-      "loadError": "No se pudo cargar este alcance inteligente",
+      "loadError": "No se pudo cargar este filtro guardado",
       "toast": {
         "deleted": "\"{name}\" eliminado",
         "deleteFailed": "No se pudo eliminar \"{name}\"",
@@ -16363,11 +16363,11 @@
       },
       "empty": {
         "noRules": "No hay reglas configuradas",
-        "noRulesHint": "Abre el editor para definir qué libros aparecen en este alcance inteligente usando filtros y reglas de orden.",
-        "configure": "Configurar alcance inteligente",
-        "noMatch": "Ningún libro coincide con este alcance inteligente",
+        "noRulesHint": "Abre el editor para definir qué libros aparecen en este filtro guardado usando filtros y reglas de orden.",
+        "configure": "Configurar filtro guardado",
+        "noMatch": "Ningún libro coincide con este filtro guardado",
         "noMatchHint": "Intenta ajustar las reglas de filtrado.",
-        "edit": "Editar alcance inteligente"
+        "edit": "Editar filtro guardado"
       }
     }
   },
@@ -16716,7 +16716,7 @@
     "readPrefix": "Leer",
     "emailSuffix": "Correo electrónico",
     "library": "Biblioteca",
-    "smartScope": "Alcance Inteligente",
+    "smartScope": "Filtro guardado",
     "collection": "Colección",
     "author": "Autor",
     "book": "Libro",
@@ -16786,7 +16786,7 @@
       "restrictions": "Restricciones de contenido",
       "apiKeys": "Claves API"
     },
-    "smartScopes": "Alcances Inteligentes",
+    "smartScopes": "Filtros guardados",
     "collections": "Colecciones",
     "missingResources": "Faltan recursos",
     "bookRequests": "Solicitudes",
@@ -16947,7 +16947,7 @@
       "author": "Autor",
       "series": "Series",
       "library": "Biblioteca",
-      "smartScope": "Alcance inteligente",
+      "smartScope": "Filtro guardado",
       "collection": "Colección",
       "page": "Página",
       "setting": "Ajustes"

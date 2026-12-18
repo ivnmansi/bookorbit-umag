@@ -14,7 +14,9 @@ vi.mock('vue-router', () => ({ useRouter: () => ({ push: vi.fn<() => void>() }),
 vi.mock('../../composables/useAnnotationsHub', () => ({ useAnnotationsHub: () => state.hub }))
 vi.mock('../../composables/useAnnotationsUrlSync', () => ({ useAnnotationsUrlSync: vi.fn<() => void>() }))
 vi.mock('../../composables/useAnnotationImportRun', () => ({ useAnnotationImportRun: () => state.run }))
-vi.mock('@/features/auth/composables/usePermissions', () => ({ usePermissions: () => ({ isDemoRestrictedAccount: state.demo }) }))
+vi.mock('@/features/auth/composables/usePermissions', () => ({
+  usePermissions: () => ({ isDemoRestrictedAccount: state.demo, hasPermission: () => true }),
+}))
 
 const refresh = vi.fn<() => Promise<void>>()
 const resetAllFilters = vi.fn<() => void>()

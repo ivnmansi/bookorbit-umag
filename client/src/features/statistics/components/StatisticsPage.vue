@@ -5,12 +5,14 @@ import { useRoute, useRouter } from 'vue-router'
 import { BarChart3, Check, ChevronDown, GripVertical, Settings2 } from '@lucide/vue'
 import { VueDraggable } from 'vue-draggable-plus'
 
-import type { ChartConfigEntry, StatisticsChartId } from '@bookorbit/types'
+import { Permission, type ChartConfigEntry, type StatisticsChartId } from '@bookorbit/types'
 import PageTitleRow from '@/components/page-header/PageTitleRow.vue'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from '@/components/ui/sheet'
 import ToggleSwitch from '@/components/ui/ToggleSwitch.vue'
 import { useLibraries } from '@/features/library/composables/useLibraries'
+import { usePermissions } from '@/features/auth/composables/usePermissions'
+import { UMAG_MODE } from '@/lib/umag'
 import { STATISTICS_CHART_META } from '../statistics-chart-meta'
 import { useStatisticsConfig } from '../composables/useStatisticsConfig'
 import StatisticsGrid from './StatisticsGrid.vue'
@@ -38,12 +40,15 @@ const route = useRoute()
 const router = useRouter()
 const { libraries, fetchLibraries } = useLibraries()
 const configOpen = ref(false)
+const { hasPermission } = usePermissions()
+// UMAG: collection health stats (storage, integrity, metadata) are for catalogers, not readers.
+const canSeeLibraryStats = !UMAG_MODE || hasPermission(Permission.LibraryEditMetadata) || hasPermission(Permission.ManageLibraries)
 
 type StatisticsTab = 'library' | 'user'
 
 function resolveStatisticsTab(tabQuery: unknown): StatisticsTab {
   const tab = Array.isArray(tabQuery) ? tabQuery[0] : tabQuery
-  return tab === 'user' ? 'user' : 'library'
+  return tab === 'user' || !canSeeLibraryStats ? 'user' : 'library'
 }
 
 const initialTab = resolveStatisticsTab(route.query.tab)
@@ -143,7 +148,7 @@ function setTab(tab: StatisticsTab) {
   <div class="flex flex-col gap-5 pt-2">
     <PageTitleRow :eyebrow="t('components.sidebar.zones.reading')" :title="t('components.appHeader.statistics')" :icon="BarChart3">
       <template #inline>
-        <div class="flex w-full items-center gap-1 rounded-lg bg-muted p-1 sm:w-auto">
+        <div v-if="canSeeLibraryStats" class="flex w-full items-center gap-1 rounded-lg bg-muted p-1 sm:w-auto">
           <button
             :class="[
               'flex-1 rounded-md px-4 py-1.5 text-sm font-medium transition-colors sm:flex-none',

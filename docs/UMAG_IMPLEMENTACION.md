@@ -221,22 +221,25 @@ Se ven **igual para todos** (no dependen de un permiso):
 - [ ] Confirmar con un usuario de prueba (local y con Keycloak) que no recibe permisos de más y que esas pantallas no aparecen.
 - [ ] Probar una compilación con `UMAG_MODE=true` y revisar a mano que no aparezcan logros, texto a voz ni novedades.
 
-**Encontrado con un usuario de prueba (lector sin permisos), falta ocultar:**
+**Encontrado con un usuario de prueba (lector sin permisos):**
 
-- [ ] **Anotaciones, pantalla vacía:** muestra las tarjetas "Sincronizar con Kobo" y "Sincronizar KOReader" aunque el
-      usuario no tenga `KoboSync` ni `KoreaderSync`. No revisan permisos
-      (`client/src/features/annotations/components/hub/HubEmptyStage.vue`). Mostrarlas solo con el permiso.
-- [ ] **Pie del menú lateral:** estrella de GitHub y corazón de donaciones de BookOrbit, y enlaces a las apps de
-      iOS y Android (`SidebarFooterBar.vue`, `SidebarGithubStar.vue`, `SidebarAppLinks.vue`). Ocultar con `UMAG_MODE`.
-      Las apps móviles además se conectan a BookOrbit, no tienen sentido para el piloto.
-- [ ] **Estadísticas → "Estadísticas de la biblioteca":** un lector ve datos de administración de la colección
-      (almacenamiento, integridad de la biblioteca, puntuación y actualización de metadatos, los 50 libros más
-      grandes). Decidir si la pestaña se oculta a lectores (dejar solo "Mi lectura") o si se quitan esos gráficos
-      (`client/src/features/statistics/StatisticsPage.vue`, `components/library/`).
-- [ ] **Alcances inteligentes (SmartScopes):** sección del menú lateral para filtros guardados personales. Decidir
-      si se mantiene (puede servir para estudiar) o se oculta. Además "Alcances Inteligentes" se ve cortado en el menú.
-- [ ] **Nombre cortado en el menú lateral:** "Repositorio..." no cabe junto al ícono (ver 1.4). Acortar el texto o
-      achicar la letra.
+- [x] **Anotaciones, pantalla vacía:** las tarjetas "Sincronizar con Kobo" y "Sincronizar KOReader" solo aparecen
+      con `KoboSync` / `KoreaderSync` (`HubEmptyStage.vue`).
+- [x] **Pie del menú lateral:** con `UMAG_MODE` se ocultan la estrella de GitHub, el corazón de donaciones y los
+      enlaces a las apps móviles (`SidebarFooterBar.vue`).
+- [x] **Estadísticas → "Estadísticas de la biblioteca":** con `UMAG_MODE` la pestaña solo aparece con
+      `LibraryEditMetadata` o `ManageLibraries` (catalogadores y admin); un lector ve solo "Mi lectura"
+      (`StatisticsPage.vue`). Es solo de interfaz: el endpoint sigue respondiendo, pero los datos son de las
+      bibliotecas a las que el usuario ya tiene acceso.
+- [x] **Alcances inteligentes (SmartScopes):** se mantienen (sirven para guardar filtros al estudiar). En español
+      pasan a llamarse **"Filtros guardados"**: se entiende mejor y cabe en el menú lateral.
+- [x] **Nombre cortado en el menú lateral:** el logo ahora va en dos líneas, "REPOSITORIO" chico arriba y "UMAG"
+      grande abajo (`AppSidebar.vue`).
+- [x] **Panel de control:** con `UMAG_MODE` el único widget es **Actualmente leyendo**. Se quitan racha, objetivo,
+      ADN de lectura, reto mensual, gemas olvidadas, destacado del día, ritmo de lectura, puntuación de diversidad
+      y los que vienen apagados (resumen de biblioteca, proyección del año, larga espera). Tampoco aparecen en
+      "Personalizar el panel" ni en configuraciones ya guardadas (`useDashboardWidgets.ts`, test en
+      `useDashboardWidgets.umag.test.ts`).
 - [ ] Revisar si hay más pantallas con el mismo problema recorriendo la app completa con el usuario de prueba.
 
 La barra flotante de abajo al centro (íconos de Vue) es Vue DevTools: solo aparece con `pnpm dev`, no en la imagen
@@ -337,15 +340,6 @@ Por eso el cambio de nombre se aplica siempre, no depende de `UMAG_MODE`.
 **Quedan sin traducir** (a propósito): solicitudes de libros, IA y guías de lectura, Kobo, KOReader, OPDS,
 Hardcover, Readwise, StoryGraph, logros, novedades, texto a voz y lectura en voz alta. Se ven en inglés solo si se
 activan.
-
-**Pendiente:**
-
-- [ ] Revisar las traducciones nuevas en las pantallas reales: fueron hechas sin ver el contexto visual, y algunas
-      etiquetas cortas pueden quedar largas o ambiguas.
-- [ ] Algunos textos dicen "BookOrbit" (por ejemplo "Libro en BookOrbit" al importar subrayados). Decidir si se
-      cambian por "el repositorio" (ver 1.4).
-- [ ] Idealmente subir las traducciones a Crowdin del proyecto original en vez de mantenerlas solo en el fork
-      (ver `docs/LOCALIZATION.md`), así no hay conflictos en cada merge. Requiere cuenta en el Crowdin de BookOrbit.
 
 ### 1.6 Filtrar libros por carrera
 

@@ -36,9 +36,9 @@ function handleNavigate() {
       <div
         class="flex items-center justify-self-start group-data-[collapsible=icon]:flex-col group-data-[collapsible=icon]:gap-1 group-data-[collapsible=icon]:justify-self-center"
       >
-        <SidebarGithubStar :is-rail="isRail" />
+        <SidebarGithubStar v-if="!UMAG_MODE" :is-rail="isRail" />
 
-        <Tooltip>
+        <Tooltip v-if="!UMAG_MODE">
           <TooltipTrigger as-child>
             <a
               :href="SUPPORT_URL"
@@ -86,7 +86,7 @@ function handleNavigate() {
       </div>
 
       <div class="justify-self-end group-data-[collapsible=icon]:justify-self-center">
-        <SidebarAppLinks :is-rail="isRail" />
+        <SidebarAppLinks v-if="!UMAG_MODE" :is-rail="isRail" />
       </div>
     </div>
   </SidebarFooter>

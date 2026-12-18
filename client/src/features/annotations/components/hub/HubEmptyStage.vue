@@ -3,20 +3,30 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { RouterLink } from 'vue-router'
 import { BookOpen, FileUp, Highlighter, Smartphone, Upload } from '@lucide/vue'
+import { Permission } from '@bookorbit/types'
 import { Button } from '@/components/ui/button'
+import { usePermissions } from '@/features/auth/composables/usePermissions'
 
 const props = defineProps<{ importState?: 'ready' | 'running' }>()
 const emit = defineEmits<{ import: [] }>()
 const { t } = useI18n()
+const { hasPermission } = usePermissions()
 
 const SOURCES = computed(() => [
   { key: 'web', icon: BookOpen, title: t('annotations.hub.empty.readHere'), body: t('annotations.hub.empty.readHereBody') },
-  { key: 'kobo', icon: Smartphone, title: t('annotations.hub.empty.syncKobo'), body: t('annotations.hub.empty.syncKoboBody') },
-  { key: 'koreader', icon: Smartphone, title: t('annotations.hub.empty.syncKoreader'), body: t('annotations.hub.empty.syncKoreaderBody') },
+  ...(hasPermission(Permission.KoboSync)
+    ? [{ key: 'kobo', icon: Smartphone, title: t('annotations.hub.empty.syncKobo'), body: t('annotations.hub.empty.syncKoboBody') }]
+    : []),
+  ...(hasPermission(Permission.KoreaderSync)
+    ? [{ key: 'koreader', icon: Smartphone, title: t('annotations.hub.empty.syncKoreader'), body: t('annotations.hub.empty.syncKoreaderBody') }]
+    : []),
   ...(props.importState
     ? [{ key: 'import', icon: FileUp, title: t('annotations.hub.empty.importFile'), body: t('annotations.hub.empty.importFileBody') }]
     : []),
 ])
+
+const GRID_COLUMNS: Record<number, string> = { 2: 'sm:grid-cols-2', 3: 'sm:grid-cols-3', 4: 'sm:grid-cols-2 lg:grid-cols-4' }
+const gridColumns = computed(() => GRID_COLUMNS[SOURCES.value.length] ?? '')
 
 function handleImport() {
   emit('import')
@@ -32,7 +42,7 @@ function handleImport() {
       <h2 class="text-[15px] font-bold text-foreground">{{ t('annotations.hub.empty.noAnnotations') }}</h2>
       <p class="mx-auto mt-1.5 max-w-[48ch] text-xs leading-relaxed text-muted-foreground">{{ t('annotations.hub.empty.noAnnotationsBody') }}</p>
     </div>
-    <ul class="mt-0.5 grid w-full gap-3 text-start" :class="importState ? 'sm:grid-cols-2 lg:grid-cols-4' : 'sm:grid-cols-3'">
+    <ul class="mt-0.5 grid w-full gap-3 text-start" :class="gridColumns">
       <li v-for="source in SOURCES" :key="source.key" class="rounded-xl border border-border bg-muted/40 px-3 py-2.5">
         <span class="flex items-center gap-1.5" :style="{ color: `var(--pill-${source.key})` }">
           <component :is="source.icon" :size="13" />

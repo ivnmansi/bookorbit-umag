@@ -198,8 +198,9 @@ async function onLibrarySaved(library: Library) {
           >
             <LibraryIcon :size="21" class="text-primary-foreground" />
           </div>
-          <span class="truncate font-serif text-[18px] font-semibold leading-none text-sidebar-foreground group-data-[collapsible=icon]:hidden">
-            Repositorio<span class="text-primary"> UMAG</span>
+          <span class="flex min-w-0 flex-col gap-1 leading-none group-data-[collapsible=icon]:hidden">
+            <span class="truncate text-[10px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">Repositorio</span>
+            <span class="truncate font-serif text-[18px] font-semibold text-primary">UMAG</span>
           </span>
         </RouterLink>
         <SidebarTrigger
