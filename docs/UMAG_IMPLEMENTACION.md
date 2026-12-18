@@ -14,7 +14,9 @@ Afectan el diseño; conviene resolverlas antes de seguir desarrollando.
   falta verificar cómo limitar el acceso solo a cuentas de la universidad. **LDAP no está soportado** por
   BookOrbit: usarlo sería desarrollo nuevo en el servidor. Antes de decidir, probar si la API de LDAP de la
   universidad responde (pendiente "ldap api test").
-- **De dónde sale la carrera del usuario:** por ahora la llena un admin a mano; Keycloak o SID3 queda pendiente
+- **De dónde sale la carrera del usuario:** por ahora la llena un admin a mano, eligiendo de una lista temporal
+  (`UMAG_CAREERS`). La lista oficial debe salir de la API del SID3 (hay que pedir acceso); la carrera de cada
+  usuario, de Keycloak o del SID3. Pendiente
   (ver campo carrera en [1.6](#16-filtrar-libros-por-carrera)). Decidido: las estadísticas se filtran por carrera del libro **y**
   del lector.
 - ¿Cuenta como "consulta" cada apertura o solo las lecturas de más de N segundos? Hoy el lector descarta
@@ -46,8 +48,14 @@ Lo que hay que pedir para poder hacer el piloto.
 - **Registrar un cliente OIDC** para BookOrbit y entregar `client_id`, `client_secret` y URL del realm.
 - **Cuentas de prueba:** una de estudiante, una de funcionario y una de catalogador.
 - **Lista de grupos o roles** que puede enviar el token.
-- **¿El token puede incluir la carrera del usuario?** Si no, pedir **acceso a la API del SID3** para
-  consultarla. Solo se necesita para el reporte por carrera.
+- **¿El token puede incluir la carrera del usuario?** Si no, se obtiene de la API del SID3 (abajo).
+
+**API del SID3** (hay que **pedir acceso**)
+
+- **Lista oficial de carreras**, con un código estable por carrera. Reemplaza la lista temporal `UMAG_CAREERS`
+  (ver [1.6](#16-filtrar-libros-por-carrera)).
+- **Carrera de cada estudiante**, si Keycloak no la entrega en el token.
+- Documentación de la API, URL, forma de autenticarse (credenciales de servicio) y límites de uso.
 
 **Contacto**
 
@@ -56,7 +64,7 @@ Lo que hay que pedir para poder hacer el piloto.
 ### A la Biblioteca
 
 - Acceso a la carpeta del Drive con los ~1.000 títulos.
-- Lista de carreras y su bibliografía básica y complementaria.
+- Bibliografía básica y complementaria de cada carrera (la lista de carreras sale del SID3).
 - Quiénes serán catalogadores y quiénes verán las estadísticas.
 - Alguien que pueda editar las fichas MARC en Horizon.
 - Logo, colores y nombre oficial del repositorio.
@@ -383,9 +391,8 @@ carrera en usuarios.
 **Hecho:**
 
 - [x] Columna `career` (texto, opcional) en la tabla `users`, migración `0179_user_career.sql`.
-- [x] La lista de carreras se configura en el servidor con `UMAG_CAREERS` (separadas por `;`, ver
-      [Cómo levantar el fork](#cómo-levantar-el-fork)). No está en el código porque falta la lista oficial
-      (ver [Requerimientos](#requerimientos-a-la-universidad)); así se completa sin recompilar.
+- [x] **Temporal:** la lista de carreras se configura en el servidor con `UMAG_CAREERS` (separadas por `;`, ver
+      [Cómo levantar el fork](#cómo-levantar-el-fork)), mientras no haya acceso a la API del SID3.
 - [x] `GET /api/v1/users/careers` devuelve la lista (con `ManageUsers` o `ViewUserActivity`).
 - [x] **La llena un admin** en Admin → Usuarios, al crear o editar un usuario, con un select de la lista fija. El
       servidor rechaza una carrera que no esté en la lista (400). El usuario no la puede editar. Las cuentas
@@ -399,8 +406,13 @@ carrera en usuarios.
 
 **Pendiente:**
 
-- [ ] Recibir la lista oficial de carreras y ponerla en `UMAG_CAREERS` en producción. Escribir los nombres
-      exactamente igual siempre: si se corrige un nombre, hay que actualizar a mano los usuarios que tenían el anterior.
+- [ ] **Obtener la lista de carreras de la API del SID3** en lugar de `UMAG_CAREERS` (pedir acceso, ver
+      [Requerimientos](#requerimientos-a-la-universidad)). Basta con cambiar de dónde sale la lista en el servidor
+      (`UserService.careers()`, con caché): el endpoint `GET /api/v1/users/careers` y el cliente no cambian.
+- [ ] Al pasar al SID3, guardar el **código** de la carrera, no solo el nombre: si el SID3 renombra una carrera, los
+      usuarios no quedan con el nombre viejo. Hoy se guarda el nombre.
+- [ ] Mientras tanto, si se usa `UMAG_CAREERS` en producción, escribir los nombres siempre igual: si se corrige uno,
+      hay que actualizar a mano los usuarios que tenían el anterior.
 - [ ] Asignar la carrera a los usuarios. No hay carga masiva: con muchos estudiantes, se necesitaría una (por
       ejemplo, un CSV) o esperar a que venga de Keycloak.
 - [ ] Más adelante, cuando se resuelva Keycloak: llenarla al iniciar sesión desde un claim del token (o desde el
