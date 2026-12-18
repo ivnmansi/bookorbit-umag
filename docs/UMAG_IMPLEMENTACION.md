@@ -1,18 +1,3 @@
-Dysnomia9/BiblioUMAG_publico_web_v2
-usar google oauth?
-
-ldap api test
-
-las estadisticas de uso en el bookorbit podrian sincronizarse con los de la plataforma biblioteca umag. que se mande la estadística ahí y que se mantenga el del bookorbit
-
-considerar que los libros se puedan filtrar por carrera.
-
-preguntar a ariel si el keycloack baja carrera del usuario
-
-ver si se tiene un historial de acciones
-
-se puede tener un link directo a cada libro para regisstrarlo en horizon?
-
 # Fork UMAG: lista de implementación
 
 ## Decisiones pendientes
@@ -24,7 +9,14 @@ Afectan el diseño; conviene resolverlas antes de seguir desarrollando.
   código nuevo (ver [2.1](#21-inicio-de-sesión-con-keycloak-rnf2-rf5)). Falta confirmar con la DSI que
   registren el cliente y qué grupos o roles pueden enviar (define RF5 y el desglose por carrera). Preguntar
   si el token puede traer la **carrera** del usuario; si no, pedir acceso a la API del SID3 para obtenerla.
-- ¿Acreditación necesita el uso por **carrera del lector** o por **colección del libro**? Cambia la consulta de 1.1.
+  **Preguntar a Ariel** si Keycloak entrega la carrera.
+- **Si Keycloak no se puede usar:** Google (cuentas `@umag.cl`) también habla OIDC y se configura igual, sin código;
+  falta verificar cómo limitar el acceso solo a cuentas de la universidad. **LDAP no está soportado** por
+  BookOrbit: usarlo sería desarrollo nuevo en el servidor. Antes de decidir, probar si la API de LDAP de la
+  universidad responde (pendiente "ldap api test").
+- **De dónde sale la carrera del usuario:** por ahora la llena un admin a mano; Keycloak o SID3 queda pendiente
+  (ver campo carrera en [1.6](#16-filtrar-libros-por-carrera)). Decidido: las estadísticas se filtran por carrera del libro **y**
+  del lector.
 - ¿Cuenta como "consulta" cada apertura o solo las lecturas de más de N segundos? Hoy el lector descarta
   las sesiones de menos de 10 segundos (`MIN_SESSION_MS` en `useReadingSession.ts`).
 
@@ -71,7 +63,7 @@ Lo que hay que pedir para poder hacer el piloto.
 
 ### A Acreditación
 
-- Formato y cada cuánto se necesita el reporte de uso, y si es por carrera del lector o por colección.
+- Formato y cada cuánto se necesita el reporte de uso (por carrera del libro y del lector).
 
 ## Cómo levantar el fork
 
@@ -152,10 +144,16 @@ vista administrativa de uso por título.
 - [ ] Verificar que se registre la apertura de un PDF aunque se lea solo unos segundos. Hoy no queda sesión
       si dura menos de 10 s; si debe contar, agregar un evento de "consulta" al abrir el título
       (ver [Decisiones pendientes](#decisiones-pendientes)).
-- [ ] Opcional para acreditación: desglose por tipo de usuario / carrera, si Keycloak envía esos grupos.
-      Si Keycloak no entrega la carrera, obtenerla de la API del SID3 (ver [Requerimientos](#requerimientos-a-la-universidad)).
-      Hoy BookOrbit usa los grupos solo para asignar permisos al iniciar sesión; no los guarda por usuario,
-      así que el desglose requiere guardarlos (cambio en el servidor).
+- [ ] Filtro por **carrera del lector** en "Uso por título" (endpoint, CSV, pantalla y tests). Depende del campo
+      carrera en usuarios (ver [1.6](#16-filtrar-libros-por-carrera)).
+- [ ] **Enviar las estadísticas a la plataforma web de la Biblioteca** (repositorio
+      `Dysnomia9/BiblioUMAG_publico_web_v2`), manteniendo también las de BookOrbit. Lo más simple: que esa
+      plataforma **lea** el endpoint que ya existe (`GET /api/v1/usage-stats/titles`, o el CSV) con una API key de una
+      cuenta de servicio con `ViewUserActivity`, en vez de que BookOrbit le envíe datos. Así no hay código nuevo en el
+      fork. Falta: revisar qué formato espera esa plataforma y verificar que una API key pueda llamar a ese endpoint.
+- [ ] **Historial de acciones:** BookOrbit ya tiene un registro de auditoría (Admin → Registro de auditoría,
+      permiso `ViewAuditLog`) con las acciones de administración (ediciones, eliminaciones, cambios de permisos,
+      etc.). Las lecturas quedan en `reading_sessions`. Revisar si con eso alcanza o si se pide registrar algo más.
 
 ### 1.2 Ocultar funciones no pertinentes
 
@@ -222,6 +220,27 @@ Se ven **igual para todos** (no dependen de un permiso):
       `LibraryDownload`, `LibraryGenerateReadAloud`, `LibraryGenerateStoryGuide`.
 - [ ] Confirmar con un usuario de prueba (local y con Keycloak) que no recibe permisos de más y que esas pantallas no aparecen.
 - [ ] Probar una compilación con `UMAG_MODE=true` y revisar a mano que no aparezcan logros, texto a voz ni novedades.
+
+**Encontrado con un usuario de prueba (lector sin permisos), falta ocultar:**
+
+- [ ] **Anotaciones, pantalla vacía:** muestra las tarjetas "Sincronizar con Kobo" y "Sincronizar KOReader" aunque el
+      usuario no tenga `KoboSync` ni `KoreaderSync`. No revisan permisos
+      (`client/src/features/annotations/components/hub/HubEmptyStage.vue`). Mostrarlas solo con el permiso.
+- [ ] **Pie del menú lateral:** estrella de GitHub y corazón de donaciones de BookOrbit, y enlaces a las apps de
+      iOS y Android (`SidebarFooterBar.vue`, `SidebarGithubStar.vue`, `SidebarAppLinks.vue`). Ocultar con `UMAG_MODE`.
+      Las apps móviles además se conectan a BookOrbit, no tienen sentido para el piloto.
+- [ ] **Estadísticas → "Estadísticas de la biblioteca":** un lector ve datos de administración de la colección
+      (almacenamiento, integridad de la biblioteca, puntuación y actualización de metadatos, los 50 libros más
+      grandes). Decidir si la pestaña se oculta a lectores (dejar solo "Mi lectura") o si se quitan esos gráficos
+      (`client/src/features/statistics/StatisticsPage.vue`, `components/library/`).
+- [ ] **Alcances inteligentes (SmartScopes):** sección del menú lateral para filtros guardados personales. Decidir
+      si se mantiene (puede servir para estudiar) o se oculta. Además "Alcances Inteligentes" se ve cortado en el menú.
+- [ ] **Nombre cortado en el menú lateral:** "Repositorio..." no cabe junto al ícono (ver 1.4). Acortar el texto o
+      achicar la letra.
+- [ ] Revisar si hay más pantallas con el mismo problema recorriendo la app completa con el usuario de prueba.
+
+La barra flotante de abajo al centro (íconos de Vue) es Vue DevTools: solo aparece con `pnpm dev`, no en la imagen
+de producción.
 
 ### 1.3 Bloquear la descarga de archivos: RF4
 
@@ -327,6 +346,54 @@ activan.
       cambian por "el repositorio" (ver 1.4).
 - [ ] Idealmente subir las traducciones a Crowdin del proyecto original en vez de mantenerlas solo en el fork
       (ver `docs/LOCALIZATION.md`), así no hay conflictos en cada merge. Requiere cuenta en el Crowdin de BookOrbit.
+
+### 1.6 Filtrar libros por carrera
+
+**Prioridad media.** Que un estudiante pueda ver los libros de su carrera.
+
+**Propuesta: usar colecciones, sin agregar un campo nuevo a los libros.** BookOrbit ya permite que un libro esté
+en varias colecciones, filtrar la biblioteca por colección y filtrar el reporte de uso por colección (1.1). Una
+colección pública por carrera (por ejemplo "Medicina", "Enfermería") resuelve el filtro sin código.
+
+Alternativas descartadas:
+
+- **Campo personalizado "Carrera"** (Admin → Metadatos personalizados): ya existe y se puede filtrar, pero solo
+  admite un valor por libro (texto, número, fecha, URL o sí/no), y un libro suele servir a varias carreras.
+- **Agregar una columna nueva a los libros:** requiere migración, cambios en servidor y cliente, y choca con los
+  merges de upstream. No aporta nada sobre las colecciones.
+
+**Pendiente:**
+
+- [ ] Crear una colección **pública** por carrera (y, si se pide, por bibliografía básica / complementaria).
+- [ ] Asignar los libros a sus colecciones (se puede hacer en lote desde la selección de libros).
+- [ ] Probar con el usuario de prueba que un lector ve las colecciones y puede filtrar por ellas.
+- [ ] Si se quiere que cada estudiante vea **solo** su carrera, eso requiere saber la carrera del usuario
+      (Keycloak o SID3, ver [Decisiones pendientes](#decisiones-pendientes)) y sería desarrollo nuevo.
+
+**Estadísticas de uso por carrera.** "Por carrera" puede significar dos cosas, y cambian mucho el trabajo:
+
+| Qué se quiere saber                                                                         | Estado                                                                                                                                                                                                                                                                                                                                                                                                      |
+| ------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Por carrera del libro:** cuánto se usan los libros de la colección de Medicina.           | **Ya funciona.** "Uso por título" tiene el filtro de colección (`collectionId`, ver 1.1), en pantalla y en el CSV. Basta con crear las colecciones de arriba.                                                                                                                                                                                                                                               |
+| **Por carrera del lector:** cuánto leen los estudiantes de Medicina, sea cual sea el libro. | **No existe.** BookOrbit no sabe la carrera de cada usuario. Requiere: (1) obtenerla de Keycloak o del SID3 (ver [Decisiones pendientes](#decisiones-pendientes)), (2) guardarla por usuario (cambio de esquema y migración en el servidor), (3) agregar el filtro `career` al endpoint de 1.1, al CSV y a la pantalla. Hoy los grupos de Keycloak solo asignan permisos al iniciar sesión y no se guardan. |
+
+Se necesitan **las dos**. La primera solo pide crear y llenar las colecciones; la segunda necesita el campo
+carrera en usuarios.
+
+**Campo carrera en usuarios:**
+
+- [ ] Agregar la columna `career` (texto, opcional) a la tabla de usuarios, con su migración, y exponerla en los
+      tipos compartidos y en la API de usuarios.
+- [ ] **Por ahora la llena un admin** en Admin → Usuarios, al crear o editar un usuario (`create-user.dto.ts` y
+      `update-user.dto.ts`). El usuario **no** la edita: el reporte de acreditación no puede depender de lo que
+      cada uno declare.
+- [ ] Elegir la carrera de una **lista fija** (un select), no texto libre: "Medicina" y "medicina " contarían como
+      dos carreras distintas en el reporte. La lista sale de "Lista de carreras" en
+      [Requerimientos](#requerimientos-a-la-universidad).
+- [ ] Más adelante, cuando se resuelva Keycloak: llenarla al iniciar sesión desde un claim del token (o desde el
+      SID3), y que el admin solo corrija. Pendiente en [Decisiones pendientes](#decisiones-pendientes).
+- [ ] Agregar el filtro por carrera del lector a "Uso por título" (endpoint, CSV, pantalla y tests).
+- [ ] Con el campo listo, la opción de que cada estudiante vea solo su carrera (tarea de arriba) queda al alcance.
 
 ---
 
